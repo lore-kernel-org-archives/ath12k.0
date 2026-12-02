@@ -2,143 +2,99 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C8C3606A31A
-	for <ath12k@archiver.kernel.org>; Wed,  2 Dec 2026 05:59:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D63FB606A31A
+	for <ath12k@archiver.kernel.org>; Wed,  2 Dec 2026 07:41:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xK7ihXqx;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LkDCws6c;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gq1E1dgv
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TDBUtCy5;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a1o1dHjg
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=a9Xm/dO8Ld/nnvrCkvLd7MatDh0On/gsSlcxmagLlQY=; b=xK7ihXqxHhdXl4
-	LC6LZE1v4OR4dHNCbeUuh50dfRvnEynaQ7f4TC5FoSfZyKb9qCd9JnKqc+oBj4br+NwZteViXhTjr
-	YAwUwqYRRo1bMYkjVSAh9G1HpqtPbgzuJdWlup5wUA1L1aMnBz+ChI+q/l8TdGMo3EfBy4z8/mRpO
-	SxybecEqKicf9IylPUjxzqql2pdhu7ryh9Bzlce4q7dRAktb58GeK9tqgh/uE117szsUZNOkiVLR2
-	cPpHS5HZozFwK9eQu48lYRRVlubN7Sh9Gf5a4jJcxbON5CuDK417rcDeLCxyQCOxBz2eSxvJKB000
-	WSvWyTCCASYMNu6eMOsQ==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=ry66AGvM4eqdL7UuNUOygnpJrWk++WSo++zr6yQPjh0=; b=TDBUtCy5QpeXZXDo2fa5cIbUna
+	6cQO4lKyCYuPDqRsV0+NfLehclwuPHZoIu3y7mKo6ygMLQB+wKT4jMHH0tPjktcaBRz6k3KEcGSkT
+	w99Tvbq1yDuWz8nJfaObUtLMQqqAOQcQV9ajWHtMyDqjUA7xvkFtpQ2MlyP03cv9hoGvpgiaLo4/Y
+	KDAAuBjEiHgfkSMwtN7U5r2Xs6vY8G1Vr0Fd+ICCEK4QLlVVvf+7GMmL0LHwBb9bsXQsFamREZh7Q
+	xEUbdNCacYMu7hMNFfP4m6zXyK1onGIQi1XiZCko5PK8oh61SNDAHFjCNKhcZRL3QVmZzc1Pw1dY+
+	zHLvDQlQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYdNI-0000000AKzf-3Y7O;
-	Wed, 02 Dec 2026 05:59:28 +0000
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+	id 1xYexf-0000000AZ2G-0a7E;
+	Wed, 02 Dec 2026 07:41:07 +0000
+Received: from mail-pl1-x635.google.com ([2607:f8b0:4864:20::635])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYdNG-0000000AKzA-2Yg4
+	id 1xYexc-0000000AZ1s-00LW
 	for ath12k@lists.infradead.org;
-	Wed, 02 Dec 2026 05:59:27 +0000
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B22uC0D142073
-	for <ath12k@lists.infradead.org>; Wed, 2 Dec 2026 05:59:25 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	a9Xm/dO8Ld/nnvrCkvLd7MatDh0On/gsSlcxmagLlQY=; b=LkDCws6ctwwPs98F
-	6CdMoQUXYOo3Uf+QnVz3VcBTM5ADQ2AawK0wjmcpL5uh2hi91LvEVeEniaDOsdEG
-	WAdLi/BAH6qc6/Hr9TiKaoKQOIwwaYDHC/KmqjnDMW3aLQcCTwPhU+sT6PmXqe1w
-	2DTefG9Si9brEguQcSedo4pzaEjc35+E1LOJsxqOa8G9KxjrmJEroVTaGEGxyK1S
-	DUugZV/g7I/gp3E9MYHSapVLBAmHK8EYOfH34qaTMwiAMd3AWH0b9CbPN++edvjG
-	1FUbVye88MpKj4MtR0bon11gyzH/BWL+9URiJXRgKxAOCU7UFcxfai8FbdY9+nuh
-	gm/pBQ==
-Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja4jm1y97-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <ath12k@lists.infradead.org>; Wed, 02 Dec 2026 05:59:25 +0000 (GMT)
-Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-cd3b9e70f88so7811753a12.0
-        for <ath12k@lists.infradead.org>; Tue, 01 Dec 2026 21:59:25 -0800 (PST)
+	Wed, 02 Dec 2026 07:41:05 +0000
+Received: by mail-pl1-x635.google.com with SMTP id d9443c01a7336-2f0426a65e0so71396685ad.3
+        for <ath12k@lists.infradead.org>; Tue, 01 Dec 2026 23:41:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796191164; x=1796795964; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=a9Xm/dO8Ld/nnvrCkvLd7MatDh0On/gsSlcxmagLlQY=;
-        b=gq1E1dgvmhfBsas6/Y5LaDb07g0U14d3zJlhcBaD6Rq5szGy/PSP3WYaO9LCYDHIIv
-         f8zVMYHUskRTYl+edXz40a72HPDeyxHEe4pUx5Lj3idc/6CHcy7HpYW66+gPpNITIKGM
-         cgd8QVmYgCTPYaqYkYrwiOnSnE/aEUoxx7XAKbmzy/LfB50TVPVy/DHj5tZB0jzk0PGx
-         hsbqqP9Ra/PJpVqbmDIVW1ey2XtGoXZtjSmadKaCfRJyd5J/mTlH+a5JGBCpBc7A+Se+
-         fQouMZi/E52Iaw9kSXUJ92QWJRDxIPif9RwaimnUq1Og0/viJ8POTt0my/83ymLl+d+u
-         Ym6Q==
+        d=gmail.com; s=20260707; t=1796197263; x=1796802063; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ry66AGvM4eqdL7UuNUOygnpJrWk++WSo++zr6yQPjh0=;
+        b=a1o1dHjg31o7KsM/WY32EnNZYOKobl5ZlWIBTH4GnDu7vyWQTHZQfXPS39wGkt66Y0
+         24L7mzrfwoWpvqkKacWE08Lzd06W9eBYDnj3V/lOaG/h5TAc338hM74eZ/iLEOI14peZ
+         7kdKdnxfcyjTxpEWybi0kE9URnjuC3f8lVS+m3EsOMnd88ZniZ52aMYRnDCwZsYQDOFk
+         ktt58RZpd2FkcxemmBFBjhPTI617poHGiD7fJt49BDS5LhWtXJZoIDjSBiNwsH68mBFf
+         vZpT3LpSQ5ZsSU7SKWuFBXg1tZXzl8s8ltaKtwE/OSgM9V2pCS3FXt3tH1PDn5OkZehT
+         6SxA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796191164; x=1796795964;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796197263; x=1796802063;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=a9Xm/dO8Ld/nnvrCkvLd7MatDh0On/gsSlcxmagLlQY=;
-        b=u7g/jrMdewFfq3I38CQMaSZl/gEiTWK0gO7+vr9lp7dMDN5/XpW1g7lyu0HQQdNeMh
-         oZEpo/Us/WmNhHZYLpz2E8aKDYdUZZzGuO1geEJMSRlB9vDhN6GKNrGE1ux1F0RIymE+
-         +x8AtsyihX3VwyXKDAuLXNFcuhkwVhpF8hAN4t0qaUiiypRoFqwuDLQu6UDZqNfsjhgw
-         f457CQcr//FJCtv9bzv+VD0s7i7rTI8BYe/U/GQKuJTeem8+zPRnwMsG19O2yugVukQZ
-         qVm0bIol3IqACLAHBaR8M484BE670Ce6PmJvM7tdQqZExZ62Gd80X+Cvc799SsBRP0ue
-         Gk5w==
-X-Forwarded-Encrypted: i=1; AL+hErFR2F4VdvfKIFvPrQGwS9cN71E8s2RrRiNy2mwag/994600hhCMag68hC/Fq0hBh2UCJjNyqDY=@lists.infradead.org
-X-Gm-Message-State: APuU4Z9LZ7mp/FHArCEsqvVxaZ7e9JoEV847BQYyBoT4Q6mWPrXpbsA5
-	FzmmZgj9R/HTuLA6OiRRPPSZsqCuDgpyQkLLvCFClfZZTYH3BN4fU3EQ/jjyh618b/8OVPmMOIQ
-	7Nb2/iDOt8xKdqo7eE8nAxp7SJp4varU22zhnrtGPPUW+6OR66/NFxrCqJ+sAIVEL
-X-Gm-Gg: AZFdTZdsZ4zblwl5A/EbtuZtm7hw6eZXSiYjAVW2soOkK97v9I1LL72H4csDdZxVxor
-	7ijxnzYzpz0lS0Vqs2GNJ8tjY1zqaC/UDgYANVuXW80B/wu5KlOkIxSwE2chthIHX78M7f23fpz
-	5Igs7CtrQ5dn7vpsZlhRCMp1iqUURarZ9VZccInu/lBGOqAmlkV5RU8NAfqgMuFSbLKgsd2NYnW
-	zNCs10L2uAm6yUC38Urq9EC9jjOiiXG1YDYFNze9hQONJQeWjFQa0GqXW9WWMVrtSKk7gc+M7xY
-	dBiTSiK5e/Xz84v3Rf8u4nuww5nYR93QRI9fU0ZGkoPNMW2AYJXsulF8X8fQCFVwb+A7X03q+IF
-	y726d+0dwhIBzy0pFHu+9LbByBURxdvx15KSYFiD5G4zN6+glNVdxIkVLpQuq35fzLM+NNfD+uf
-	WG
-X-Received: by 2002:a05:6a21:4ea3:b0:3fa:e66a:fc46 with SMTP id adf61e73a8af0-4014ca45173mr46773775637.17.1796191164522;
-        Tue, 01 Dec 2026 21:59:24 -0800 (PST)
-X-Received: by 2002:a05:6a21:4ea3:b0:3fa:e66a:fc46 with SMTP id adf61e73a8af0-4014ca45173mr46773753637.17.1796191164073;
-        Tue, 01 Dec 2026 21:59:24 -0800 (PST)
-Received: from [10.152.194.17] ([202.46.23.19])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6d0100ccsm21075318a12.17.2026.12.01.21.59.22
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 21:59:23 -0800 (PST)
-Message-ID: <606d6ad8-953c-4d9b-8225-c87a58341abb@oss.qualcomm.com>
-Date: Wed, 2 Dec 2026 11:29:20 +0530
+        bh=ry66AGvM4eqdL7UuNUOygnpJrWk++WSo++zr6yQPjh0=;
+        b=hMZDtTO0JhrOtVnK7rDzP/ECw7maWRIVChrWbzgkw7sTufewQCJ//BOnCq2AVDQIxo
+         An5w7oBNkbJ+YdC/XzrGnC9JBTqx4j7eKSALIF0USE4Klv8nvD3f+M45Y8O8joKV5T4Y
+         PxVr5cQoJDOicVcgl8kDSenVyDZE9Uv4Fi24TdH0lrTEV79iR1Bx9JehonyidZYIZaQk
+         ARMdNWsy23n8/glZoOeiqHCZIbFxLF/Rq4jI34xyw1PM6ypj+82T4mOK9ChG0bCEPg/D
+         lWNSFgl3p6uaD4OBIS2ONcTvZlSe2NyL2CFN274Acpd1gbXfYLo74Kg/oLhhvmwTMEmG
+         yYhw==
+X-Forwarded-Encrypted: i=1; AL+hErGR+2HR7ofzRMrjzupfu14NNw+WkGBX1nI15WAG6/+52VuoWQ/oR+LhzKtD8if9eyPWomXsHsg=@lists.infradead.org
+X-Gm-Message-State: APuU4Z+Pf9LwdS5c469L1khxg6M20++cG2cTbq0y1aBmbR5MG5VjosiS
+	iKTzuxEpZTcN+6kAvbu/qXIbLlg+TSXddCZ2EzmGwct9wLNWAHwXEZyQ
+X-Gm-Gg: AZFdTZcdtJ4kXNdgvDc2hVZaBRjK8a1glJWavUbVh14gBZJNq+6TSIrOHH2srK7Pa0d
+	OiIYPVQIiUc8WWoMGUHNa/8VC7vGzLIAExPDIa09PF2lyHBhV7abpX5LKTQFG2aFGDqogmV2SCZ
+	FdpK/9gqzORcOgD/V56TpsOA6xDtl4vxDUmIv6XWjt7owwEi4OsUzTNHKm4uASPM74wxxeedc62
+	fWG1AbFrdwg+0AKF1+WxQG7wFgEATFJ7Ef3mb8CH/CheQHn1HDzSOqvc2e2qakYTPT8KDiMuywZ
+	mIYC0649VDFGCRlqtWcj7/YEEtwcLhtK0GlHHojd0Vk92Duea7Bu5fEUDP/gbRD9rT6BBP4ZAXt
+	srirDv8Rvad5HRrNJu8uxN/yVeSeYzdQWYhBTTA3FODxxSVjK/NLJiJ2JDBZMcDGvl1G3YQkfdc
+	/dTrY2pPH6DUgcxZwYtgdCUVPmgrckWYS1EN/MJAdsEisPYkpIQXHkP+iOuaxOmnVLL2JHqYmaS
+	GCpo7N64HuXbZudTT5GL6SAx7F5/9C5mHwLXLxs92UUEdL8Qgyc8tG0h29Njf84VHtsZuHY1c9q
+	thbQUq8nrF1Um1yLvFKtYaQcTMqWBCyHBgIf3CrsWimR8EIzNGNT6W6H4lgqFOl4PbRJJ82+SA=
+	=
+X-Received: by 2002:a17:903:2f90:b0:2df:ad58:cf54 with SMTP id d9443c01a7336-2f03f2158a7mr359481995ad.34.1796197262751;
+        Tue, 01 Dec 2026 23:41:02 -0800 (PST)
+Received: from lenovo.localdomain (211-23-53-87.hinet-ip.hinet.net. [211.23.53.87])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f0c42a6sm198620915ad.23.2026.12.01.23.41.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 23:41:02 -0800 (PST)
+From: Yu-Hsiang Tseng <asas1asas200@gmail.com>
+To: linux-wireless@vger.kernel.org
+Cc: Jeff Johnson <jjohnson@kernel.org>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Yu-Hsiang Tseng <asas1asas200@gmail.com>,
+	Rameshkumar Sundaram <rameshkumar.sundaram@oss.qualcomm.com>,
+	Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
+	ath12k@lists.infradead.org,
+	linux-rt-devel@lists.linux.dev
+Subject: [PATCH ath-next] wifi: ath12k: hold RCU read lock when dumping vdev and beacon fw stats
+Date: Wed,  2 Dec 2026 15:40:58 +0800
+Message-ID: <20261202074058.87337-1-asas1asas200@gmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH ath-next] wifi: ath12k: protect DP peer key cache with RCU
-To: Jeff Johnson <jeff.johnson@oss.qualcomm.com>, ath12k@lists.infradead.org
-Cc: linux-wireless@vger.kernel.org
-References: <20261111105340.2087766-1-aishwarya.r@oss.qualcomm.com>
- <d2de73b5-5ef7-4984-83b1-0862fa7242d6@oss.qualcomm.com>
-Content-Language: en-US
-From: Aishwarya R <aishwarya.r@oss.qualcomm.com>
-In-Reply-To: <d2de73b5-5ef7-4984-83b1-0862fa7242d6@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAyMyBTYWx0ZWRfX1S5+HyEH75BC
- tcEZuA5Ywx5ioZ8idtc8rK0W0MmETXAiR2gnUqTs4+14DILlhSwn2XYgbhpiyz8Fs/pOemhugGL
- WXLgYl4Sv4jdwmUmPhZxmANIsR5vCZg=
-X-Proofpoint-ORIG-GUID: GGMBPh8k1oTiG4Yg3UYQCL5rM7q4N72Y
-X-Proofpoint-GUID: GGMBPh8k1oTiG4Yg3UYQCL5rM7q4N72Y
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAyMyBTYWx0ZWRfX1SyHKdxVR3jK
- YMA6OIzGsktLGXcKFoEx4VBa8JNsAMtLOTMMCAVxzc688pW3MG6E52omG830ewVTk7Gu4/9uV6N
- J0+PYTB6GLI4lgEbz6CNFQEN33EmzWrbK4y9zVi72xuQlp0nMRCutUlDh060UyDWAILKIZEiRLR
- hpYOtwRlspbsw674ZUKi1MdvzKVc+/l0HXObUz91Mj+arXH5aH63wmOPkn41hB8R5bRpwFuodDn
- 2HkWy7/xi/pEN+P5vWio/NFvBVvqRcYr9ssbeeO6sYAlRn0mCsrX6/JJN4R2ajOLYXCbxpv5Umo
- CKpN5Jy7yvF8hzRO/TlA/CVLdky/Hih5bSVS6fAxn1tNuSz4+1weQIqHOGT3bUiu1q2+5+HPB9l
- 4YrUiITP8cQ8WdhsvV1rHqGBYeVOjcxRVGeOGttIJME6lfkJKZYPaMkqOO9BRmt0cRy+3Ri+er3
- jkGlKVIa9rCpgKt/BAA==
-X-Authority-Analysis: v=2.4 cv=KYBHIgYD c=1 sm=1 tr=0 ts=6b0fb3bd cx=c_pps
- a=rz3CxIlbcmazkYymdCej/Q==:117 a=j4ogTh8yFefVWWEFDRgCtg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
- a=EUspDBNiAAAA:8 a=n-3VlNAQePp7iWhZl0oA:9 a=QEXdDO2ut3YA:10
- a=bFCP_H2QrGi7Okbo017w:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_01,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 phishscore=0 malwarescore=0 spamscore=0 lowpriorityscore=0
- priorityscore=1501 adultscore=0 clxscore=1015 bulkscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020023
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_215926_787341_820D3CCA 
-X-CRM114-Status: GOOD (  15.92  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261201_234104_040081_AC9695A1 
+X-CRM114-Status: GOOD (  13.27  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: ath12k@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -149,79 +105,84 @@ List-Help: <mailto:ath12k-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/ath12k>,
  <mailto:ath12k-request@lists.infradead.org?subject=subscribe>
 Sender: "ath12k" <ath12k-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Commit 4498664e2d58 ("wifi: ath12k: use lockdep_assert_in_rcu_read_lock()
+for RCU assertions") changed the assertion in ath12k_mac_get_arvif() from
+WARN_ON(!rcu_read_lock_any_held()) to lockdep_assert_in_rcu_read_lock().
+The old check was also satisfied by any non-preemptible context, the new
+one only by rcu_read_lock().
 
+ath12k_wmi_fw_vdev_stats_dump() and ath12k_wmi_fw_bcn_stats_dump() call
+ath12k_mac_get_arvif() from the debugfs fw_stats open handlers with the
+wiphy lock and ar->data_lock (spin_lock_bh()) held, but without
+rcu_read_lock(). On a !PREEMPT_RT kernel with CONFIG_PROVE_RCU=y, opening
+fw_stats/vdev_stats or fw_stats/beacon_stats is therefore expected to
+trigger the WARN_ON_ONCE() in ath12k_mac_get_arvif(). PREEMPT_RT is not
+affected, because spin_lock_bh() takes rcu_read_lock() there.
 
-On 12/1/2026 11:19 PM, Jeff Johnson wrote:
-> On 11/11/2026 2:53 AM, Aishwarya R wrote:
->> dp_peer->keys[] caches ieee80211_key_conf pointers for use in the
->> data path. These pointers are updated by ath12k_mac_set_key() and
->> ath12k_mac_clear_peer_keys(), while RX and TX processing access them
->> concurrently.
->>
->> RX processing dereferences cached keys during TKIP MIC verification,
->> and TX processing uses the cached multicast key to determine the cipher
->> type for transmitted frames. The existing peer lookup locking only
->> protects retrieval of dp_peer and provides no synchronization for
->> subsequent accesses to dp_peer->keys[].
->>
->> This creates a potential use-after-free window. During key replacement
->> or removal, RX or TX processing may continue using a cached
->> ieee80211_key_conf pointer concurrently with the cache update,
->> resulting in the dereference of a stale pointer.
->>
->> Protect dp_peer->keys[] with RCU. Use rcu_assign_pointer() when
->> publishing or removing cached key entries and use rcu_dereference()
->> when accessing them from RX and TX paths. This provides proper
->> synchronization between readers and updaters of the cached key
->> references.
->>
->> Also remove the cached sec_type and sec_type_grp fields from dp_peer.
->> These fields duplicate information already available through the cached
->> key configuration and may become inconsistent with dp_peer->keys[].
->> Derive the encryption type directly from the key configuration so that
->> the cached key entry remains the single source of truth.
->>
->> Move cache invalidation to sta_pre_rcu_remove(), which fires before the
->> RCU grace period in station teardown, ensuring no stale pointer remains
->> visible to the data path when mac80211 frees the keys in
->> __sta_info_destroy_part2().
->>
->> Tested-on: QCN9274 hw2.0 PCI WLAN.WBE.1.6-01243-QCAHKSWPL_SILICONZ-1
->>
->> Signed-off-by: Aishwarya R <aishwarya.r@oss.qualcomm.com>
-> Please rebase, this does not apply against the current 'main'
->
+The warning is a false positive: link vifs are only torn down under the
+wiphy lock, which both paths hold. Take the RCU read lock in the two
+helpers anyway, as ath12k_mac_get_arvif() documents and as all its other
+callers do.
 
-Thanks for pointing this out. Rebased the changes and updated v2.
+The two callers were found by code inspection, following up on an
+automated review of the above commit [1]. An AI coding assistant was
+used for the analysis and to draft this patch and changelog.
 
-> Applying: wifi: ath12k: protect DP peer key cache with RCU
-> Using index info to reconstruct a base tree...
-> M       drivers/net/wireless/ath/ath12k/dp_peer.c
-> M       drivers/net/wireless/ath/ath12k/dp_peer.h
-> M       drivers/net/wireless/ath/ath12k/mac.c
-> M       drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c
-> M       drivers/net/wireless/ath/ath12k/wifi7/hw.c
-> M       drivers/net/wireless/ath/ath12k/wmi.h
-> Falling back to patching base and 3-way merge...
-> Auto-merging drivers/net/wireless/ath/ath12k/wmi.h
-> Auto-merging drivers/net/wireless/ath/ath12k/wifi7/hw.c
-> Auto-merging drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c
-> Auto-merging drivers/net/wireless/ath/ath12k/mac.c
-> Auto-merging drivers/net/wireless/ath/ath12k/dp_peer.h
-> CONFLICT (content): Merge conflict in drivers/net/wireless/ath/ath12k/dp_peer.h
-> Auto-merging drivers/net/wireless/ath/ath12k/dp_peer.c
-> CONFLICT (content): Merge conflict in drivers/net/wireless/ath/ath12k/dp_peer.c
-> Recorded preimage for 'drivers/net/wireless/ath/ath12k/dp_peer.c'
-> Recorded preimage for 'drivers/net/wireless/ath/ath12k/dp_peer.h'
-> error: Failed to merge in the changes.
-> Patch failed at 0001 wifi: ath12k: protect DP peer key cache with RCU
+Compile tested only.
+
+Fixes: 4498664e2d58 ("wifi: ath12k: use lockdep_assert_in_rcu_read_lock() for RCU assertions")
+Link: https://sashiko.dev/#/patchset/20260422180814.1938317-1-asas1asas200%40gmail.com [1]
+Signed-off-by: Yu-Hsiang Tseng <asas1asas200@gmail.com>
+---
+I don't have access to the WCN7850 machine at the moment, so the splat
+itself is not reproduced; the analysis is from reading the code. I'd
+appreciate it if someone with hardware and a PROVE_RCU kernel could
+confirm.
+
+The review in [1] also claims a use-after-free in the fw stats RX path
+on PREEMPT_RT. I don't think that one is real:
+ath12k_wmi_tlv_fw_stats_data_parse() takes rcu_read_lock() around its
+use of the arvif.
+
+Build tested on x86_64 with CONFIG_PROVE_LOCKING=y and
+CONFIG_ATH12K_DEBUGFS=y, W=1, no new warnings.
+
+ drivers/net/wireless/ath/ath12k/wmi.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/drivers/net/wireless/ath/ath12k/wmi.c b/drivers/net/wireless/ath/ath12k/wmi.c
+index f41138a7c6..942a3a6cf0 100644
+--- a/drivers/net/wireless/ath/ath12k/wmi.c
++++ b/drivers/net/wireless/ath/ath12k/wmi.c
+@@ -8038,6 +8038,8 @@ ath12k_wmi_fw_vdev_stats_dump(struct ath12k *ar,
+ 	u8 *vif_macaddr;
+ 	int i;
+ 
++	guard(rcu)();
++
+ 	len += scnprintf(buf + len, buf_len - len, "\n");
+ 	len += scnprintf(buf + len, buf_len - len, "%30s\n",
+ 			 "ath12k VDEV stats");
+@@ -8116,6 +8118,8 @@ ath12k_wmi_fw_bcn_stats_dump(struct ath12k *ar,
+ 	u32 len = *length;
+ 	size_t num_bcn;
+ 
++	guard(rcu)();
++
+ 	num_bcn = list_count_nodes(&fw_stats->bcn);
+ 
+ 	len += scnprintf(buf + len, buf_len - len, "\n");
+
+base-commit: 92adc530e9b0c1f680a3b78326e069b55ccf2029
+-- 
+2.56.0
 
 
