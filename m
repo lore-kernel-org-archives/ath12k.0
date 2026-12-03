@@ -2,137 +2,175 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBD15606A322
-	for <ath12k@archiver.kernel.org>; Thu,  3 Dec 2026 04:37:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07D06606A32C
+	for <ath12k@archiver.kernel.org>; Thu,  3 Dec 2026 06:44:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lKJ4Hu/B;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=EmPYzoB2;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FnUI5Evk
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eFDpYUQ3;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NMz5P7cQ;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cp5EMNFA
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=i0uy6iB8aMnOGKkJNFwqd7wnIH9vcn3uU2VwYMV1c9s=; b=lKJ4Hu/BRcw6UB
-	TfCi4fSiUCtp5reqmfrjZRj6lnhzoirl/DW9XsOc9UiqsnhA4B5T3AfzsEryglmzzy+a2TRFQn7Ry
-	WqkKnTsBnAwvW/QZYlRA7qTRzQr3RV4ZMamuWdh73bRkuiPtv+kJ0qH5k2cHdf1vcjDPAZGx4o/Gg
-	0S2W1SS6xb88IuU2wKi9DcDzWMPj8YLVs6eYw5nTPy+Zft+2dsDmhYMHIykbJ+MKG0exajvht6XS1
-	T90IVQncRN5XrBQvpGwPgEKOZ5ozJIXaURX3ahwi+mMqy+J91PVmpFbFuC8jGPl88mD8wDHlSoZ0I
-	VXNBbSqI0YBLFKH48d8A==;
+	List-Owner; bh=smYJPs58XW2dpeTBk3bXr6SR0IR97HNUTltL90QIMDc=; b=eFDpYUQ3AmTucp
+	H7Efz7t6giHfffji3q7MtacyRLuHu5Bh/oPUzysBs39uSsOXk+YKJDNVoM/goIKxXeei6hexRRM74
+	PlzvyzcRif/7zeBLvvrpWnff4LEKv0JQPdsiZRLyw4QYus1wGrkMzGMF1J9IipokxnDjVIrAroRRf
+	pZlufabhV5wmPrWvs38R68YkOjE9dcqZ4t3GDDdLbtq6/LGSFyEsESbSl0kaB9CJBHTwiQmqHv4tG
+	l9aC4Krj7FBHxCvuljUcXFt+uIVqcadscKHDL8SQaRXRnki4lmF0fIMB5nNTjzhbATl4fFeE1gNk+
+	cGV7jwrIhq4mhlwPJauA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYyZt-0000000DWIz-2gyO;
-	Thu, 03 Dec 2026 04:37:53 +0000
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+	id 1xZ0YS-0000000DgkR-08QU;
+	Thu, 03 Dec 2026 06:44:32 +0000
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYyZd-0000000DW4N-3IM4
+	id 1xZ0YP-0000000Dgk5-0bAZ
 	for ath12k@lists.infradead.org;
-	Thu, 03 Dec 2026 04:37:51 +0000
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3361Em3562997
-	for <ath12k@lists.infradead.org>; Thu, 3 Dec 2026 04:37:37 GMT
+	Thu, 03 Dec 2026 06:44:30 +0000
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3363VV2727111
+	for <ath12k@lists.infradead.org>; Thu, 3 Dec 2026 06:44:27 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=i0uy6iB8aMn
-	OGKkJNFwqd7wnIH9vcn3uU2VwYMV1c9s=; b=EmPYzoB2mXKNzabBrlrSUe+mbQ7
-	5tAh45FFPWc4SN+LHCFC4FOSwyzKTvXXVnoyP/+2G4KVQw3Aa45Vtl0vW66/Zj6x
-	MrsCyTNq/MShU16LGKEJvpToO+68M3XH14XxV9YAV5LXhT5omd3Qn92C8Q4the1/
-	RuIP1LCTUlnaC1xt2BVGhMrTRF8hWIsz7JCh7lZq8n3LDcQSEi38VG6chuIPacow
-	qKrPU6m7iCbDEEUgL3e9+0xQ4TBdcITHMS+20o/qhO5Ip1z4iwSNFhKN3+A5Q3sc
-	A0INepbivqX5iAH8xSJ4iIzy6knG0ef27oTamtgy/E/4QQWdFAIqcFLhtyA==
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jajuq3sn0-1
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	smYJPs58XW2dpeTBk3bXr6SR0IR97HNUTltL90QIMDc=; b=NMz5P7cQTwj/+5BP
+	Y9ZBtBKMSXOYtWJ2E87CxRSqhLh5t5EJaQRQwXUoq4CVBQ3J8+C+lAYy2Lr1i8yC
+	3ZVShWVdBDbvAX+VobIH4+Czwgt9jL0FMW3JyfgJkfHIsXSx7iJBvOmZeUDG1jnG
+	E4aMMbUl8Dla6EZxKWLUw3t9xiVB8aTV9shlbQtrYl+geJlyq+oTOPOX889mbR8n
+	NJI7OUSYqTeS+d+lMWXkBypOQEj39SbohrRagxtB2UVOYZ0CRGzTtcb0wxf/Vgry
+	d8D8srH6uDXsh4eyZhkt40f+AbNcHJ8WGC9u88XNEplfTj0U/hVKi83djQEjK1Sa
+	+c61iA==
+Received: from mail-yw1-f199.google.com (mail-yw1-f199.google.com [209.85.128.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jamhyuun5-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <ath12k@lists.infradead.org>; Thu, 03 Dec 2026 04:37:37 +0000 (GMT)
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-3854627c1c8so17991688eec.1
-        for <ath12k@lists.infradead.org>; Wed, 02 Dec 2026 20:37:37 -0800 (PST)
+	for <ath12k@lists.infradead.org>; Thu, 03 Dec 2026 06:44:27 +0000 (GMT)
+Received: by mail-yw1-f199.google.com with SMTP id 00721157ae682-8b4bb8bf464so228347127b3.2
+        for <ath12k@lists.infradead.org>; Wed, 02 Dec 2026 22:44:27 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796280267; cv=none;
+        d=google.com; s=arc-20260327;
+        b=f61wXc6MinOnncOY/jIFbouUGP+DRwvVAleurIPLjvdPNcKAHMopAb7OtksQTypkot
+         yE5oVy16Xb5O5G024BIngfraw8ua5oLAVWCBgn6C0VFaa6L4cO32h8orwtk4oYJrWHs1
+         ztPYeJ7ylMkZMIIF7KrCEWFXaWUpyN8IMUWnBFqRc6TMCGa0o1Jo/Zdw/5vdJGIRE/4z
+         Vr+MhTk2amoJluJTXS6qJZ+hXhoFimH9hsN1z3IXzJ4EKG+Zm6rUDqD/pyGCGjmZtbV/
+         ixXa1smeg+SoWNxP1fTFx97vmwkGn1zf+ELrg+X1GEJNgUXQRWoDK0U9pZYbDT7hau1n
+         Dxew==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=smYJPs58XW2dpeTBk3bXr6SR0IR97HNUTltL90QIMDc=;
+        fh=bz5tnbujNA71U87s6R7IsOX1ekEHJX9zxtA1Ss6ffy0=;
+        b=IFk2tN598F84Oahy+7UEZ2rFGvlv+tYp7wW1RsfUUgJkEYgKNALXk4su+qklAjo624
+         DUlbNZKegBtjjEYe7mxcu83caYuQBo33Wd3QEDnYb3Pzg6HzUZTnpM3Ezb67X0AlmhNZ
+         EurZnQi61FIr9FRrk9jltUV6jAz0CtmJUHiHr0+x1n7gTJUC9FtWTda60TdzW6+1hmGD
+         caTy/xWhNxJ3mlkUF2VvzR4whvC5LUNsCzcupVtx3UpCB5ncUNIrWOpa8QrB/jYetiDm
+         VGSnH5vtSZDDrMtPwY2hmjSLuZ2VbU2WStJ8AvHo8MMOEQY98zdoeU55PGlTbzqfrDr6
+         EAJQ==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796272656; x=1796877456; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=i0uy6iB8aMnOGKkJNFwqd7wnIH9vcn3uU2VwYMV1c9s=;
-        b=FnUI5EvkFhfCG28STMhAYFO1IAGk5m/i9CUndVAnqvrrfvmJYAtmPkMdT2tZxagZIc
-         Oelolmddsxr0BDE4JQu73KpDAr9UmzSSzZw1AmhSmSieu+l0hj0X6wtBoNZSqvZf5tr6
-         iWhHFZk/AQUXfXkxMNHEKpoCPl7K+nFqAz2Qf3fNTZ4yeJ5l9echs7HQ8PN1Ldz6RfQY
-         MjYrDa+PFHNP8J4eURsMqxMvAm52tD8ur49lrSxoEQIgz5nh9QobIqHNj0F12eW3goBL
-         6Is7lhUpu4UKtK+bT5dGjhVzjaDvUKbp7W4e+yJze9nwXYoI095KEnfEZwbTsUY+emlr
-         Q2YA==
+        d=oss.qualcomm.com; s=google; t=1796280267; x=1796885067; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=smYJPs58XW2dpeTBk3bXr6SR0IR97HNUTltL90QIMDc=;
+        b=cp5EMNFAS989lm7/gxnpbTweOWBNGHzqRehcWR2P9yUgGPIXKUL7ASkg5HM4b+fUcM
+         SR0KJWZSgR558OsGJ/nnjS4AwYdFY93GXj3yruxOsfY01it/Hwgh8k6VqTEaBGhbQNFU
+         tZDmWdX2M9+5Xajgw17/56ZSMCIqXIkh3O7GxNER7z5ThoH+52aazZBMgKLD6DK6Bt/w
+         j95Zbil0ovzy0sfrbUd/EFa9Lkj2nZUar+lDmK+ieUh8lAAouHNqclzSIa+JYlK9pnO9
+         0keOezPuAMYNbGWN04gaw3Yj7Oy9DTWC5jKMryMQ6QkQnxofN8Q4IAPtPkO3yobEeGkB
+         PPsQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796272656; x=1796877456;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=i0uy6iB8aMnOGKkJNFwqd7wnIH9vcn3uU2VwYMV1c9s=;
-        b=2KIibXvor/s7NRNany6fNyVdYSXJrolD5aPHzkGT47FRzBOapP2tIrhMIP6MYvXFMq
-         yEEn0tRqbYgiPkCY8K9vg6hQ0k1d2By9nSwIjVmbYn5+gx+IObQaDxrtyIKalCfUr7mJ
-         3yLNvB/jaicgtnyW8b67Q7WJhRuvrOJAwH4TGYjWGsdr1F0G9ZfEShpj57cnAdfSrs8v
-         1RMmxGRFVP5DfAxdIp6X+srPwbCpBzm59ENVUsVviNMEdMQtUxfIR9MgACuHvg4HoA+w
-         1YJK+KzmWX38olxJ/cPZXkVgLTzC8ZTVVkD4aAtv6/3yYs7oDeBzwmQgwNQrc+gstl3v
-         QfJQ==
-X-Gm-Message-State: APuU4Z+EXgeUOA/7sggSGy93gYJuaNs5RdbsnYL60hu9DGnd9slKWDBe
-	Zoy1IbDe2EBwSLVtohG820ur5fxmMe91ZsQXC4bKSGuuWHatVJPwax3290Y8N6rVYTI3SaA3zrf
-	9pBpPM8ZKxd5OFzpRX52Z7RaVUHLT+DffJ75LiLWtXZF1rBYCKo1Jn1BhVO3387Q6WH8TmTXf
-X-Gm-Gg: AZFdTZcfRVsc0dxR9BEbLrxsJL9Jh3mFIAxF4iQIyH+J7hDiZpHG6rt+OiWJD/W/HB1
-	O4q2CVJyRPvwDcP7RifGvY6O4fIl6TDH5fQMBLKucmtfFom71XGf6a4XtKsur4MNlocBUH/ppgs
-	3aOGDEj0s/6UJC8m+pgr6n6QyWzcfKTm7X3kGSHxLX5p80kPuV5jFrlY7T8Tzv0lSwixgjQ1t+7
-	CgwVsHBXcTl1+/VGzld3yw5vvACuKu7H6zyYh+KleGvbB+l9P/4pVv1aCxZZIL4cw7bY1WC4ZSL
-	EpDgmAaw39x61eMPjHdEJ9AV4zqVuXNVWUa9u7QdDnO+6Kpy8V7ZZUwCe4Vtex35HQWSSSt0PKE
-	URAMhceVBp9Ahz5PibeF1yJBW0wjnFFAJjDbmQ51mCDscG3REtnv82d8AnqOlBc+R4rYyHpFKbD
-	A78LQYRiUU6b6g2ey5rkM+DEsV52a631S4vFaolpNaISzwjiwinm/y7coQjhVigiTLcIkOGSeeY
-	RcUuHU=
-X-Received: by 2002:a05:7301:dd83:b0:386:5adb:ac29 with SMTP id 5a478bee46e88-3865adbb03fmr35515513eec.7.1796272656273;
-        Wed, 02 Dec 2026 20:37:36 -0800 (PST)
-X-Received: by 2002:a05:7301:dd83:b0:386:5adb:ac29 with SMTP id 5a478bee46e88-3865adbb03fmr35515496eec.7.1796272655685;
-        Wed, 02 Dec 2026 20:37:35 -0800 (PST)
-Received: from hu-srirrama-blr.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385677c0c1dsm138718953eec.21.2026.12.02.20.37.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 20:37:35 -0800 (PST)
-From: Sriram R <sriram.ramachandran@oss.qualcomm.com>
-To: ath12k@lists.infradead.org
-Cc: linux-wireless@vger.kernel.org,
-        Ramya Gnanasekar <ramya.gnanasekar@oss.qualcomm.com>,
-        Sriram R <sriram.ramachandran@oss.qualcomm.com>
-Subject: [PATCH ath-next 10/10] wifi: ath12k: Add dp peer assoc arch ops and mac integration
-Date: Thu,  3 Dec 2026 10:07:05 +0530
-Message-Id: <20261203043705.2936613-11-sriram.ramachandran@oss.qualcomm.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261203043705.2936613-1-sriram.ramachandran@oss.qualcomm.com>
-References: <20261203043705.2936613-1-sriram.ramachandran@oss.qualcomm.com>
+        d=1e100.net; s=20260707; t=1796280267; x=1796885067;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=smYJPs58XW2dpeTBk3bXr6SR0IR97HNUTltL90QIMDc=;
+        b=D3+3R57nUaaz0RFNN9GSS+SOUDhxoCm4rttdoNK68Uyu2xxSsFLTG+/IAlfgQRtEYC
+         JxW+bi9It5V3Zu4QwC8Rhaa3hEilmhhZfOHJtYo0tWvu9RoHOhHrocos0kW8xRamyIZj
+         1A3pJTZkXOm4s+tCDNTamgdCpCqUPhzMdg3EarU/SSh2meQ2gglqvWaX+5gcwncy2FMK
+         RvC5zqFTn5nORk7a/OYVqY5U5Q88hfEADOjhIaHqOskE84wsVLoDR5GaQ/khefOyXQC2
+         VOgyLbxtfuLrFp1HXgIqmhOhnrIFYJ2KJgV86ijumb0615zXCahn9FgwMazJh1AVaw3D
+         ppUA==
+X-Forwarded-Encrypted: i=1; AL+hErGtxAQn0kBUSuQoDB8DpB3WpTL6uBxIxFRQ+SS4oatKatNPTu20iZb1w0Wuv+/zQqNs8ZBsY7E=@lists.infradead.org
+X-Gm-Message-State: APuU4Z9Kl2pjwxb0MWs3DVpwEPkSv/w2mNbQlcOLIbtDfBpjGya6prEC
+	2nIdZyX2Ge35D2R+6x435SMZ4eNSjt9riKm2OQMM6winjq0FaXOP/UhQwcWhXQDMwPhXYIh51tR
+	BoTKgI3WIJvvZ0yVP4QEdi1cdQnKqAWFvxLYIuvWtpSmq0Fos5+7Rs/zh3e6uki95JtWPsyAXdG
+	vLSxs9Hp3F8ogcyXjFev2LMhfQySBR4UmW0C3Vx68=
+X-Gm-Gg: AZFdTZffqhytFCy5OCMC37UYL8adeaMUMuJvxzeuB+AmNsQUM9zYAehJdxWEqbEUHbn
+	VPPdW2Z5oW43U0rw2rUDxEUTgVUfYz8EX9mMCqxK2ZCEfoBtJFMhwHep6oxPkMi86GQFqY/6+D1
+	O6119mHI19HOKGggvM1YQlwI7t3LesGJ0s0PIvqgyBZdgEOkrSR9XDLbbcfQ==
+X-Received: by 2002:a05:690e:118b:b0:67a:2a60:3556 with SMTP id 956f58d0204a3-67e8a56393cmr6062433d50.156.1796280266878;
+        Wed, 02 Dec 2026 22:44:26 -0800 (PST)
+X-Received: by 2002:a05:690e:118b:b0:67a:2a60:3556 with SMTP id
+ 956f58d0204a3-67e8a56393cmr6062408d50.156.1796280266444; Wed, 02 Dec 2026
+ 22:44:26 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=B8QsQ+tM c=1 sm=1 tr=0 ts=6b10f211 cx=c_pps
- a=PfFC4Oe2JQzmKTvty2cRDw==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22 a=EUspDBNiAAAA:8
- a=lInoTytrV53eyVBgJgMA:9 a=6Ab_bkdmUrQuMsNx7PHu:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDAxOCBTYWx0ZWRfX7ZLTcdOsPm9G
- +QptMd8Jrq5Z6DN2lvaKQY95YiJ+qcN+WW4/0i52g6L6QiRvrm1NCZBJauNQjIG5dg3gjFJ97Z0
- PFlguh6wZnAayP1dfptrmH88b6CTncg=
-X-Proofpoint-ORIG-GUID: SLzleK32HRLxmI15Xj7oM8E7UPAVDLdv
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDAxOCBTYWx0ZWRfX/42WffBvwCrt
- AmhxOXqLUdRcHfFixRWxJiW5uo290/WDcBGK44t3boi4Ph3req7i90ReRfgWsEmObUPDsB1gCEG
- lmLojT1SJP7JOR+ZeK8zEZe049yiL+IgoB7hynGdMWP+3Lfebm1hHPqqFaVZHNPeu3PpxE5VEw5
- BdzhiFE5FApYEMtDC27gfHZRshuVHDhsaHH+51Z3Kx50VN5BtfqLgultIUfL0ebRTQyTCCyVYhq
- cABFNfC0eLHjBGLoTtJVllCThbAjh3xIdwymx5+rUJdXFtPhLkXkR98qBgfwj6aWPSB5UaqXFtM
- O7XfWqUaLhNTVsQvCNorYLafIC81IzGLVcctQeKqRuGXlZQ9RWcxTLtELL7TfpZoh3si7ym37GQ
- HAcEXr0/8sN9hnyqy2pOpGiIwByPMnUhhabivb5cIx2sfIxSP/lip84OcTxGc/AHxnwCmb8vOUY
- vsc3ilczUvkBbnlLp5A==
-X-Proofpoint-GUID: SLzleK32HRLxmI15Xj7oM8E7UPAVDLdv
+References: <20261027-pas-id-media-v10-1-8a5312d3050e@oss.qualcomm.com>
+In-Reply-To: <20261027-pas-id-media-v10-1-8a5312d3050e@oss.qualcomm.com>
+From: Sumit Garg <sumit.garg@oss.qualcomm.com>
+Date: Thu, 3 Dec 2026 12:14:15 +0530
+X-Gm-Features: Aa3M54pCcydkJ-vKt-pZjD57HrWz73ChIvZIpjgfLRVnzhpN5FP4g04TvlGSzD0
+Message-ID: <CAGptzHOqYRK9c4iQTzX9rpwWuiy2u84CUwOtC=jSSg3_FS7L-A@mail.gmail.com>
+Subject: Re: [PATCH v10] media: qcom: Pass proper PAS ID to set_remote_state API
+To: Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>, bod@kernel.org
+Cc: Sumit Garg <sumit.garg@kernel.org>, linux-arm-msm@vger.kernel.org,
+        devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
+        freedreno@lists.freedesktop.org, linux-media@vger.kernel.org,
+        netdev@vger.kernel.org, linux-wireless@vger.kernel.org,
+        ath12k@lists.infradead.org, linux-remoteproc@vger.kernel.org,
+        robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+        robin.clark@oss.qualcomm.com, sean@poorly.run,
+        akhilpo@oss.qualcomm.com, lumag@kernel.org, abhinav.kumar@linux.dev,
+        jesszhan0024@gmail.com, marijn.suijten@somainline.org,
+        airlied@gmail.com, simona@ffwll.ch, vikash.garodia@oss.qualcomm.com,
+        mchehab@kernel.org, elder@kernel.org, andrew+netdev@lunn.ch,
+        davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
+        jjohnson@kernel.org, mathieu.poirier@linaro.org,
+        trilokkumar.soni@oss.qualcomm.com, mukesh.ojha@oss.qualcomm.com,
+        pavan.kondeti@oss.qualcomm.com, jorge.ramirez@oss.qualcomm.com,
+        tonyh@qti.qualcomm.com, vignesh.viswanathan@oss.qualcomm.com,
+        srinivas.kandagatla@oss.qualcomm.com,
+        amirreza.zarrabi@oss.qualcomm.com, jenswi@kernel.org,
+        op-tee@lists.trustedfirmware.org, apurupa@qti.qualcomm.com,
+        skare@qti.qualcomm.com, linux-kernel@vger.kernel.org,
+        gourav.kumar@oss.qualcomm.com, Eric Dumazet <edumazet@kernel.org>,
+        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Proofpoint-GUID: E1ewTPqcuzQ_8X_LQNCydX5PgM9BnRfe
+X-Proofpoint-ORIG-GUID: E1ewTPqcuzQ_8X_LQNCydX5PgM9BnRfe
+X-Authority-Analysis: v=2.4 cv=EYBd0/mC c=1 sm=1 tr=0 ts=6b110fcb cx=c_pps
+ a=72HoHk1woDtn7btP4rdmlg==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=gowsoOTTUOVcmtlkKump:22 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8
+ a=iTN_uy6KaVb--KMa9i0A:9 a=QEXdDO2ut3YA:10 a=kA6IBgd4cpdPkAWqgNAz:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDAyNiBTYWx0ZWRfXxi0/QA0Qu8T3
+ pnPFLF3jRKtgVTw88LnyxkFnUWA+UW/uSpxHrhadfeZ7xb9GiQJ1q7fHl+ghb3zIuZaCxI0VFE2
+ s/ezGS/GhREXYQlnNAX7IJo1T1jqwzM=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDAyNiBTYWx0ZWRfX0f0uQ5/WO1aO
+ VKvlnBMmfyfEdf5M6/rSwsHXYr1UF22AxJDb1qWsigMfZ/uJXQ5iBh4Zn/SJwH8ERhiBS3bv60F
+ Yn4T2Q2Gu0q7X4S/ACddXhmmhKVqSZHwBecPjhjCX8aTuIp1zOl4HdFLzU65q2ERQrySEkVeClV
+ MVLHxTSBWm+2prR5rSK+C76A47d9XsBVvwYJJiEQXMnRX6Rd58GD6T7rwVl+otvbip1Y5Qtgo2Y
+ wAOpYr7epIBV74BzQEeFhPDc/xYMYNI7sslPRwTQKeA8R+T/LMvNCdYcODiDoI6XKDH+t157Ivy
+ lf39pTAgb0qQr1Mj3LanvPT7Qfq6ZinQQgIEQ7c30PVscV0hyDLtzx6Uos8QAHpBu9sGOcNia4B
+ G25N8WvjXC/7+8xTwu5N+YKqfYOb7m7L1+gy87k7R6S36ZwEInaMZ2Fw/nFbQb6PSPjpmo1x6CY
+ 5zBzdOMhDeCukCAruiw==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-03_01,2026-12-02_07,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 bulkscore=0 adultscore=0 malwarescore=0 suspectscore=0
- spamscore=0 phishscore=0 impostorscore=0 lowpriorityscore=0 clxscore=1015
+ impostorscore=0 lowpriorityscore=0 spamscore=0 adultscore=0 bulkscore=0
+ clxscore=1011 priorityscore=1501 suspectscore=0 malwarescore=0 phishscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030018
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030026
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_203739_687228_2D270E3A 
-X-CRM114-Status: GOOD (  20.64  )
+X-CRM114-CacheID: sfid-20261202_224429_304157_5430C5E0 
+X-CRM114-Status: GOOD (  20.11  )
 X-Spam-Score: -2.8 (--)
 X-BeenThere: ath12k@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -144,368 +182,79 @@ List-Help: <mailto:ath12k-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/ath12k>,
  <mailto:ath12k-request@lists.infradead.org?subject=subscribe>
 Sender: "ath12k" <ath12k-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Ramya Gnanasekar <ramya.gnanasekar@oss.qualcomm.com>
+Hi Bryan,
 
-Wi-Fi 8 devices require host-programmed management frame queue addresses in
-the WMI PEER_ASSOC command and need the datapath layer to participate in
-peer association. Without this, management traffic fails to flow after
-association on such devices.
+On Tue, Oct 27, 2026 at 5:32=E2=80=AFPM Sumit Garg <sumit.garg@kernel.org> =
+wrote:
+>
+> From: Sumit Garg <sumit.garg@oss.qualcomm.com>
+>
+> As per testing the SCM backend just ignores it while OP-TEE makes
+> use of it to for proper book keeping purpose.
+>
+> Reviewed-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
+> Tested-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com> # Lemans
+> Reviewed-by: Vikash Garodia <vikash.garodia@oss.qualcomm.com>
+> Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+> Signed-off-by: Sumit Garg <sumit.garg@oss.qualcomm.com>
+> ---
+> Changes in v10:
+> - Resent standalone, as all the earlier patches of the series are merged.
+> - Link to v9: https://lore.kernel.org/all/20260702115835.167602-11-sumit.=
+garg@kernel.org/
+> ---
+>  drivers/media/platform/qcom/iris/iris_firmware.c | 2 +-
+>  drivers/media/platform/qcom/venus/firmware.c     | 2 +-
+>  2 files changed, 2 insertions(+), 2 deletions(-)
+>
 
-Introduce four new arch ops: peer_assoc, link_peer_assoc,
-get_peer_mgmt_flowq, and get_peer_holq so the architecture-specific
-datapath can participate in the peer association sequence.
+This small patch has missed multiple release cycles and not been
+picked up. Are you fine for Bjorn to pick it up via qcom tree instead?
 
-peer_assoc and link_peer_assoc return 0 (treated as success/no-op) when
-the op is unregistered, since Wi-Fi 7 has no dp participation in peer
-assoc. get_peer_mgmt_flowq and get_peer_holq return -EOPNOTSUPP when
-unregistered; ath12k_peer_assoc_h_flowq() and ath12k_peer_assoc_h_holq()
-treat -EOPNOTSUPP as disabled and return 0, so peer association is not
-aborted, as expected for Wi-Fi 7 devices.
+-Sumit
 
-Tested-on: QCN9274 hw2.0 PCI WLAN.WBE.1.6-01243-QCAHKSWPL_SILICONZ-1
-Tested-on: WCN7850 hw2.0 PCI WLAN.HMT.1.1.c7-00108-QCAHMTSWPL_V1.0_V2.0_SILICONZ_UPSTREAM-3
-
-Signed-off-by: Ramya Gnanasekar <ramya.gnanasekar@oss.qualcomm.com>
-Co-developed-by: Sriram R <sriram.ramachandran@oss.qualcomm.com>
-Signed-off-by: Sriram R <sriram.ramachandran@oss.qualcomm.com>
----
- drivers/net/wireless/ath/ath12k/dp.h  |  57 ++++++++++
- drivers/net/wireless/ath/ath12k/mac.c | 155 ++++++++++++++++++++++++--
- 2 files changed, 201 insertions(+), 11 deletions(-)
-
-diff --git a/drivers/net/wireless/ath/ath12k/dp.h b/drivers/net/wireless/ath/ath12k/dp.h
-index f439f43ed302..bac433ad0a7a 100644
---- a/drivers/net/wireless/ath/ath12k/dp.h
-+++ b/drivers/net/wireless/ath/ath12k/dp.h
-@@ -24,6 +24,7 @@ struct ath12k_link_vif;
- struct ath12k_ext_irq_grp;
- struct ath12k_dp_rx_tid;
- struct ath12k_dp_rx_tid_rxq;
-+struct ath12k_dp_vif;
- 
- struct ath12k_dp_profile_params {
- 	u32 tx_comp_ring_size;
-@@ -416,6 +417,16 @@ struct ath12k_dp_arch_ops {
- 			   struct ath12k_dp_peer_create_params *params);
- 	void (*peer_delete)(struct ath12k_hw *ah, u8 *addr,
- 			    struct ieee80211_sta *sta);
-+	int (*peer_assoc)(struct ath12k_dp *dp, struct ath12k_dp_hw *dp_hw,
-+			  struct ath12k_dp_vif *dp_vif, u8 *addr);
-+	int (*link_peer_assoc)(struct ath12k_dp *dp, struct ath12k_dp_hw *dp_hw,
-+			       u8 *addr, u32 hw_link_id);
-+	int (*get_peer_mgmt_flowq)(struct ath12k_dp *dp, struct ath12k_dp_hw *dp_hw,
-+				   u8 *addr,
-+				   struct ath12k_wmi_peer_assoc_flowq_arg *flowq_args);
-+	int (*get_peer_holq)(struct ath12k_dp *dp, struct ath12k_dp_hw *dp_hw,
-+			     u8 *addr,
-+			     struct ath12k_wmi_peer_assoc_holq_arg *holq_args);
- };
- 
- struct ath12k_device_dp_tx_err_stats {
-@@ -705,6 +716,52 @@ ath12k_dp_arch_peer_delete(struct ath12k_dp *dp,
- 	dp->ops->peer_delete(ah, addr, sta);
- }
- 
-+static inline int ath12k_dp_arch_peer_assoc(struct ath12k_dp *dp,
-+					    struct ath12k_dp_hw *dp_hw,
-+					    struct ath12k_dp_vif *dp_vif,
-+					    u8 *addr)
-+{
-+	if (dp->ops && dp->ops->peer_assoc)
-+		return dp->ops->peer_assoc(dp, dp_hw, dp_vif, addr);
-+
-+	return 0;
-+}
-+
-+static inline int
-+ath12k_dp_arch_link_peer_assoc(struct ath12k_dp *dp,
-+			       struct ath12k_dp_hw *dp_hw,
-+			       u8 *addr, u32 hw_link_id)
-+{
-+	if (dp->ops && dp->ops->link_peer_assoc)
-+		return dp->ops->link_peer_assoc(dp, dp_hw, addr, hw_link_id);
-+
-+	return 0;
-+}
-+
-+static inline int
-+ath12k_dp_arch_get_peer_mgmt_flowq(struct ath12k_dp *dp,
-+				   struct ath12k_dp_hw *dp_hw,
-+				   u8 *addr,
-+				   struct ath12k_wmi_peer_assoc_flowq_arg *flowq_args)
-+{
-+	if (dp->ops && dp->ops->get_peer_mgmt_flowq)
-+		return dp->ops->get_peer_mgmt_flowq(dp, dp_hw, addr, flowq_args);
-+
-+	return -EOPNOTSUPP;
-+}
-+
-+static inline int
-+ath12k_dp_arch_get_peer_holq(struct ath12k_dp *dp,
-+			     struct ath12k_dp_hw *dp_hw,
-+			     u8 *addr,
-+			     struct ath12k_wmi_peer_assoc_holq_arg *holq_args)
-+{
-+	if (dp->ops && dp->ops->get_peer_holq)
-+		return dp->ops->get_peer_holq(dp, dp_hw, addr, holq_args);
-+
-+	return -EOPNOTSUPP;
-+}
-+
- static inline u32
- ath12k_dp_tx_comp_ring_size(const struct ath12k_dp_profile_params *p)
- {
-diff --git a/drivers/net/wireless/ath/ath12k/mac.c b/drivers/net/wireless/ath/ath12k/mac.c
-index c2e6e9601092..da780895caf1 100644
---- a/drivers/net/wireless/ath/ath12k/mac.c
-+++ b/drivers/net/wireless/ath/ath12k/mac.c
-@@ -3679,12 +3679,64 @@ static void ath12k_peer_assoc_h_mlo(struct ath12k_link_sta *arsta,
- 	rcu_read_unlock();
- }
- 
--static void ath12k_peer_assoc_prepare(struct ath12k *ar,
--				      struct ath12k_link_vif *arvif,
--				      struct ath12k_link_sta *arsta,
--				      struct ath12k_wmi_peer_assoc_arg *arg,
--				      bool reassoc)
-+static int ath12k_peer_assoc_h_flowq(struct ath12k_link_sta *arsta,
-+				     struct ath12k_link_vif *arvif,
-+				     struct ath12k_wmi_peer_assoc_arg *arg)
-+{
-+	struct ieee80211_sta *sta = ath12k_ahsta_to_sta(arsta->ahsta);
-+	struct ath12k *ar = arvif->ar;
-+	int ret;
-+
-+	ret = ath12k_dp_arch_get_peer_mgmt_flowq(ar->ab->dp, &ar->ah->dp_hw,
-+						 sta->addr,
-+						 &arg->flowq_args);
-+	if (ret == -EOPNOTSUPP) {
-+		arg->flowq_args.enabled = false;
-+		return 0;
-+	}
-+
-+	if (ret) {
-+		ath12k_warn(ar->ab, "failed to get peer mgmt flowq for %pM: %d\n",
-+			    sta->addr, ret);
-+		return ret;
-+	}
-+
-+	return 0;
-+}
-+
-+static int ath12k_peer_assoc_h_holq(struct ath12k_link_sta *arsta,
-+				    struct ath12k_link_vif *arvif,
-+				    struct ath12k_wmi_peer_assoc_arg *arg)
-+{
-+	struct ieee80211_sta *sta = ath12k_ahsta_to_sta(arsta->ahsta);
-+	struct ath12k *ar = arvif->ar;
-+	int ret;
-+
-+	ret = ath12k_dp_arch_get_peer_holq(ar->ab->dp, &ar->ah->dp_hw,
-+					   sta->addr,
-+					   &arg->holq_args);
-+	if (ret == -EOPNOTSUPP) {
-+		arg->holq_args.enabled = false;
-+		return 0;
-+	}
-+
-+	if (ret) {
-+		ath12k_warn(ar->ab, "failed to get peer holq for %pM: %d\n",
-+			    sta->addr, ret);
-+		return ret;
-+	}
-+
-+	return 0;
-+}
-+
-+static int ath12k_peer_assoc_prepare(struct ath12k *ar,
-+				     struct ath12k_link_vif *arvif,
-+				     struct ath12k_link_sta *arsta,
-+				     struct ath12k_wmi_peer_assoc_arg *arg,
-+				     bool reassoc)
- {
-+	int ret;
-+
- 	lockdep_assert_wiphy(ath12k_ar_to_hw(ar)->wiphy);
- 
- 	memset(arg, 0, sizeof(*arg));
-@@ -3702,9 +3754,19 @@ static void ath12k_peer_assoc_prepare(struct ath12k *ar,
- 	ath12k_peer_assoc_h_phymode(ar, arvif, arsta, arg);
- 	ath12k_peer_assoc_h_smps(arsta, arg);
- 	ath12k_peer_assoc_h_mlo(arsta, arg);
-+	ret = ath12k_peer_assoc_h_flowq(arsta, arvif, arg);
-+	if (ret)
-+		return ret;
-+
-+	ret = ath12k_peer_assoc_h_holq(arsta, arvif, arg);
-+	if (ret)
-+		return ret;
- 
- 	arsta->peer_nss = arg->peer_nss;
-+
- 	/* TODO: amsdu_disable req? */
-+
-+	return 0;
- }
- 
- static int ath12k_setup_peer_smps(struct ath12k *ar, struct ath12k_link_vif *arvif,
-@@ -4078,7 +4140,13 @@ static void ath12k_bss_assoc(struct ath12k *ar,
- 		return;
- 	}
- 
--	ath12k_peer_assoc_prepare(ar, arvif, arsta, peer_arg, false);
-+	ret = ath12k_peer_assoc_prepare(ar, arvif, arsta, peer_arg, false);
-+	if (ret) {
-+		ath12k_warn(ar->ab, "failed to prepare peer assoc for %pM: %d\n",
-+			    bss_conf->bssid, ret);
-+		rcu_read_unlock();
-+		return;
-+	}
- 
- 	/* link_sta->he_cap must be protected by rcu_read_lock */
- 	ret = ath12k_mac_vif_recalc_sta_he_txbf(ar, arvif, &link_sta->he_cap, &hemode);
-@@ -4106,6 +4174,14 @@ static void ath12k_bss_assoc(struct ath12k *ar,
- 	if (ret)
- 		return;
- 
-+	ret = ath12k_dp_arch_link_peer_assoc(ar->ab->dp, &ar->ah->dp_hw,
-+					     vif->cfg.ap_addr, ar->hw_link_id);
-+	if (ret) {
-+		ath12k_warn(ar->ab, "dp link peer assoc failed for %pM: %d\n",
-+			    vif->cfg.ap_addr, ret);
-+		return;
-+	}
-+
- 	ret = ath12k_setup_peer_smps(ar, arvif, bss_conf->bssid,
- 				     &link_sta->ht_cap, &link_sta->he_6ghz_capa);
- 	if (ret) {
-@@ -4590,6 +4666,13 @@ void ath12k_mac_op_vif_cfg_changed(struct ieee80211_hw *hw,
- 			 * bss info does not exist
- 			 */
- 			info = ath12k_mac_get_link_bss_conf(arvif);
-+			if (ath12k_dp_arch_peer_assoc(ar->ab->dp, &ar->ah->dp_hw,
-+						      &ahvif->dp_vif,
-+						      vif->cfg.ap_addr)) {
-+				ath12k_warn(ar->ab, "dp peer assoc failed for %pM\n",
-+					    vif->cfg.ap_addr);
-+				return;
-+			}
- 			ath12k_bss_assoc(ar, arvif, info);
- 
- 			/* exclude assoc link as it is done above */
-@@ -5093,10 +5176,18 @@ static void ath12k_mac_bss_info_changed(struct ath12k *ar,
- 	}
- 
- 	if (changed & BSS_CHANGED_ASSOC) {
--		if (vif->cfg.assoc)
-+		if (vif->cfg.assoc) {
-+			if (ath12k_dp_arch_peer_assoc(ar->ab->dp, &ar->ah->dp_hw,
-+						      &ahvif->dp_vif,
-+						      vif->cfg.ap_addr)) {
-+				ath12k_warn(ar->ab, "dp peer assoc failed for %pM\n",
-+					    vif->cfg.ap_addr);
-+				return;
-+			}
- 			ath12k_bss_assoc(ar, arvif, info);
--		else
-+		} else {
- 			ath12k_bss_disassoc(ar, arvif);
-+		}
- 	}
- 
- 	if (changed & BSS_CHANGED_TXPOWER) {
-@@ -6683,7 +6774,9 @@ static int ath12k_mac_station_assoc(struct ath12k *ar,
- 	if (!peer_arg)
- 		return -ENOMEM;
- 
--	ath12k_peer_assoc_prepare(ar, arvif, arsta, peer_arg, reassoc);
-+	ret = ath12k_peer_assoc_prepare(ar, arvif, arsta, peer_arg, reassoc);
-+	if (ret)
-+		return ret;
- 
- 	if (peer_arg->peer_nss < 1) {
- 		ath12k_warn(ar->ab,
-@@ -6735,6 +6828,14 @@ static int ath12k_mac_station_assoc(struct ath12k *ar,
- 	if (reassoc)
- 		return 0;
- 
-+	ret = ath12k_dp_arch_link_peer_assoc(ar->ab->dp, &ar->ah->dp_hw,
-+					     sta->addr, ar->hw_link_id);
-+	if (ret) {
-+		ath12k_warn(ar->ab, "dp link peer assoc failed for %pM: %d\n",
-+			    sta->addr, ret);
-+		return ret;
-+	}
-+
- 	ret = ath12k_setup_peer_smps(ar, arvif, arsta->addr,
- 				     &link_sta->ht_cap, &link_sta->he_6ghz_capa);
- 	if (ret) {
-@@ -7040,8 +7141,14 @@ static void ath12k_sta_rc_update_wk(struct wiphy *wiphy, struct wiphy_work *wk)
- 					    "failed to disable peer fixed rate for STA %pM ret %d\n",
- 					    arsta->addr, err);
- 
--			ath12k_peer_assoc_prepare(ar, arvif, arsta,
--						  peer_arg, true);
-+			err = ath12k_peer_assoc_prepare(ar, arvif, arsta,
-+							peer_arg, true);
-+			if (err) {
-+				ath12k_warn(ar->ab,
-+					    "failed to prepare peer assoc for STA %pM: %d\n",
-+					    arsta->addr, err);
-+				return;
-+			}
- 
- 			peer_arg->is_assoc = false;
- 
-@@ -8005,6 +8112,18 @@ int ath12k_mac_op_sta_state(struct ieee80211_hw *hw,
- 		}
- 
- 		ieee80211_set_active_links(vif, selected_links);
-+	} else if (old_state == IEEE80211_STA_AUTH &&
-+		   new_state == IEEE80211_STA_ASSOC &&
-+		   (vif->type == NL80211_IFTYPE_AP ||
-+		    vif->type == NL80211_IFTYPE_MESH_POINT ||
-+		    vif->type == NL80211_IFTYPE_ADHOC)) {
-+		ret = ath12k_dp_arch_peer_assoc(dp, &ah->dp_hw, &ahvif->dp_vif,
-+						sta->addr);
-+		if (ret) {
-+			ath12k_hw_warn(ah, "unable to do dp assoc for sta %pM\n",
-+				       sta->addr);
-+			goto exit;
-+		}
- 	}
- 
- 	/* Handle all the other state transitions in generic way */
-@@ -10683,6 +10802,20 @@ int ath12k_mac_vdev_create(struct ath12k *ar, struct ath12k_link_vif *arvif)
- 			goto err_dp_peer_del;
- 		}
- 
-+		ret = ath12k_dp_arch_peer_assoc(ab->dp,
-+						&ah->dp_hw,
-+						&ahvif->dp_vif,
-+						arvif->bssid);
-+		if (ret) {
-+			ath12k_hw_warn(ah, "dp peer assoc failed for %pM: %d\n",
-+				       arvif->bssid, ret);
-+			/*
-+			 * err_peer_del unwinds ath12k_peer_create() and falls
-+			 * through to err_dp_peer_del to release the dp_peer.
-+			 */
-+			goto err_peer_del;
-+		}
-+
- 		ret = ath12k_mac_set_kickout(arvif);
- 		if (ret) {
- 			ath12k_warn(ar->ab, "failed to set vdev %i kickout parameters: %d\n",
--- 
-2.34.1
-
+> diff --git a/drivers/media/platform/qcom/iris/iris_firmware.c b/drivers/m=
+edia/platform/qcom/iris/iris_firmware.c
+> index 21f57d37da18..ed2bd0e83797 100644
+> --- a/drivers/media/platform/qcom/iris/iris_firmware.c
+> +++ b/drivers/media/platform/qcom/iris/iris_firmware.c
+> @@ -262,5 +262,5 @@ int iris_fw_unload(struct iris_core *core)
+>
+>  int iris_set_hw_state(struct iris_core *core, bool resume)
+>  {
+> -       return qcom_pas_set_remote_state(resume, 0);
+> +       return qcom_pas_set_remote_state(resume, IRIS_PAS_ID);
+>  }
+> diff --git a/drivers/media/platform/qcom/venus/firmware.c b/drivers/media=
+/platform/qcom/venus/firmware.c
+> index 3a38ff985822..3c0727ea137d 100644
+> --- a/drivers/media/platform/qcom/venus/firmware.c
+> +++ b/drivers/media/platform/qcom/venus/firmware.c
+> @@ -59,7 +59,7 @@ int venus_set_hw_state(struct venus_core *core, bool re=
+sume)
+>         int ret;
+>
+>         if (core->use_tz) {
+> -               ret =3D qcom_pas_set_remote_state(resume, 0);
+> +               ret =3D qcom_pas_set_remote_state(resume, VENUS_PAS_ID);
+>                 if (resume && ret =3D=3D -EINVAL)
+>                         ret =3D 0;
+>                 return ret;
+>
+> ---
+> base-commit: d135ab453a7400a34930bdda1ef4bdc8acfac80e
+> change-id: 20261027-pas-id-media-7cc70fc5716f
+>
+> Best regards,
+> --
+> Sumit Garg <sumit.garg@oss.qualcomm.com>
+>
 
