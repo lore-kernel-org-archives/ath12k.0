@@ -2,114 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02532606A68B
-	for <ath12k@archiver.kernel.org>; Fri,  4 Dec 2026 17:21:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A447A606A322
+	for <ath12k@archiver.kernel.org>; Fri,  4 Dec 2026 21:15:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ESF0c+ku;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=osnLq6Dc
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WvjPCaWT;
+	dkim=pass (2048-bit key, unprotected) header.d=candelatech.com header.i=@candelatech.com header.a=rsa-sha256 header.s=selector-2026-11-03-0 header.b=KXg/Q3nh
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:MIME-Version:Reply-To:
+	Content-Type:Subject:From:To:MIME-Version:Date:Message-ID:Reply-To:Cc:
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=RMdA46D7mnhaxrswBFsjMvasTgHXG65uDffuR0s5L2E=; b=ESF0c+kuNoh16CI7yEDkA682yz
-	b6xMg0nC/PtpLNwc+scN1/aqsqCaUZwYKScvaIdWw0K1WWVliFQTvuFtaYsV7KhUO7UOB/wYTDhoR
-	kzWb2GRA1yCT4iqQvfj+54vbGgm6QSJWTW5OeAJIJfK2VCiI2Fe6b+CFBessfZW5AIep0lR4Ar2Pe
-	d0Y/OcbTfT97O0zbZqVvKoZy8HQTbhEr/x1191n8Q6lBE8tWxWJp7UgYoLvAZfawmLXUrVxRagkqo
-	NRO71pVq7GZVrt1tEZMdZUDkEg6fzM/ddPpbfT2yuyk3mT8X4jFHIeFCh+ZWQSM3seoLz7qRY3KMQ
-	q9w5Uevw==;
+	bh=UFbXWrEFoCsAso8+l6YmrWH/1fKDw3rSq+y23HwtJHA=; b=WvjPCaWTklJqRnpzNG2ZenEbpv
+	9K57qsxh5rrCRC9aASn4aruVaYpVRC/OWK0d9qVVVbj1gBpN0UCZO3zHj2vFqhE5yTkLEYX0XY9nl
+	I5xwK7X0JY+R0W7+JG7/GTWUyNlXSfNQV5ahlFrOL7I+OBppAHkVkHFyIObVB325VwHj1L3uAxGd8
+	9LZLZGx/Zrw8CxhRYy8Enqf0xkc4coPDhDUhwBOHF8cUNoFzb+VTacTB4+10dPmRwuLjzQU9r/i4T
+	Islp3g2jXwhvABDlIUwx2VtIGqqhzp1vyHxTeTgbCE/OfLclI6mdglc5RDcMEhjFhsJtyZccavns4
+	/hiMmnvw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZWyF-000000013DP-3Yew;
-	Fri, 04 Dec 2026 17:21:19 +0000
-Received: from mail-oi1-x229.google.com ([2607:f8b0:4864:20::229])
+	id 1xZacN-00000001Vwf-48Hn;
+	Fri, 04 Dec 2026 21:14:59 +0000
+Received: from dispatch1-us1.ppe-hosted.com ([67.231.154.164])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZWyA-000000013BB-1RzV
+	id 1xZacD-00000001Vuu-3plW
 	for ath12k@lists.infradead.org;
-	Fri, 04 Dec 2026 17:21:18 +0000
-Received: by mail-oi1-x229.google.com with SMTP id 5614622812f47-563a0462094so764021b6e.1
-        for <ath12k@lists.infradead.org>; Fri, 04 Dec 2026 09:21:10 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796404870; cv=none;
-        d=google.com; s=arc-20260327;
-        b=kALg5NciKPDNaikY1jUT4tpJ8sZJNY9TNXaOR1C2jztJDxGHjWlWY0NuVOY5P14Im5
-         BVhksSRfmhFnwZcDmuCMIN6IWFFvh7JX1Dpk+tUG3NaiZpC967uBB6V/Lj17sb/JKi/q
-         VxVE+wMDcCV8wroi3E7QLGbjSL3UpmnY+X9wfPEGw0euTpUxbiDOrtIZy27gO+jmGgkz
-         4DIPyCvxUpsEsV8F/7CFJWc8QtZhc0mqn6xAKN9asyNWGErtAreUF++0Y7zfX3m8QfWp
-         SWD/eWV5MRlh9lGt5GtEBO2Foz5tyCXBweMvXxbC6kINy1XbZ6ZZgSt3CLOmuUPO/VjW
-         5/7Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :mime-version:dkim-signature;
-        bh=RMdA46D7mnhaxrswBFsjMvasTgHXG65uDffuR0s5L2E=;
-        fh=ZLejeGbso8Nd7rOvqxIL5YLxwxDp7rJ7fOYsIum1vzQ=;
-        b=B0+dB2aqtjyoZrgidJ1/YAo9llkOu5IgmrbeS6yNq8pZ159kO28OMnaDIDzapZZG+R
-         os+E9lfz9B9ddwB8gkvDVK4kVqQNwQVwbawlWFGjEli1EN5VNSirGVu2JQ0uvP9Q7H2d
-         wYGJclE1t4VORw2GJIrUEKvbd05sNufBnf1kasjUX1qIqiiuF/Pap9JO3sIRovXY4ntR
-         RfQOK3pIBEtN50rF/mdsJ5OVi/rKRFRYoDkt7+xhkpujbYGguBMwX3UVHGxfRrxGPQLP
-         iwWNqYD8DnxzJ3zUd3lYg6JaDTBMYo1jkRAl5kEfcLWI6aF4O3s2MPyxuh5XrOJeLxgf
-         NkJw==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796404870; x=1797009670; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RMdA46D7mnhaxrswBFsjMvasTgHXG65uDffuR0s5L2E=;
-        b=osnLq6DcF2XtE+b3Oe4AWFXD+/6XP/oeoD9bfFMVO+iBSq1xaJDYvTFay0bJo8P8eo
-         DN4LwWhVw0txQGLUu65r6a5W8XtpMuIKJah3PRGUgZONg0jthHNPRblrP2QT80jh+U2E
-         AwZkHs5T4WFFRFAh3DQX1enSgBXpfnzfFs/ntCjDYTA7GUMj4gOOPfPWcKaz756PGYWA
-         viOWFMA2aPi9+tkwCIK4xz/lVfB6NJSG6AC0cgHZrDBy0kGW3zOwBITe0cdFHpEbuuEr
-         vZiaIIaeiKmpnQaraUD7sq0cpsXSu6w9+XfRdowRyaRpRNvOhmrH4L6WB+YZntX5+sDx
-         dbxA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796404870; x=1797009670;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=RMdA46D7mnhaxrswBFsjMvasTgHXG65uDffuR0s5L2E=;
-        b=U4IsWKiZMR6x9C4NSG55MgXEjpMfRMIzVwBuBL3P3CaD4382QzW5c+n/Kym5BsDEuy
-         AOPb8gCF6bhZP+W0es03fgYlnTSdYGPKg0H+c+HjnbLsZvBFIczqxnBUtDu4hbQfkNvh
-         4F8WSDwXeQI//4bhmIjREzR3gY+e3mN7BwYltYutCEOZd97n57jMa7kk2wVEEmWuhRw0
-         EVdCBjPvteebs1kgVHGtbV9mskKD59QevAC+r+dAy1ropGAWyO0pU4LFUL1GPrjr0kYb
-         bP9blXwDAuSpJbUXcS1SUT7XmQKEF3j3tdfTV3+6Hbz6qKZ46TYPVoHDqiTZN8aIZpdF
-         E3zg==
-X-Forwarded-Encrypted: i=1; AL+hErGgd7jM3xr+MxFpjAKeApjNoQfsigHCPaB9wJNBHgEyAbdsyuPPG4wBENfRSLEljhheUCs5HY8=@lists.infradead.org
-X-Gm-Message-State: APuU4Z8rYxeqgFcvRL2EQXqQzAhJ4TUKylcbiyKfJrn4Vyt/wsulFEXY
-	9WcDqI08AU20AdC8PA+VjXK/tXpQKbJzMk3tZ/WgHs57EfnINfNiDrjLyjaLJf8ZNSMMyza+J9Z
-	p3wOFpKaYhTb7FkB3HY8HTnQPbBWnDf0=
-X-Gm-Gg: AZFdTZf+jEYOYP8d3M1bSoEdxBHMI98lUEZa04Wrfr8ZhvDdxjeP2l1g1H5JJnV63ef
-	Z6zT7kSGM1qUd+pnvdX6idAN6SWBW+RX6L0fLBYeChH2ILlwVJO9MZac9v2IlSCujvKHJMVnrQS
-	pXIArPIxjL5SuMHQpdJteujHXoTKYHhezzCRnvrztoFr2vY+HpbKh5LCGrHxwb2arXYtQX8PI+X
-	qjAXmnhNP5amZqqq9tP/VWn0KUjOYvBJnatUsH/i7Rig54VfjDDBvLU0HtqrWJkNvU6lK4UFqI1
-	j/sbXqp0AmYsVvzuE62tAJeyS9l61EiSZH4IlyDF0d/hKqMmHf/po46+BNYoY4/lBLADaII3AP1
-	4ohEIaHe4R34xf8gfjG7u1NdWIHglTDZXSHfpE9BKhLQ7XkkZeAWntIIZBGqpWkcYzdguuisdPu
-	5plUWlaJQSexO08KGhiw==
-X-Received: by 2002:a05:6808:1991:b0:55b:fcf7:61f8 with SMTP id
- 5614622812f47-57f2082f021mr3217089b6e.40.1796404869942; Fri, 04 Dec 2026
- 09:21:09 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Fri, 4 Dec 2026 09:21:09 -0800
+	Fri, 04 Dec 2026 21:14:58 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=candelatech.com;
+ h=content-transfer-encoding:content-transfer-encoding:content-type:content-type:date:date:from:from:message-id:message-id:mime-version:mime-version:subject:subject:to:to;
+ s=selector-2026-11-03-0; bh=UFbXWrEFoCsAso8+l6YmrWH/1fKDw3rSq+y23HwtJHA=;
+ b=KXg/Q3nhoMjn8Xhs3+wSRg88jCpiUpEPvOAElLoKdq5ogBhFhbYYC2L1gGx6KGN/G+E9JbK2OZRFhDqx1QgS/mO8R5zDhI+Y6I2vVrHoqL3+GZJdDv60YTeGq/BgZO+pezCkevqiKpoBbSrkVWvPa+HlxmsjB4A76qJXmwEdLm2SqrXUAO/41CCCzMB9eXDyoF946yxbL6OnBbbb1xgHhF3E6l4PEkrgnW8smgAW84n2ANHhSNTklCXENVW9qktuA9J+hIu3k/A4ufZaXGw9RqQ0a1XWzE3izIei+4E2t7Bc50NTACGfXJuQMmYd/1JRKV0j1hFIW/ztHJkjTlK2Lg==
+X-Virus-Scanned: Proofpoint Essentials engine
+Received: from mail.candelatech.com (mail5.candelatech.com [208.74.158.165])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx1-us1.ppe-hosted.com (PPE Hosted ESMTP Server) with ESMTPS id 50B77B0005C
+	for <ath12k@lists.infradead.org>; Fri,  4 Dec 2026 21:14:47 +0000 (UTC)
+Received: from [192.168.100.159] (firewall.candelatech.com [50.251.239.81])
+	by mail.candelatech.com (Postfix) with ESMTPSA id 958FA6034A
+	for <ath12k@lists.infradead.org>; Fri,  4 Dec 2026 13:14:46 -0800 (PST)
+Message-ID: <05794dca-42cd-ece3-5322-6d9f6f323f36@candelatech.com>
+Date: Fri, 4 Dec 2026 13:14:46 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-From: Max Farrell <maxffarrell@gmail.com>
-Date: Fri, 4 Dec 2026 09:21:09 -0800
-X-Gm-Features: Aa3M54q4KMHQkguMn9tEjy-ddgxZytHe66Phs1MJEsJopHaE_DpUX3wKoFHgUuw
-Message-ID: <CACdVu_xUzCD_X9HVL4e01CvRddrDyMFgKmzJjAuNAR1FHwCcCA@mail.gmail.com>
-Subject: Re: [PATCH v2] wifi: ath12k: restore country code during resume
-To: stian@pokerfj.es
-Cc: jjohnson@kernel.org, baochen.qiang@oss.qualcomm.com, 
-	ath12k@lists.infradead.org, linux-wireless@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Bad-Reply: 'Re:' in Subject but no References or In-Reply-To headers
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:102.0) Gecko/20100101
+ Thunderbird/102.15.1
+To: ath12k@lists.infradead.org
+Content-Language: en-US
+From: Ben Greear <greearb@candelatech.com>
+Subject: Compex qcn9274 NIC won't load in 7.4.0-rc3-wt-ath+, x86-64 arch
+Organization: Candela Technologies
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-MDID: 1796418888-L6oJCHGnzP8W
+X-PPE-STACK: {"stack":"us5"}
+X-MDID-O: us5;at1;1796418888;L6oJCHGnzP8W;<greearb@candelatech.com>;5bad664179c033c86d3002bbc8bae2aa
+X-PPE-TRUSTED: V=1;DIR=OUT;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_092115_109526_A4AFB357 
-X-CRM114-Status: UNSURE (   2.74  )
+X-CRM114-CacheID: sfid-20261204_131450_726259_F2EBA94A 
+X-CRM114-Status: UNSURE (   6.75  )
 X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+X-Spam-Score: -2.8 (--)
 X-BeenThere: ath12k@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -120,28 +75,54 @@ List-Help: <mailto:ath12k-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/ath12k>,
  <mailto:ath12k-request@lists.infradead.org?subject=subscribe>
 Sender: "ath12k" <ath12k-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-3.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Stian,
+Hello,
 
-I'm seeing the same reconnect delay on a Snapdragon Dell XPS 13 9345
-with a WCN7850 hw2.0 (17cb:1107) and firmware 0x1103006c.
-NetworkManager took 16.6=E2=80=9316.9 seconds to reconnect on nine recent
-deep-suspend wakes across several Omarchy 7.3.6 builds.
+I'm trying to bring up an ath12k wifi-7 radio in an x86-64 PC (Fedora 43 OS, but doubt
+that matters).  The radio is from Compex, chipset qcn9274, a 2.4GHz only 4x4 MIMO m.2
+NIC.
 
-On 7.3.6-28-omarchy, the card reported WORLD immediately after wake,
-switched to US about 7.3 seconds later, and connected at 16.9 seconds
-on 5 GHz.
+I'm trying the ath-next tree from a few days ago, no local modifications.
 
-Is there a newer revision or branch you'd like me to test on this
-machine? I can compare reconnect times across several suspend cycles
-and report back.
+The driver will not load.  Any suggestions based on these errors below?  I'll
+be happy to provide extra debugging if anyone has suggestions.
 
-Patch v2: https://lore.kernel.org/r/20260720120913.100604-1-stian@pokerfj.e=
-s
+root@ct527-e867:~# dmesg|grep ath12
+[    9.747705] ath12k_wifi7_pci 0000:0f:00.0: BAR 0 [mem 0x82000000-0x821fffff 64bit]: assigned
+[    9.747722] ath12k_wifi7_pci 0000:0f:00.0: enabling device (0000 -> 0002)
+[    9.747751] ath12k_wifi7_pci 0000:0f:00.0: Wi-Fi 7 Hardware name: qcn9274 hw2.0
+[    9.747860] ath12k_wifi7_pci 0000:0f:00.0: MSI vectors: 16
+[   10.528635] ath12k_wifi7_pci 0000:0f:00.0: qmi dma allocation failed (29360128 B type 1), will try later with small size
+[   10.536659] ath12k_wifi7_pci 0000:0f:00.0: memory type 10 not supported
+[   10.542039] ath12k_wifi7_pci 0000:0f:00.0: chip_id 0x0 chip_family 0xb board_id 0x1 soc_id 0x401a2200
+[   10.542041] ath12k_wifi7_pci 0000:0f:00.0: fw_version 0x150c0673 fw_build_timestamp 2025-04-24 15:13 fw_build_id 
+QC_IMAGE_VERSION_STRING=WLAN.WBE.1.5-01651-QCAHKSWPL_SILICONZ-1
+[   12.565502] ath12k_wifi7_pci 0000:0f:00.0: HTC Service WMI MAC1 connect request failed: 0x1)
+[   12.565510] ath12k_wifi7_pci 0000:0f:00.0: failed to connect to WMI CONTROL service status: -71
+[   12.566461] ath12k_wifi7_pci 0000:0f:00.0: Invalid module id 2
+[   12.566467] ath12k_wifi7_pci 0000:0f:00.0: failed to parse tlv -22
+[   12.980067] ath12k_wifi7_pci 0000:0f:00.0: ignore reset dev flags 0x4212
+[   17.899810] ath12k_wifi7_pci 0000:0f:00.0: failed to receive wmi unified ready event: -110
+[   17.900074] ath12k_wifi7_pci 0000:0f:00.0: failed to start core: -110
+[   17.901547] ath12k_wifi7_pci 0000:0f:00.0: qmi failed to send mode request, mode: 4, err = -5
+[   17.901549] ath12k_wifi7_pci 0000:0f:00.0: qmi failed to send wlan mode off
+root@ct527-e867:~# cat /proc/cmdline
+BOOT_IMAGE=/ct7.4.0-rc3-wt-ath+.img root=/dev/mapper/ctvg-lv_root ro resume=UUID=4919ae69-6b7b-4289-a967-4b4c7f4fec20 rd.lvm.lv=ctvg/lv_root 
+rd.lvm.lv=ctvg/lv_swap fsck.mode=force fsck.repair=yes biosdevname=0 intel_iommu=off pci=pcie_bus_safe audit=0 selinux=0 console=tty0 console=ttyS0,115200n8 
+mitigations=off cma=128M pci=noaer
+
+Thanks,
+Ben
+
+-- 
+Ben Greear <greearb@candelatech.com>
+Candela Technologies Inc  http://www.candelatech.com
+
 
