@@ -2,80 +2,80 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C0AF606A335
-	for <ath12k@archiver.kernel.org>; Mon,  7 Dec 2026 09:24:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C471D606A31D
+	for <ath12k@archiver.kernel.org>; Mon,  7 Dec 2026 09:24:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sljCHBUN;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=hWlXndAZ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RZL6cBTe;
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=nNP88cYS
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=EpID1n4rPZ0CmE5V6jDIVxwwxZQDKl+p83p/n2gmicQ=; b=sljCHBUNXW/xte+83uaz0m4tjg
-	MwscyUXLjzf7oTbwtP9ILB+j2tDTj1945MJeHfVUY6bowTtjxcaIeNKracm014TyYOZFUZxAYxAkf
-	tP/iZHdXHLpsMqAztM/ktpkhY/8Z2NhvnOF4zZVDoTUOg833SHZNXSfB8rILRFnGZMMtLrU6YYbE9
-	qkxutEz0lASoyNwNgzWVJrOGokOqxKuwPBy+W8z1Gmhd1maQr8K4PP1kHeJAUIeEXqFN0/97qa8vT
-	ltegCAELzaeq8TrZVqoN8JsQmTMjE4EYwGEMKJ+q5+7C74BNHXooqngAjHXf1n3gEcInxHw5cR3qE
-	fyK5OC1g==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=y6e8zARVIq3EVFjiOlieRgYrKv0uw0MRD+feGf9Rk+Y=; b=RZL6cBTe64+5gr
+	fKjzKDfHeoa69ogSDi5tKkEnZQGlwZ3zoF2Fa3AweJk57eRtuhBnmDCfIHialqd9iRTdNGO3AwpgV
+	xtbRLlxQuvehCstFiiSbc67w7LZecPxYXln3ETwJqgI/POcfDhEwHdZRN9RNZa1T+l9bjLi+31jru
+	jCOI77MRD7J+Wm3qlndbS7bCKazu9FA0C1QZ0o1ac16ZYRxCmPw9zWDJ7u6ACvfRH9SnVaDkhqhu5
+	/b+tU9rhZn3uHphAw60XvhZM8Qi/xoSO6N57HBs/s6FIdI6cEQxFSF+//cKlBu+8g/313WfJYlZAJ
+	9kUDip3GpKxrGATgOZxQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaUxD-000000054a1-0tu9;
-	Mon, 07 Dec 2026 09:24:15 +0000
-Received: from mail-ed1-x535.google.com ([2a00:1450:4864:20::535])
+	id 1xaUxH-000000054gF-1w8k;
+	Mon, 07 Dec 2026 09:24:19 +0000
+Received: from mail-ed1-x52f.google.com ([2a00:1450:4864:20::52f])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaUx6-000000054XN-2wgU
+	id 1xaUxD-000000054Zb-3xtF
 	for ath12k@lists.infradead.org;
-	Mon, 07 Dec 2026 09:24:11 +0000
-Received: by mail-ed1-x535.google.com with SMTP id 4fb4d7f45d1cf-6b4bd3d98bfso3811122a12.1
-        for <ath12k@lists.infradead.org>; Mon, 07 Dec 2026 01:24:08 -0800 (PST)
+	Mon, 07 Dec 2026 09:24:17 +0000
+Received: by mail-ed1-x52f.google.com with SMTP id 4fb4d7f45d1cf-6ba380cd8dbso3846565a12.3
+        for <ath12k@lists.infradead.org>; Mon, 07 Dec 2026 01:24:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1796635446; x=1797240246; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=EpID1n4rPZ0CmE5V6jDIVxwwxZQDKl+p83p/n2gmicQ=;
-        b=hWlXndAZfrUZh0NlO3m1qxFKVPYXRwewC6fPkQ7s1g+yIdblouej1nk+X5hTPuybjc
-         YkG3QVr6h0H6LlcjlN7CsQHCj7Gsh+v5QDs9Dp/8LoBmZ9ZcOHQ2ZlUbO3TtBB7+4D+H
-         0pUZ7M7Lif18CfemejzQ78Mmrgeqb/5RmVVrCOju6zRc8WgAoQ5HZcnvXgLS+doGJWcB
-         1A7F4U/Q19M9DxiOW1Yclt+33+TMWFbmCaEgsODkNJaxKI2vgLIYBaUngz9sF0BkwHYt
-         OgfIyjkJiDexYo7vgG7SDIaC0gHxTxd4+rlcFPIZupWcAE+rQdPuSm1siga8q6jsCis7
-         e00g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796635446; x=1797240246;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=bairaktaris.de; s=google; t=1796635452; x=1797240252; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=EpID1n4rPZ0CmE5V6jDIVxwwxZQDKl+p83p/n2gmicQ=;
-        b=FtPq32eY5NWWL+rXQCIgcJ9e5N5mqsRxzeDHX7kL25PEAIm8GTeOeW4QyWTJJXAtd2
-         9YWqtBosZ4H5ZMX9gPPnFyz5sil8Czv69v1L5HI9cbAuXOhe8tLIJju2Sk5e5BBl5CVm
-         GByKAJG8glkWUJ8Fd1z0W3mLteUbEpkaiGnhFtoy8w2ERk0V4iyDRlTD24+IMx4vwOoQ
-         eRq7P5qlTbUvNARAScKeujOSMfvWfgDxGZgXUJaRk1jCn30539MJQYBUbUMxA2IqT+4v
-         +mGtoIVeC/NpwuFqdAKJB8GPbD6jIu1RNEQ271WNWNzmjq9A/u1rdTpkhgkxSJxgMw8K
-         5pOw==
-X-Forwarded-Encrypted: i=1; AL+hErGdlvyRKMyNJ+N6FTEY/ngpP8s9jBZ8g9bNm4/xTjixy3D4jXbq+9IbL8jbLEnls14WGznVd1A=@lists.infradead.org
-X-Gm-Message-State: AB4q+uFm25mPitUf4SOSihi5E2BH3cUC1/o4eZTKYPFZqTpbBSzfa2ET
-	Dxm5KftQun/E67rGHMfTAE5+YF/VtfpfrdnI9Q+9Q+5L9VKOKALulESoGP4iet843A==
-X-Gm-Gg: AZFdTZd2CFGZDxsMTpXkSaqOu555zrsDTyiWg4vnswDAZiFblZryn/VfLcNkPgwfB0X
-	3sCWOqQB0wE89WsKQbUvoWXgi4zHYslDHGzC9A5kx/uvkuVTNn5chS70sQuMAYNeUW2qwCLOC/H
-	5KP/AqyGm4pXVFvtt8ley5k4gh0gYKd65c8gWaRzq7j4KecFTRZLe3gRSq8AFxvZra3S9dYwqha
-	nyuw2ovYO+wChg8OBs4Rp/t/AkPu9KkDBrt5qT9Vnh6SNmlssn8+3dl/E9AMnnpx/rOYxdJZiEW
-	CMBCJkF/Z0ZYp6BbS6P6yGqvNHCoXYj0RKZq3B9Ev1DoS5F6P1pUFjUmk/o8CJdrIcIrP4TzJwz
-	g1YY7JNHzqd2BK/NlLbtQyfw41+mpIOp58wabOPem5xNavoc5Lcao6DHW1kRBArANPYn35su5oj
-	4a78hSpXcEjWSla7NEv3HhEtWEq61lwDCrWwZhOCaH3IVZPYCpEX37WYCi4CdFHiKnxjUnnG1zu
-	5dgQqlIwsr6o6I/X0kXaA741hgUFbEvihUIqxqzmikWfI25i5Vrco/imqgzLDrIhBcEGvMKEH0E
-	Nvk1i5PsC5v/ZAE29gbAm4DDDv9AnljtJcNR3sg1IhWPMrk3hatDsIVqRkChbeDXd73beWkmlY4
-	OITsPwhjFTV8rcOikxTGMIUIcOo1wlHel8ASElOUSH81+o4ROh1qRErmK12jNwlKQnckrwHDX7S
-	Iciat4qnlOJOWXkBm+nXOc61IRLnERuCyoPWFeM3TjVf8AVMkMuV88iApILwlG7EEuumJb7+mTa
-	Q8YdjZLJNWDvok7dLD1Dhfndev12cl1j6UC3VDuKmSnN8UrC61mawapysCQFxy53ObdiQlVzYPe
-	g0OfcFKj+HMhtx0rNMySm9/FX6rceMEn
-X-Received: by 2002:a05:6402:5486:b0:6b9:c43e:19df with SMTP id 4fb4d7f45d1cf-6bcc1f46cd8mr5560791a12.41.1796635446497;
-        Mon, 07 Dec 2026 01:24:06 -0800 (PST)
+        bh=y6e8zARVIq3EVFjiOlieRgYrKv0uw0MRD+feGf9Rk+Y=;
+        b=nNP88cYS6LZ2ozoZIgiSuovxHyqxnQdiuPZ4ay4fOFkEWE+9mabJ1C/uZmxM6BJVaC
+         7L6pdwn9ThQ1E3WVbMmNZnnuFfSBgcRaNjqwJHgIpxPPdabvXOCPpCsDcrLhLXYvPa1A
+         Y/SGzuo+v7iv8tUo7It1QrSgvMJBzmYFxfhNkfuZb4O/lhkfSxcuO3FLaXKC5PFaM5zY
+         qIfzaoF76ZeN+jb4wg0UF9YEllQpQ2uSuDdcC2R4LWmSD/qyBTieKb+bJWGjp/Ic++5X
+         1FBQELIsWZlm81GXWipe5t8CzX2BMjaf46/VrOGy0HGCxE99mmRUJKNUjIaQVPIwjT3f
+         El5w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796635452; x=1797240252;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=y6e8zARVIq3EVFjiOlieRgYrKv0uw0MRD+feGf9Rk+Y=;
+        b=hpHPzqZ62GmQe6vTgnsZKoaUzPuvcAaYeA71cAg9scq9vvF+Z8D3QckfX+SWn0rgOa
+         yc4q8nJK/jHSs9zW71Px0kgvnUxyAn9Ixg1PcO69C96NY+4Q7pWu+/t8ViEn4nhPlI0N
+         0cqVMOk90OMMJRn81VaFHHzo1k33SeAvVf0IRP3HKH6T8lZnjJHEpjAFmE61L2GtG/eV
+         8ZDpufsW/NqriVEkNH+GvNbeuAJqGjl3dX08lIXng0FAq8YI2mztTqSFTHKdnZc12ITy
+         Hagb4ntzTCYh5V0ir7GWyiF+p1CXD/2ggbu6y+TMWfLADBqOdOqkdOfTAAeCZEsdCGyG
+         vVnQ==
+X-Forwarded-Encrypted: i=1; AL+hErF+oqSYlEefvjoMt4QqDcPpz5rbESJz01kVdu+5Mp9FqGKNn1xuvDU7Bus2hIVgZiTH0h0tpIo=@lists.infradead.org
+X-Gm-Message-State: AB4q+uFW3WHr+ga19Su1sMV+QEQ1ByTmsv1PTEvLNLHoiKPhrqIdEHKI
+	zAxZjDtZKYrQALPxVi9XCCh4iIL9ePZp6iIywlDBR96t2g6mNFdo6CbXiasDpfEDkA==
+X-Gm-Gg: AZFdTZdzY1nubYstCnVWTN3+9Jw1IZaMp4xSWxkRsTdao+Ar0ARVfLeezFnGUS9eLHo
+	Xve9KZdcwDb6f6aSipCk+Jafp6TFKZd6BCpVt3JJ0IrMs8YG2InEmYtIKVixc6yhOgmoDZNnR9k
+	UmA9CDtg9jRGnsCmkbApPW/R/hUArZPZcOX+KxprL6HrofzCJHpwkuy6+3qJCh8+0EGavm/lEae
+	9VIo9h0qzRnjJkwv7V+wobtuLcWg1n0D6yIO8ozSWIujGJYsuMqvCIT3G9/kSDRud4WRM2bJpSb
+	G8eHzmefAg3fSjmt+hPTZMe/RoFFMOoOcAn0f5uoX4hKHt6K/i25qhom8RRxtLpM8gYNYz8haaC
+	zOWmIBiXvynkd2qs1BXd2U2xbhe+15/u60pj4DuKHwfycqBDXZoaB+LmeEZSCIGHsS/ka1XXLyc
+	eqNvhAu3pund+0y4lbdF9jLVhPkNNVCgPUbMLN5EobSm5oEPJSPAoZAAkvnqetm7FCjuNZI4+ZA
+	B5Qaa0PL59e9+7To7RoiaYvlOwsSDVOJoe+fut2qfNMbOasH6Yq8/qNUL7DCq92sT4eW7rR8tbF
+	Mti4oBujQpC+lNZujbjurI290NPq7QP7XSx1Kw1zUArwxSSlgTri/WazfNJuhkMaDOIKzUPf9Rz
+	BfCU1AZHb09bt+vGIJuDh+7fAw0O1OgKqy8BJ05QP2NOB6y/mi/GypQjES1wGEnsjlGM7nKUcag
+	EVQao2EVsQhpk875DWUEFFCjigtI+kPAlv10CnuBqFbFpYAUZ+Pfh1AVglP02wBkzcaFZBl1O2b
+	u1zM+YDa79DcjRpvsi+7jD+koCsAaXkyS33kw8DnKwEjZoIfHlgd+Qoh9yfssf0qmvjP3do54I3
+	7GduzP03BZA=
+X-Received: by 2002:a05:6402:2b92:b0:6bb:b89:8ee1 with SMTP id 4fb4d7f45d1cf-6bcc192d7bfmr5623316a12.41.1796635452225;
+        Mon, 07 Dec 2026 01:24:12 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net ([113.30.220.22])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbbfba586sm2949125a12.15.2026.12.07.01.24.03
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbbfba586sm2949125a12.15.2026.12.07.01.24.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 01:24:05 -0800 (PST)
+        Mon, 07 Dec 2026 01:24:11 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Jeff Johnson <jjohnson@kernel.org>,
 	Johannes Berg <johannes@sipsolutions.net>
@@ -93,16 +93,18 @@ Cc: ath11k@lists.infradead.org,
 	Sriram R <sriram.ramachandran@oss.qualcomm.com>,
 	Karthikeyan Periyasamy <karthikeyan.periyasamy@oss.qualcomm.com>,
 	John Crispin <john@phrozen.org>
-Subject: [PATCH ath-next v2 0/3] wifi: ath11k: merge the TCP segments of a station in the REO reap
-Date: Mon,  7 Dec 2026 10:24:01 +0100
-Message-ID: <20261207092404.3302929-1-julius@bairaktaris.de>
+Subject: [PATCH ath-next v2 3/3] wifi: ath11k: merge the TCP segments of a station in a REO reap
+Date: Mon,  7 Dec 2026 10:24:04 +0100
+Message-ID: <20261207092404.3302929-4-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261207092404.3302929-1-julius@bairaktaris.de>
+References: <20261207092404.3302929-1-julius@bairaktaris.de>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_012409_209988_E05C759A 
-X-CRM114-Status: GOOD (  15.02  )
+X-CRM114-CacheID: sfid-20261207_012416_261904_C145635A 
+X-CRM114-Status: GOOD (  28.34  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: ath12k@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -114,164 +116,588 @@ List-Help: <mailto:ath12k-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/ath12k>,
  <mailto:ath12k-request@lists.infradead.org?subject=subscribe>
 Sender: "ath12k" <ath12k-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-With this series, a TCP upload of one HE160 station through an IPQ8074
-access point takes 14-16 % of the four CPU cores instead of 19-23 %, at
-the same throughput of about 890 Mbit/s.
+Every MSDU the REO ring hands over goes to mac80211 on its own:
+ieee80211_rx_napi() runs the 802.3 receive path for it (the station and
+its fast_rx, the station and netdev counters, the control port check,
+the internal forward lookup) and passes it to napi_gro_receive(), where
+the TCP GRO of the netdev parses it again and merges it into the
+aggregate it was building. For a TCP upload of one station at
+850 Mbit/s that is about 70,000 frames a second through all of it. In a
+profile of such an upload routed by an IPQ8074 (one run), the GRO
+functions (dev_gro_receive(), tcp_gro_receive(), inet_gro_receive(),
+tcp4_gro_receive() and their helpers) take 7.9 % of all samples and the
+mac80211 802.3 receive path 5.2 %.
 
-On a Xiaomi AX3600 (IPQ8074, four Cortex-A53, 5 GHz HE160) running
-OpenWrt's 7.3 kernel with wireless backports that carry this series,
-its prerequisites and further datapath changes of mine, frame_mode=2,
-one HE160 station with 4 TCP streams, the merge switched off and on at
-runtime by a test-only module parameter, 3 runs per cell, arms
-interleaved, means:
+Merge the consecutive segments of one TCP stream of one station and TID
+of a reap in the driver, as GRO on the netdev would merge them, and
+hand the run to mac80211 as one GSO frame. A run is opened by a plain
+ACK segment, and joined by the next segment of the same stream with the
+same receive status, Ethernet header, IP and TCP headers but for the
+ID, sequence and checksum; any other frame ends the run before it is
+handled itself, so the frames of a stream keep their order and no frame
+waits behind another stream's. The run ends at a segment that pushes, a
+short one, the GRO size of the netdev and its segment bound, and at the
+end of the reap; nothing is held across reaps.
 
-                        Mbit/s      % of four cores   busiest core %
-                       off   on       off    on        off    on
-  routed up, IPv4      891   888      19.0   13.7      51.0   31.4
-  routed up, IPv6      891   891      21.9   14.8      29.4   21.3
-  bridged up, IPv4     889   900      22.5   15.3      50.8   37.9
-  bridged up, IPv6     883   881      23.1   16.3      36.7   24.2
+The checks that decide how mac80211 takes a frame stay per MSDU, since
+the run is built from MSDUs after ath11k_dp_rx_process_msdu() and
+ath11k_dp_rx_h_mpdu(): only a frame that goes the 802.3 path to a
+station on its own merges (Ethernet decap, unicast, a peer with a
+station, not EAPOL, not of a 4-address station, one buffer, a checksum
+the hardware verified, no FCS or MIC error), and the PN and decryption
+status every segment had is the one of the run, which is the same for
+all of them. Every segment has the Ethernet header of the run, so the
+source address mac80211 sees is the one each segment carried. A mesh
+interface has no decap offload in ath11k and is not merged. mac80211
+counts a GSO frame as its segments.
 
-The CPU share is the time idle-priority loops, one per core, lose
-against an idle reference. In downloads, where the AP receives only
-ACKs, the merge changes nothing within the run-to-run spread. The
-busiest core depends on how many REO rings the hardware hashes a run's
-streams to; runs that drew the same number of rings show the same drop.
-The Ethernet driver on this board sends a merged frame that GRO has
-grown past its descriptor limit as several TSO frames; with that driver
-cutting such frames in software instead, the merge saved nothing.
-With Ethernet rx decap, ath11k hands every MSDU of a REO reap to
-ieee80211_rx_napi() on its own. mac80211 runs its 802.3 receive path for
-it (station and fast_rx lookup, station and netdev counters, control port
-check, internal forward lookup) and passes it to napi_gro_receive(), where
-TCP GRO on the netdev parses it again and adds it to the aggregate it is
-building. A TCP upload of one station at 850 Mbit/s is about 70,000
-frames a second through both.
+The form is the one GRO on the netdev the station's frames reach would
+build, so nothing after it changes: none with GRO off or an XDP program
+there; a frame list when the netdev has rx-gro-list and no socket of
+the host takes the stream, as tcp4_check_fraglist_gro() and
+tcp6_check_fraglist_gro() decide; else a frame with fragments, whose
+segments give their buffer to the head through skb_try_coalesce() and
+free their skb. GRO takes a frame list it is handed whole and a TCP GSO
+frame as its segment count.
 
-3/3 merges the consecutive segments of one TCP stream of one station and
-TID of a reap in the driver, as GRO on the netdev would, and hands the
-run to mac80211 as one GSO frame.
+The station of a run is used within the NAPI poll that looked it up,
+as ath11k_dp_rx_deliver_msdu() uses the station of its frame. Frames
+take the 802.3 path only with Ethernet decap, the frame_mode=2 module
+parameter; with the native Wi-Fi default nothing is merged.
 
-Why in the driver: routing a TCP upload of one HE160 station at
-852 Mbit/s on the AX3600 without the merge, a CPU profile (one run) has
-the GRO functions (dev_gro_receive(), tcp_gro_receive(),
-inet_gro_receive(), tcp4_gro_receive() and their helpers) at 7.9 % of all
-samples and the mac80211 802.3 receive path at 5.2 %. With the merge, in
-a profile of the same upload at 814 Mbit/s (one run, with further
-datapath changes of mine on OpenWrt), GRO is at 1.0 %, the mac80211
-receive path at 1.4 %, and the merge functions themselves at 2.7 %. The
-driver already has what a merge needs per MSDU (the station, TID and
-receive status of each frame, in ring order) before mac80211 sees the
-frame, so joining a segment is one header comparison. Making each GRO
-step cheaper instead, as the RX cost series [1] does for the peer lookup
-and the flow hash, leaves the 13 % of the per-MSDU passes in place.
-
-What stays per MSDU: every frame still passes ath11k_dp_rx_process_msdu()
-and ath11k_dp_rx_h_mpdu() before it can join, so the run is built only
-from frames that would take the 802.3 path on their own. A frame joins
-only with a receive status identical to the run's (so the decryption and
-PN-validated flags are those of every segment), with no FCS or MIC
-error, unicast, not EAPOL (those take the 802.11 path), not of a
-4-address station, in one buffer, with a TCP checksum the hardware
-verified, and with the Ethernet header of the run, so the source address
-mac80211 checks is the one of every segment. ath11k has no decap offload
-on mesh interfaces, so mesh is not merged. A frame that does not join
-ends the run before it is handled, so order is kept and nothing is held
-across reaps.
-
-Counters: 1/3 makes ieee80211_rx_8023() count a TCP GSO frame as its
-gso_segs packets, fragments and MSDUs and add the headers of the merged
-segments to the byte counts, for the station and the netdev. It also
-fixes the internal forward of such a frame to another station, which
-today sets ETH_P_802_3 and the network header on the MAC header, so
-validate_xmit_skb() fails to segment it and drops it. 2/3 exports the
-netdev a station's 802.3 frames reach (its AP_VLAN netdev if it has
-one), so the driver can decide as GRO there would: no merge with GRO off
-or an XDP program, a frame list with rx-gro-list unless a local socket
-takes the stream, else a frame with fragments, up to the netdev's GRO
-size.
-
-ath12k has the same per-MSDU path and would get the same change; it
-also looks the peer up twice per MSDU (in ath12k_wifi7_dp_rx_h_mpdu()
-and ath12k_dp_rx_deliver_msdu()).
-
-The same changes ran on the AX3600 with OpenWrt's wireless backports,
-together with further datapath changes of mine, with frame_mode=2
-(firmware WLAN.HK.2.12-01460). Over a run of routed and bridged TCP up-
-and download, IPv4 and IPv6, with one HE160 station, the driver merged
-14,640,275 segments into 1,359,382 frames (10.8 per frame), and the
-kernel log stayed clean. Station to station on one radio, the stream
-that mac80211 forwards internally ran at 3.8 / 4.3 Mbit/s with the merge
-before the forward fix in 1/3, and at 83.4 / 99.0 Mbit/s with it,
-against 81.6 / 99.5 Mbit/s without the merge (one run each; the second
-station's link is the limit).
-
-1/3 and 2/3 are mac80211 changes that 3/3 needs. The merge acts only
-with Ethernet decap (frame_mode=2); with the native Wi-Fi default
-nothing changes. The series applies on top of the RX cost series v2
-[1], whose page_pool RX buffers the fragment form takes over and whose
-single peer lookup gives the station of each frame; [1] applies on the
-RX fixes v4 [2], whose RX checksum fix the merge relies on.
-
-Changes since the RFC:
-- Posted as [PATCH]; rebased on the RX cost v2 [1] and the RX fixes v4
-  [2]. No code change.
-- RFC: https://lore.kernel.org/all/20261123135010.721107-1-julius@bairaktaris.de/
-
-[1] https://lore.kernel.org/all/20261207072751.1536114-1-julius@bairaktaris.de/
-[2] https://lore.kernel.org/all/20261206164412.2654357-1-julius@bairaktaris.de/
-
-I used Claude (Anthropic) to help write these patches.
-
-Julius Bairaktaris (3):
-  wifi: mac80211: count the segments of a received GSO frame
-  wifi: mac80211: tell a driver the netdev a station's 802.3 frames
-    reach
-  wifi: ath11k: merge the TCP segments of a station in a REO reap
+Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+---
+v2: rebased on the RX cost v2 and the RX fixes v4, whose 1/14 is the RX
+checksum fix this patch relies on; no code change.
 
  drivers/net/wireless/ath/ath11k/core.h    |   3 +
  drivers/net/wireless/ath/ath11k/debugfs.c |   4 +
  drivers/net/wireless/ath/ath11k/dp_rx.c   | 444 +++++++++++++++++++++-
- include/net/mac80211.h                    |  17 +
- net/mac80211/rx.c                         |  70 +++-
- 5 files changed, 530 insertions(+), 8 deletions(-)
+ 3 files changed, 450 insertions(+), 1 deletion(-)
 
-
-base-commit: 68963d5cbe90d8d8a1d96b298ac86774267fa89c
-prerequisite-message-id: <20261206164412.2654357-1-julius@bairaktaris.de>
-prerequisite-message-id: <20261207072751.1536114-1-julius@bairaktaris.de>
-prerequisite-patch-id: 21ab29f0989b7b696f3249c22eb8c0688608669e
-prerequisite-patch-id: c00277bceaceb4635989c9ca8e29030d688a80ad
-prerequisite-patch-id: cf0b8ff1ac6cef681433247e4b937a3e23af78a3
-prerequisite-patch-id: 03c89df01745ac9a80653431261f9a003dbca7db
-prerequisite-patch-id: cb48c0eddbe0c2fe176e8edc94c6bc40be3c48a9
-prerequisite-patch-id: 1956ec85ad80b68868538070fc0e89c29603467a
-prerequisite-patch-id: f42da84d3740aaf6d1e490a4bb465247c32a024e
-prerequisite-patch-id: 8e025a3032f0f606c4d7864df6e79137f31bd741
-prerequisite-patch-id: 87d5ac5b971f3c7eac74a39945aa37b3bed45f16
-prerequisite-patch-id: 6f014f21bf3935dbe84c7a7d129dd0f978890efa
-prerequisite-patch-id: 8b58653105e7642479e1b273adabe3c6699e3405
-prerequisite-patch-id: 8592fc793d8ab4d60e7477eccd3c79fd698dc04b
-prerequisite-patch-id: 524c3597692a3a0bb863003cab62595deb371d93
-prerequisite-patch-id: 1ec92bd0990b88a343af3dd3235086063c0654ea
-prerequisite-patch-id: a8f0c4f3d95af4a0f74021de667d990b933c2e47
-prerequisite-patch-id: 366a33d498e7e3a61aa2e0d084c9d032ce74bf42
-prerequisite-patch-id: 09d8e8e4d5db48209df13c50b0bceadc913f1b36
-prerequisite-patch-id: f2ed35c1a67f6b3381cabdc1ce5017876d9f56f5
-prerequisite-patch-id: 7cbac21c92659e4da6c3e708271517b65d7a5272
-prerequisite-patch-id: b726e675b899139a7217693fddc2b0a45c200a7f
-prerequisite-patch-id: bef15e4aeeead97887cce3c2335fd627ebeeb759
-prerequisite-patch-id: 3c91f5a15759a501c8482a497a8e129d63815856
-prerequisite-patch-id: 0bb4e6c8b31fdb7c2ea51a3fded54956590c4e5e
-prerequisite-patch-id: 5d75f6dfac0bc5ccb54a9e2fdcd0583381c158eb
+diff --git a/drivers/net/wireless/ath/ath11k/core.h b/drivers/net/wireless/ath/ath11k/core.h
+index 6b05b2e4d9268..d1fdc0593d381 100644
+--- a/drivers/net/wireless/ath/ath11k/core.h
++++ b/drivers/net/wireless/ath/ath11k/core.h
+@@ -903,6 +903,9 @@ struct ath11k_soc_dp_stats {
+ 	u32 rxdma_error[HAL_REO_ENTR_RING_RXDMA_ECODE_MAX];
+ 	u32 reo_error[HAL_REO_DEST_RING_ERROR_CODE_MAX];
+ 	u32 hal_reo_error[DP_REO_DST_RING_MAX];
++	/* runs of received TCP segments merged into one frame, their segments */
++	u32 rx_merge_aggs;
++	u32 rx_merge_segs;
+ 	struct ath11k_soc_dp_tx_err_stats tx_err;
+ 	struct ath11k_dp_ring_bp_stats bp_stats;
+ };
+diff --git a/drivers/net/wireless/ath/ath11k/debugfs.c b/drivers/net/wireless/ath/ath11k/debugfs.c
+index b936101d6fa51..870e00ec75695 100644
+--- a/drivers/net/wireless/ath/ath11k/debugfs.c
++++ b/drivers/net/wireless/ath/ath11k/debugfs.c
+@@ -705,6 +705,10 @@ static ssize_t ath11k_debugfs_dump_soc_dp_stats(struct file *file,
+ 			 soc_stats->hal_reo_error[2],
+ 			 soc_stats->hal_reo_error[3]);
+ 
++	len += scnprintf(buf + len, size - len,
++			 "\nReceived TCP runs merged into one frame: %u, their segments: %u\n",
++			 soc_stats->rx_merge_aggs, soc_stats->rx_merge_segs);
++
+ 	len += scnprintf(buf + len, size - len, "\nSOC TX STATS:\n");
+ 	len += scnprintf(buf + len, size - len, "\nTCL Ring Full Failures:\n");
+ 
+diff --git a/drivers/net/wireless/ath/ath11k/dp_rx.c b/drivers/net/wireless/ath/ath11k/dp_rx.c
+index ffdd0bd43c403..8448bf9dd7efc 100644
+--- a/drivers/net/wireless/ath/ath11k/dp_rx.c
++++ b/drivers/net/wireless/ath/ath11k/dp_rx.c
+@@ -10,6 +10,8 @@
+ #include <linux/kernel.h>
+ #include <linux/net.h>
+ #include <linux/skbuff.h>
++#include <net/inet6_hashtables.h>
++#include <net/inet_hashtables.h>
+ #include <net/page_pool/helpers.h>
+ #include "core.h"
+ #include "debug.h"
+@@ -2932,8 +2934,9 @@ static void ath11k_dp_rx_deliver_msdu(struct ath11k *ar, struct napi_struct *nap
+ 		   !!(status->flag & RX_FLAG_MMIC_ERROR),
+ 		   !!(status->flag & RX_FLAG_AMSDU_MORE));
+ 
++	/* a merged frame has only its first segment's bytes in its head */
+ 	ath11k_dbg_dump(ar->ab, ATH11K_DBG_DP_RX, NULL, "dp rx msdu: ",
+-			msdu->data, msdu->len);
++			msdu->data, skb_headlen(msdu));
+ 
+ 	rx_status = IEEE80211_SKB_RXCB(msdu);
+ 	*rx_status = *status;
+@@ -3065,6 +3068,439 @@ static int ath11k_dp_rx_process_msdu(struct ath11k *ar,
+ 	return ret;
+ }
+ 
++/* The headers of a TCP segment in an Ethernet frame. */
++struct ath11k_dp_rx_tcp {
++	struct ethhdr *eth;
++	union {
++		struct iphdr *ip4;
++		struct ipv6hdr *ip6;
++	};
++	struct tcphdr *th;
++	u16 hdr_len;
++	u16 payload;
++	bool v6;
++};
++
++/*
++ * A run of consecutive segments of one TCP stream of one station, merged
++ * into the first one's skb as its fragments, or chained on its frag_list
++ * with their headers when @flist, and what the next segment has to be to
++ * join it: @status is the receive status every segment of it had, and a
++ * segment that does not join ends the run before it is handled itself.
++ */
++struct ath11k_dp_rx_merge {
++	struct sk_buff *head;
++	struct sk_buff *last;
++	struct ieee80211_rx_status status;
++	struct ath11k_dp_rx_tcp t;
++	u32 next_seq;
++	u32 max_size;
++	u16 last_id;
++	u16 mss;
++	u16 segs;
++	u16 max_segs;
++	bool fixedid;
++	bool flist;
++};
++
++/*
++ * Whether @msdu takes the 802.3 path of ath11k_dp_rx_deliver_msdu() to a
++ * station of its own, on its own: a unicast frame of the Ethernet decap type,
++ * of a peer whose station ath11k_dp_rx_h_mpdu() found, not EAPOL, not of a
++ * 4-address station, in one buffer.
++ */
++static bool ath11k_dp_rx_merge_ok(struct ath11k *ar, struct sk_buff *msdu)
++{
++	struct ath11k_skb_rxcb *rxcb = ATH11K_SKB_RXCB(msdu);
++
++	if (!rxcb->sta_valid || !rxcb->sta || rxcb->is_mcbc ||
++	    rxcb->is_eapol || rxcb->is_frag || rxcb->is_continuation)
++		return false;
++
++	if (ath11k_dp_rx_h_msdu_start_decap_type(ar->ab, rxcb->rx_desc) !=
++	    DP_RX_DECAP_TYPE_ETHERNET2_DIX)
++		return false;
++
++	return !READ_ONCE(ath11k_sta_to_arsta(rxcb->sta)->use_4addr_set);
++}
++
++/*
++ * The headers of @msdu when it is a TCP data segment of an IPv4 or IPv6
++ * frame that carries nothing a merge would lose: one buffer, a checksum the
++ * hardware verified, no VLAN tag, IP options, extension headers or fragment,
++ * a length that is the frame's, a unicast destination, and the flags of a
++ * plain acknowledgment that may push.
++ */
++static bool ath11k_dp_rx_merge_parse(struct sk_buff *msdu,
++				     struct ath11k_dp_rx_tcp *t)
++{
++	unsigned int len = msdu->len, thoff, thlen;
++	u8 *d = msdu->data;
++	struct tcphdr *th;
++
++	if (skb_is_nonlinear(msdu) || msdu->ip_summed != CHECKSUM_UNNECESSARY ||
++	    len < ETH_HLEN + sizeof(struct iphdr) + sizeof(*th))
++		return false;
++
++	t->eth = (struct ethhdr *)d;
++	if (is_multicast_ether_addr(t->eth->h_dest))
++		return false;
++
++	if (t->eth->h_proto == htons(ETH_P_IP)) {
++		struct iphdr *iph = (struct iphdr *)(d + ETH_HLEN);
++
++		if (*(u8 *)iph != 0x45 || iph->protocol != IPPROTO_TCP ||
++		    (iph->frag_off & htons(IP_MF | IP_OFFSET)) ||
++		    ETH_HLEN + ntohs(iph->tot_len) != len)
++			return false;
++		t->ip4 = iph;
++		t->v6 = false;
++		thoff = ETH_HLEN + sizeof(*iph);
++	} else if (t->eth->h_proto == htons(ETH_P_IPV6)) {
++		struct ipv6hdr *ip6h = (struct ipv6hdr *)(d + ETH_HLEN);
++
++		if (len < ETH_HLEN + sizeof(*ip6h) + sizeof(*th) ||
++		    ip6h->version != 6 || ip6h->nexthdr != IPPROTO_TCP ||
++		    ETH_HLEN + sizeof(*ip6h) + ntohs(ip6h->payload_len) != len)
++			return false;
++		t->ip6 = ip6h;
++		t->v6 = true;
++		thoff = ETH_HLEN + sizeof(*ip6h);
++	} else {
++		return false;
++	}
++
++	th = (struct tcphdr *)(d + thoff);
++	thlen = th->doff * 4;
++	if (thlen < sizeof(*th) || thoff + thlen >= len)
++		return false;
++
++	if (!th->ack || th->fin || th->syn || th->rst || th->urg ||
++	    th->ece || th->cwr || th->urg_ptr)
++		return false;
++
++	t->th = th;
++	t->hdr_len = thoff + thlen;
++	t->payload = len - t->hdr_len;
++
++	return true;
++}
++
++/*
++ * Whether segment @t of @msdu, received with @status, follows the run's last
++ * one as GRO on the netdev would take it: the same station, TID and receive
++ * status, the same Ethernet header, IP header but for the ID, ports,
++ * acknowledgment, window and options, the next sequence number, an IP ID
++ * that goes up by one or stays with DF set, and room under the size GRO
++ * stops at. A frame list takes no segment that pushes, as GRO's does not.
++ */
++static bool ath11k_dp_rx_merge_fits(const struct ath11k_dp_rx_merge *g,
++				    struct sk_buff *msdu,
++				    const struct ieee80211_rx_status *status,
++				    const struct ath11k_dp_rx_tcp *t,
++				    bool *fixed)
++{
++	const struct ath11k_skb_rxcb *rxcb = ATH11K_SKB_RXCB(msdu);
++	const struct ath11k_skb_rxcb *hcb = ATH11K_SKB_RXCB(g->head);
++	const struct ath11k_dp_rx_tcp *h = &g->t;
++	unsigned int optlen;
++
++	if (g->flist && t->th->psh)
++		return false;
++
++	if (rxcb->sta != hcb->sta || rxcb->tid != hcb->tid ||
++	    memcmp(status, &g->status, sizeof(*status)))
++		return false;
++
++	if (t->v6 != h->v6 || t->hdr_len != h->hdr_len ||
++	    t->payload > g->mss || ntohl(t->th->seq) != g->next_seq ||
++	    g->head->len + t->payload >= g->max_size ||
++	    memcmp(t->eth, h->eth, ETH_HLEN) ||
++	    memcmp(&t->th->source, &h->th->source, sizeof(__be32)) ||
++	    t->th->ack_seq != h->th->ack_seq || t->th->window != h->th->window)
++		return false;
++
++	optlen = t->hdr_len - ((u8 *)t->th - (u8 *)t->eth) - sizeof(*t->th);
++	if (memcmp(t->th + 1, h->th + 1, optlen))
++		return false;
++
++	if (t->v6)
++		return *(__be32 *)t->ip6 == *(__be32 *)h->ip6 &&
++		       t->ip6->hop_limit == h->ip6->hop_limit &&
++		       !memcmp(&t->ip6->saddr, &h->ip6->saddr,
++			       2 * sizeof(t->ip6->saddr));
++
++	if (t->ip4->tos != h->ip4->tos || t->ip4->ttl != h->ip4->ttl ||
++	    t->ip4->frag_off != h->ip4->frag_off ||
++	    memcmp(&t->ip4->saddr, &h->ip4->saddr, 2 * sizeof(__be32)))
++		return false;
++
++	if (g->segs > 1)
++		*fixed = g->fixedid;
++	else
++		*fixed = ntohs(t->ip4->id) == g->last_id;
++	if (*fixed)
++		return !!(t->ip4->frag_off & htons(IP_DF));
++
++	return ntohs(t->ip4->id) == (u16)(g->last_id + 1);
++}
++
++/*
++ * Gives the run what the TCP GRO of the stack gives its own aggregate: the
++ * length of the IP packet, and the size and number of its segments; for
++ * one with fragments the pseudo-header sum its checksum is finished from by
++ * whoever segments it, while a frame list keeps the checksum of each segment,
++ * which the hardware verified.
++ */
++static void ath11k_dp_rx_merge_complete(struct ath11k_dp_rx_merge *g)
++{
++	struct sk_buff *skb = g->head;
++	struct ath11k_dp_rx_tcp *t = &g->t;
++	struct skb_shared_info *shinfo = skb_shinfo(skb);
++	unsigned int thoff = (u8 *)t->th - skb->data;
++	unsigned int l4len = skb->len - thoff;
++
++	if (t->v6) {
++		t->ip6->payload_len = htons(skb->len - ETH_HLEN -
++					    sizeof(*t->ip6));
++		shinfo->gso_type = SKB_GSO_TCPV6;
++	} else {
++		__be16 len = htons(skb->len - ETH_HLEN);
++
++		csum_replace2(&t->ip4->check, t->ip4->tot_len, len);
++		t->ip4->tot_len = len;
++		shinfo->gso_type = SKB_GSO_TCPV4;
++	}
++
++	skb_set_network_header(skb, ETH_HLEN);
++	skb_set_transport_header(skb, thoff);
++	shinfo->gso_size = g->mss;
++	shinfo->gso_segs = g->segs;
++
++	if (g->flist) {
++		shinfo->gso_type |= SKB_GSO_FRAGLIST;
++		skb->ip_summed = CHECKSUM_UNNECESSARY;
++		skb->csum_level = 0;
++		return;
++	}
++
++	if (t->v6) {
++		t->th->check = ~csum_ipv6_magic(&t->ip6->saddr, &t->ip6->daddr,
++						l4len, IPPROTO_TCP, 0);
++	} else {
++		t->th->check = ~csum_tcpudp_magic(t->ip4->saddr, t->ip4->daddr,
++						  l4len, IPPROTO_TCP, 0);
++		if (g->fixedid)
++			shinfo->gso_type |= SKB_GSO_TCP_FIXEDID;
++	}
++	skb->csum_start = (u8 *)t->th - skb->head;
++	skb->csum_offset = offsetof(struct tcphdr, check);
++	skb->ip_summed = CHECKSUM_PARTIAL;
++}
++
++/*
++ * Hands the run to mac80211 as one frame with the receive status of its
++ * segments; one of several segments as a GSO frame, which mac80211 counts
++ * as those segments.
++ */
++static void ath11k_dp_rx_merge_flush(struct ath11k *ar,
++				     struct napi_struct *napi,
++				     struct ath11k_dp_rx_merge *g)
++{
++	struct sk_buff *skb = g->head;
++
++	if (!skb)
++		return;
++
++	/* complete before the run is let go: it reads g->head */
++	if (g->segs > 1) {
++		ath11k_dp_rx_merge_complete(g);
++		ar->ab->soc_stats.rx_merge_aggs++;
++		ar->ab->soc_stats.rx_merge_segs += g->segs;
++	}
++	g->head = NULL;
++
++	ath11k_dp_rx_deliver_msdu(ar, napi, skb, &g->status);
++}
++
++/*
++ * Appends segment @t of @msdu to the run: its payload as a fragment of the
++ * head, which takes the buffer it was received in and frees the segment's
++ * skb, or the segment whole to the frame list. A segment that cannot be taken
++ * is left as it was.
++ */
++static bool ath11k_dp_rx_merge_join(struct ath11k *ar,
++				    struct napi_struct *napi,
++				    struct ath11k_dp_rx_merge *g,
++				    struct sk_buff *msdu,
++				    const struct ath11k_dp_rx_tcp *t, bool fixed)
++{
++	u16 payload = t->payload, id = t->v6 ? 0 : ntohs(t->ip4->id);
++	u16 hdr_len = t->hdr_len;
++	bool push = t->th->psh, fragstolen;
++	int delta;
++
++	if (g->flist) {
++		/*
++		 * Chained as skb_gro_receive_list() chains a segment: its
++		 * headers stay in front of its payload, where the network
++		 * header names them for whoever cuts the list.
++		 */
++		skb_set_network_header(msdu, ETH_HLEN);
++		skb_set_transport_header(msdu, (u8 *)t->th - msdu->data);
++		__skb_pull(msdu, hdr_len);
++		if (g->last == g->head)
++			skb_shinfo(g->head)->frag_list = msdu;
++		else
++			g->last->next = msdu;
++		msdu->next = NULL;
++		g->last = msdu;
++		g->head->data_len += msdu->len;
++		g->head->len += msdu->len;
++		g->head->truesize += msdu->truesize;
++	} else {
++		__skb_pull(msdu, hdr_len);
++		if (!skb_try_coalesce(g->head, msdu, &fragstolen, &delta)) {
++			__skb_push(msdu, hdr_len);
++			return false;
++		}
++		kfree_skb_partial(msdu, fragstolen);
++	}
++
++	if (g->segs == 1)
++		g->fixedid = fixed;
++	g->segs++;
++	g->next_seq += payload;
++	g->last_id = id;
++	if (push)
++		g->t.th->psh = 1;
++
++	/*
++	 * A segment that ends a write ends the run, as does a short one, and
++	 * the bound on its size.
++	 */
++	if (push || payload < g->mss || g->segs >= g->max_segs)
++		ath11k_dp_rx_merge_flush(ar, napi, g);
++
++	return true;
++}
++
++/*
++ * Starts a run with @msdu, unless GRO on the netdev its frames reach is off
++ * or has an XDP program there, which see every frame alone. The run takes the
++ * form GRO on the netdev would give it: with frame lists on a frame list,
++ * unless a socket of the host takes the stream, as tcp4_check_fraglist_gro()
++ * and tcp6_check_fraglist_gro() decide, else a frame with fragments; either up
++ * to the netdev's GRO size.
++ */
++static bool ath11k_dp_rx_merge_open(struct ath11k_dp_rx_merge *g,
++				    struct sk_buff *msdu,
++				    const struct ieee80211_rx_status *status,
++				    const struct ath11k_dp_rx_tcp *t)
++{
++	struct ieee80211_sta *sta = ATH11K_SKB_RXCB(msdu)->sta;
++	struct net_device *dev;
++	struct sock *sk = NULL;
++	int iif, sdif = 0;
++	bool flist;
++
++	rcu_read_lock();
++	dev = ieee80211_sta_rx_netdev(sta);
++	if (!dev || netif_elide_gro(dev)) {
++		rcu_read_unlock();
++		return false;
++	}
++
++	g->max_size = min_t(u32, t->v6 ? READ_ONCE(dev->gro_max_size) :
++				  READ_ONCE(dev->gro_ipv4_max_size),
++			    GRO_LEGACY_MAX_SIZE);
++	flist = dev->features & NETIF_F_GRO_FRAGLIST;
++	if (flist) {
++		iif = dev->ifindex;
++#if IS_ENABLED(CONFIG_NET_L3_MASTER_DEV)
++		if (netif_is_l3_slave(dev)) {
++			struct net_device *master;
++
++			master = netdev_master_upper_dev_get_rcu(dev);
++			sdif = iif;
++			iif = master ? master->ifindex : 0;
++		}
++#endif
++		if (!t->v6)
++			sk = __inet_lookup_established(dev_net_rcu(dev),
++						       t->ip4->saddr,
++						       t->th->source,
++						       t->ip4->daddr,
++						       ntohs(t->th->dest),
++						       iif, sdif);
++#if IS_ENABLED(CONFIG_IPV6)
++		else
++			sk = __inet6_lookup_established(dev_net_rcu(dev),
++							&t->ip6->saddr,
++							t->th->source,
++							&t->ip6->daddr,
++							ntohs(t->th->dest),
++							iif, sdif);
++#endif
++	}
++	rcu_read_unlock();
++
++	if (sk) {
++		sock_gen_put(sk);
++		flist = false;
++	}
++
++	g->head = msdu;
++	g->last = msdu;
++	g->flist = flist;
++	memcpy(&g->status, status, sizeof(*status));
++	g->t = *t;
++	g->mss = t->payload;
++	g->next_seq = ntohl(t->th->seq) + t->payload;
++	g->last_id = t->v6 ? 0 : ntohs(t->ip4->id);
++	g->segs = 1;
++	g->fixedid = false;
++	/*
++	 * GRO ends a frame list at 64 segments, and a frame with fragments
++	 * takes one per segment but the first.
++	 */
++	g->max_segs = flist ? 64 : MAX_SKB_FRAGS + 1;
++
++	return true;
++}
++
++/*
++ * A frame ath11k_dp_rx_process_msdu() has made ready for mac80211, with its
++ * receive status @status: merged into the run when it is the next segment of
++ * it, else the run is sent and the frame starts one, or is left to be sent
++ * alone. The frames of a stream leave in the order they came in, and a frame
++ * never waits behind another one's: a frame that does not join ends the run
++ * before it is handled.
++ *
++ * Return: true when the frame is the run's.
++ */
++static bool ath11k_dp_rx_merge_rx(struct ath11k *ar, struct napi_struct *napi,
++				  struct ath11k_dp_rx_merge *g,
++				  struct sk_buff *msdu,
++				  const struct ieee80211_rx_status *status)
++{
++	struct ath11k_dp_rx_tcp t;
++	bool fixed = false, ok;
++
++	ok = !(status->flag & (RX_FLAG_FAILED_FCS_CRC | RX_FLAG_MMIC_ERROR)) &&
++	     ath11k_dp_rx_merge_ok(ar, msdu) &&
++	     ath11k_dp_rx_merge_parse(msdu, &t);
++
++	if (g->head) {
++		if (ok && ath11k_dp_rx_merge_fits(g, msdu, status, &t, &fixed) &&
++		    ath11k_dp_rx_merge_join(ar, napi, g, msdu, &t, fixed))
++			return true;
++		ath11k_dp_rx_merge_flush(ar, napi, g);
++	}
++
++	return ok && !t.th->psh && ath11k_dp_rx_merge_open(g, msdu, status, &t);
++}
++
+ static void ath11k_dp_rx_process_received_packets(struct ath11k_base *ab,
+ 						  struct napi_struct *napi,
+ 						  struct sk_buff_head *msdu_list,
+@@ -3073,6 +3509,7 @@ static void ath11k_dp_rx_process_received_packets(struct ath11k_base *ab,
+ 	struct sk_buff *msdu;
+ 	struct ath11k *ar;
+ 	struct ieee80211_rx_status rx_status = {};
++	struct ath11k_dp_rx_merge merge = {};
+ 	int ret;
+ 
+ 	if (skb_queue_empty(msdu_list))
+@@ -3098,8 +3535,13 @@ static void ath11k_dp_rx_process_received_packets(struct ath11k_base *ab,
+ 			continue;
+ 		}
+ 
++		if (ath11k_dp_rx_merge_rx(ar, napi, &merge, msdu, &rx_status))
++			continue;
++
+ 		ath11k_dp_rx_deliver_msdu(ar, napi, msdu, &rx_status);
+ 	}
++
++	ath11k_dp_rx_merge_flush(ar, napi, &merge);
+ }
+ 
+ /*
 -- 
 2.53.0
 
