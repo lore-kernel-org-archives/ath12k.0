@@ -2,106 +2,148 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76790606A32F
-	for <ath12k@archiver.kernel.org>; Mon,  7 Dec 2026 21:36:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81F34606A33A
+	for <ath12k@archiver.kernel.org>; Mon,  7 Dec 2026 22:13:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XcwAEkrD;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CslvbKEV
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vSav7abS;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fceOQZe4;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=E2uBmQ6F
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
-	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=GINDbpOsTS2DXoi8ohLkz7WDN2LXkpiidG+TP7Nfr9U=; b=XcwAEkrDlAiEnTg7lrP7qCfSuT
-	Gf5QBP8di65mj9j4ZJ+xPgt262iUH7vlNwKWDyaHDG+2hpjCi/DAekivcN5oZGKVZPJjtiEg7BalZ
-	hlskLJmAxcBDahO8nQ1U9LCaXjMG9m57X9zBZk4y4iXU3rwR+O9o3QgTKnRi89WIDP2AODhTrGUuY
-	1AIPazwdYTqI5210bWDO8jeIXnca++MnK4KGGF4ZPRUr0X2gqzcauFi8tFcixKm9oOQPzXoY3z5Zx
-	TJc1AOUY7ZyeXezSdhgKYI/bsweZLUs3UqypDER6Cn8viTPUP1O8y2hOmaiU1et7KMS5+HUoXbSQl
-	v5JnL9og==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:References:Cc:To:From:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=t+n61fUZmaiqAwBu3vbwPnZGwiu2L5tBQ9wnGRJm42g=; b=vSav7abSxj7J9C
+	CbpQdxtOloXsXtWzUUx4X3AYBnjVgA1dQo9BTIso2EhdeP3X8Ub3yzK7XApzfRvNJbt4zqgbRBIQM
+	Q5R/pkmkpi6fsQKZ7KVyF6UFjZK/M4FFWrLv9RNHPoIAVjw55CkoUlZtLMPdDnCHtwW9WgEWFL/DW
+	tO3OWFiG68mbUtN+/YZJTIbOnXJr/bcq38Z6SNqadg31MrgPlBRO1Jx3zfPcPC1ZR6ACVlj45KraC
+	didnmhk7Pcniim6jc1FQOM8BN6eRX0pktgmV8qN+gbW+rRtwIk6Gbs+ulpXCY/8L+Pw5XD1GaRz8m
+	yb9tKjee1hduXAEcdsMw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xagNe-00000007TR5-0yBM;
-	Mon, 07 Dec 2026 21:36:18 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xagxF-00000007c3X-0ith;
+	Mon, 07 Dec 2026 22:13:05 +0000
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xagNX-00000007TQC-2Vik
+	id 1xagxC-00000007c2p-0ZdT
 	for ath12k@lists.infradead.org;
-	Mon, 07 Dec 2026 21:36:17 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 97BCF62385;
-	Mon,  7 Dec 2026 21:36:10 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796679370;
-	b=Spc5FsvRfmqy+vm0aT3HvFwTUdwePmUZorGchlo6OeuekxuDqLjPDyj8vktnnl2ngNhC
-	 nbpkhTBSKlhBVxob6yjb0XHXoW8ry/JhI5Jdmx7QhN1XZUpMCwhqHzV0Pm0o1rNHTPKND
-	 Zcz4x3i+vpw9/WY1WB5o/+K9Tvfs3R8GdWHdMJSM8qGJtQYtI02Fly0vyW21rYwLdap9v
-	 j687QhXJpFIEh8YjYDVa6S0ck5BaDSMcKENptg1fd9cLzfzi2LAuM/kh402fnwBqmwM5u
-	 bJZGYQyjOj7yn6RLleyyjRUjJhdXc339Yvkk6CEfBWuNDpEayocEelTtYah2LfhlnCA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796679370;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=GINDbpOsTS2DXoi8ohLkz7WDN2LXkpiidG+TP7Nfr9U=;
-	b=uv3zY3jr0RtL+KfojbnuSn9tlNq/j5Gn+m2XQ/83+Bqt94MtX9xQ5xen7uJ8YC7Dd1pp
-	 X4iOugsF7r8alRN9+PawJQ9sct+aEzSJkD8C2NhwG7FtKcvvpjHRD2Mkth1vufrGfUXe9
-	 LLgZ0XZZxQu/Abo0ga0wh1Wv4R5RlXnzoZm2rbL0sodq+LxS9mHI6Bnp00EeQ8WI7dJ4R
-	 t3y/rQiafHK1+jSSjiIbjsIUWEs7t3B5/+9Qf6yVU3Jw5sfoldZ+WXfMowLNkFX6K74PL
-	 gKmFjvb72kRZ/h1ZuIyQAfFvNqNnXUHbASplihqWxJ3IKGdzkBTI1FXHpruf64eSy5A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C97371F00936;
-	Mon,  7 Dec 2026 21:36:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796679370;
-	bh=GINDbpOsTS2DXoi8ohLkz7WDN2LXkpiidG+TP7Nfr9U=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=CslvbKEVIShbahqCdBd7jcguFPPe/vKwQBF4YzC1vytj5T5bTPoHuwCC8C0uyCqxg
-	 T4tUjITs1sdb3IjiRNyZjMCpl/xGaXB7US3fZFHsuria9jNI63Y+fL8kVgD6aeGUlm
-	 xquo8O+hAz0Nd6MSzqVT5i6QsmGKMfye1MF8VFsmFl6mlMSfJ6UMbJFZ48hRs3X4v9
-	 1ZIp9imd3jK/ccRuCZysUCPIfbeywH9f2IvkFRIzNSOtzBPpxBPqkclG891Xkyoxz4
-	 ebg2b1SKi/N6l3kTA80C8NM1KpK++6xFeUa7CHMTAcP+G9J5uNRKF2t5t7GUbRVsBK
-	 FDvwyKAS6+RBA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5D70350F20;
-	Mon,  7 Dec 2026 21:36:09 +0000 (UTC)
-From: Christopher Griffin via B4 Relay <devnull+christophergriffin05.gmail.com@kernel.org>
-Date: Mon, 07 Dec 2026 15:36:09 -0600
-Subject: [PATCH ath-next] wifi: ath12k: open one WMI endpoint for the
- single-MAC QCN9274 firmware
+	Mon, 07 Dec 2026 22:13:03 +0000
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7LE3vh1516160
+	for <ath12k@lists.infradead.org>; Mon, 7 Dec 2026 22:13:01 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	t+n61fUZmaiqAwBu3vbwPnZGwiu2L5tBQ9wnGRJm42g=; b=fceOQZe4atYJJTaF
+	2PGI85GsMxc1/AyhY5E4g1noNJJNLWzMkFdnDTQMqONFe5I9ach9vSJQFTYgg7VJ
+	jBwmevvMcrt7TU8ZvwtEpmve1FWS1ra/VXhiJLnYKkf4WvOEx9ZtNoxlwcgbMywa
+	MCti2FNT2iu2Bm+EVbwVpkX1/8V/dq0OTy5QNo+eDJ0pQaC3DY2QlUHDTPVTSiIa
+	0z3KnggNoCJhnDnjVQcu4x0JtTfokO0g/OAfPwFhuhNGh1cR6b2GX4LCh7YWfx1H
+	b5QDFqELh99RxzxJcdeggCbd2T2eeHN1CPwcf//mbXwUTzkfyX/Uv4OviV/7QS5X
+	0KDndQ==
+Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4je4hm8652-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <ath12k@lists.infradead.org>; Mon, 07 Dec 2026 22:13:01 +0000 (GMT)
+Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-1b587df8d13so138786c88.1
+        for <ath12k@lists.infradead.org>; Mon, 07 Dec 2026 14:13:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796681581; x=1797286381; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:from:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=t+n61fUZmaiqAwBu3vbwPnZGwiu2L5tBQ9wnGRJm42g=;
+        b=E2uBmQ6FOPqAYF3dcqevfC5fzsBoEWDYutwV/wFDLyyI+uxYQAgwJpo1MisPGwxqMS
+         3oep8SS5n91vKSuH9/ZVcgur31L1xeQOPKl7pfJgA9zA3Ue05hQ7W6IcVxkAUxrWCI4p
+         FsBktZXL21H3318XVkodTJ4jW4OoFdFVX+DunNUXrNBXDHdtYJTEauUO/v91CpKO1HVV
+         TXKhlm3psrSNEGbXjyZ9JnT0DtgHuugB6qG2zKA5lLfBFmJYKeeJuf3jd5xULa/2pBIY
+         XI/kdy1B3NP2ZfgeFdviwe8DbFAqiFcNPw0nMd6+yx5tHcmPV2++242YK7CzdFLe84ZP
+         VRZA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796681581; x=1797286381;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:from:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=t+n61fUZmaiqAwBu3vbwPnZGwiu2L5tBQ9wnGRJm42g=;
+        b=JHZDTFzWs8f+cPXQ6Rbdkc41pm3/16l0Wxwt1dIV8z5iRqdE0LfOZBBxvJFbDlr3Vp
+         2Nw9dKyEltGS1MY7Za22t1ucT07xMhZeyEEGUyk4vMv6KZoSYlTtuDiJrxNpZ9qMd0Lu
+         jBWfPWFkRb6ICcWeIgXJMhsXmczGfaj+xMsL3KjD5G7ccUDYraMWD5Mc2TWr76rTChYP
+         ogg4uVLZeZe32vy/5J1FxfQbec4d9jnOSu8BIliJyIzzzxYsyeuZirQDvUwnOhEfmYtw
+         TntabUBH3ZoPdzlOwL2BMWBn8zNl4RngsCFF9v8roL3lYmKYIbQ4dhaEF73KRUEChgPY
+         qrjw==
+X-Forwarded-Encrypted: i=1; AL+hErGkuO0mxBivv7TklGHAmFTrTiCsSj9evxmzYb6U/+syy6kaZ9rYx7uSGOUqbttKrH4uRWLt6hE=@lists.infradead.org
+X-Gm-Message-State: APuU4Z8BqSdXwBhVTWSfiEdEqWIR0CvVktNrL271RlodwbrR3cIJUtji
+	s3Nd5FbfJKER4Z/VDOObpbB1eU/jv8oNRMbGpt0k38rv5P0HWUQVLmsosV51E9WD6vlNpNz39Ka
+	RU1m/h9k8tTNHNEnUykqaLu4gYUyg4d6dbZQTb9TwwA5M5jJ8g9/x73vPngFQ/oW3
+X-Gm-Gg: AZFdTZdW0YvMENPfvOBq+8mE70cZ4RoT8Cs5QdKkFGxFGbF22fnZsTodzkQGHqm6vVp
+	WlIuWknlEpIwi/UJmS3yZJRQ4Qk9QywjzM9eJEB7NpKAXsA78ic6dIJSkqBTR5YFL4P68yFVgKa
+	7OhgrgPqDxg8BAr7oaGUeiyIWrofDbKGm+fY2tCeVUxJivwWCKefs4CwSopXR/yV0vhYuvz8H8Y
+	2y3eEbSpLytecAvDiXrtm30muQons4Z350R20QSq6xJ9vTNKmlHc1UcdGWBlRQMkvnpTELUJYWz
+	VAGZeK4L9eV62rABkDlr4croULewjyGblBHlFPRdCDRXpTPUEf70xi04drKDlrDY002C7ZaOR3u
+	ratk6n0bg1+bsa2KlzR++ZHxq6y8bBkI7OW+/kJ1PCZ6ODdn+WGggA9EoAlezmMCjfx9zpAQZDp
+	wNjp2DliiLVQJZ4XpuJQQVSk17xjY=
+X-Received: by 2002:a05:7023:a56:20b0:13c:f65c:d5b5 with SMTP id a92af1059eb24-1b5f37e1f04mr695615c88.3.1796681580596;
+        Mon, 07 Dec 2026 14:13:00 -0800 (PST)
+X-Received: by 2002:a05:7023:a56:20b0:13c:f65c:d5b5 with SMTP id a92af1059eb24-1b5f37e1f04mr695601c88.3.1796681580002;
+        Mon, 07 Dec 2026 14:13:00 -0800 (PST)
+Received: from [192.168.1.20] (39.sub-97-215-59.myvzw.com. [97.215.59.39])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d6323d8esm44666068c88.0.2026.12.07.14.12.58
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 14:12:59 -0800 (PST)
+Message-ID: <764dc4fd-fb64-4070-a071-32eae12b4f83@oss.qualcomm.com>
+Date: Mon, 7 Dec 2026 14:12:56 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261207-ath12k-single-mac-wmi-ep-v1-1-1b6bc3532aa5@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAMgmF2sC/yWM0Q6CMBAEf4Xcs5e0NSHirxgfSlngVCppq5IQ/
- p1T922ymVkpIwkynauVEt6S5RkV7KGiMPo4gKVTJmdcbXXsy2jdnbPE4QGefODPJIyZa5jjqW9
- a6xtDqs8JvSy/9IXU4oil0PX/5Fd7QyjfMm3bDtCjvgGGAAAA
-X-Change-ID: 20261111-ath12k-single-mac-wmi-ep-6e038f9b1a90
-To: Jeff Johnson <jjohnson@kernel.org>
-Cc: Raj Kumar Bhagat <raj.bhagat@oss.qualcomm.com>, 
- Jeff Johnson <jeff.johnson@oss.qualcomm.com>, 
- linux-wireless@vger.kernel.org, ath12k@lists.infradead.org, 
- Christopher Griffin <christophergriffin05@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796679369; l=4594;
- i=christophergriffin05@gmail.com; s=20261024; h=from:subject:message-id;
- bh=DHbPHmcoVQh8J+71jzmC2Czl1FUfRq+IEaLrX5KbF2I=;
- b=XTfXRnB5JKKb2hmuPBcMdagF7qHTGyA3dlo436wYs6C2InS4rxcc0WxqqER3rhsvNaA78eq7G
- W8+cXIz+6FVCF4u1fWXNTRvwACEvVKctj5nmbTB4i1xXAxRCNTmNZIq
-X-Developer-Key: i=christophergriffin05@gmail.com; a=ed25519;
- pk=oa9tkTNpiGoFWdGvpDHXLSobApmsh9BfrJRJrRJAvWA=
-X-Endpoint-Received: by B4 Relay for
- christophergriffin05@gmail.com/20261024 with auth_id=1309
-X-Original-From: Christopher Griffin <christophergriffin05@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH ath-next] wifi: ath12k: move arsta grouping from
+ rhashtable to per-radio hashtable
+From: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
+To: Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
+        Maharaja Kennadyrajan <maharaja.kennadyrajan@oss.qualcomm.com>,
+        ath12k@lists.infradead.org
+Cc: linux-wireless@vger.kernel.org,
+        Nagarajan Maran <nagarajan.maran@oss.qualcomm.com>
+References: <20261021173318.1935569-1-maharaja.kennadyrajan@oss.qualcomm.com>
+ <692a240a-3995-47bc-8360-136610fb6a89@oss.qualcomm.com>
+ <9d97e1c0-3f07-465d-8952-ee33b9aba7e4@oss.qualcomm.com>
+Content-Language: en-US
+In-Reply-To: <9d97e1c0-3f07-465d-8952-ee33b9aba7e4@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-Authority-Analysis: v=2.4 cv=GdSCDgXL c=1 sm=1 tr=0 ts=6b172f6d cx=c_pps
+ a=kVLUcbK0zfr7ocalXnG1qA==:117 a=7UwXyAtrHAWG9Tdc5CO1EQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=3Imy3Dl9QYImLAyM7pYA:9 a=QEXdDO2ut3YA:10
+ a=vr4QvYf-bLy2KjpDp97w:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA3OCBTYWx0ZWRfX8bK8B9SOwn6/
+ l0GmfeIfcJDGSbx6299lt8Hc9izptT4N8mSjxHgLMel9gT3G48L4WoeQZqlsQ+6QmfzGzMQmVUv
+ q9/o6eEAmvKkLRB4at0A7yCPTkaS+8U=
+X-Proofpoint-GUID: LziYDoNZmUr5gyDX9v1WLwLMfYAtOHrd
+X-Proofpoint-ORIG-GUID: LziYDoNZmUr5gyDX9v1WLwLMfYAtOHrd
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA3OCBTYWx0ZWRfX+dsRTS2vOb8Y
+ t5d1i7cwZgurNCGCMnWhNkSqh69UYwjj59ofHResmaLXBAvRvHqBtmf+n5yUiov6pdRGXb7tf81
+ tM7Zo31906Lrh6avbAkB7DQNhHHHLUcxVLNI67psfwNptcEh7uKA5K8v0LLETtf6bYGpPbAbyFv
+ S9W7qF+7TS4c6ie/oPxez6ngslXah8b4r5wvkVlZ9zfBrpGV9BsdiQLDLNGKSVP86zBHHTyJAAw
+ UO1HZJDZfobiyi0m8oShC3TH/+c52bms5xBaD+1UVoMQ89v2Y8/T/EckwNQc5gnxz6BSO+154Sm
+ 4cmsbBFRX2HrzgBzIXh4E+LGWVMAX5a+2s9QGbeKP3Xkyq4w5VyohVQGj0jhNvaJBR06GEuy54w
+ qA8VsvIy7DuvznMkL8sVw4r6b9z+sldwdg35DdXMrL+L41XKdq8DJgi34h0xrOIh0wsym+Ycpol
+ rIERX9MGPskJ6dN6nuQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 adultscore=0 priorityscore=1501 lowpriorityscore=0 clxscore=1015
+ suspectscore=0 impostorscore=0 spamscore=0 malwarescore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070078
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261207_141302_193552_07E40624 
+X-CRM114-Status: UNSURE (   8.23  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.8 (--)
 X-BeenThere: ath12k@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -111,125 +153,34 @@ List-Post: <mailto:ath12k@lists.infradead.org>
 List-Help: <mailto:ath12k-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/ath12k>,
  <mailto:ath12k-request@lists.infradead.org?subject=subscribe>
-Reply-To: christophergriffin05@gmail.com
 Sender: "ath12k" <ath12k-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Christopher Griffin <christophergriffin05@gmail.com>
+On 11/2/2026 7:53 AM, Jeff Johnson wrote:
+> On 11/1/2026 5:47 PM, Baochen Qiang wrote:
+>> On 10/22/2026 1:33 AM, Maharaja Kennadyrajan wrote:
+>>>  	if (ret) {
+>>> -		ath12k_warn(ab, "Failed to add arsta: %pM to hash table, ret: %d",
+>>> +		ath12k_warn(ab, "failed to add %pM to hash table %d\n",
+>>
+>> it is warning, so you can have colons before error code:
+>>
+>> "failed to add %pM to hash table: %d\n"
+>>
+>>
+>> with that fixed:
+>>
+>> Reviewed-by: Baochen Qiang <baochen.qiang@oss.qualcomm.com>
+> 
+> I'll clean this up in the pending branch, no need to respin
+Finally in my pending branch, please check:
+https://git.kernel.org/pub/scm/linux/kernel/git/ath/ath.git/commit/?h=pending&id=2a44b92120076a8b50f566ab27818848393a1b4f
 
-ath12k_htc_init() sizes the WMI endpoints from the preferred hardware
-mode, which is not known yet when it runs, so QCN9274 hw2.0 falls back to
-hw_params->max_radios, which is two. When ath12k_mhi_register() has
-loaded the single-MAC firmware image (the OTP board ID is unset, or has
-no dual-MAC bit), that firmware offers no WMI MAC1 service and the core
-fails to start:
-
-  HTC Service WMI MAC1 connect request failed: 0x1)
-  failed to connect to WMI CONTROL service status: -71
-  failed to start core: -110
-
-Seen on the Arista C-460, whose three single-band QCN9224 radios
-(17cb:1109) have an unset OTP board ID. The same was reported for the
-Wallys DR9574.
-
-Remember which image ath12k_mhi_register() chose, and open a single WMI
-endpoint when it is the single-MAC one.
-
-Tested-on: QCN9274 hw2.0 PCI WLAN.WBE.1.4.1-00199-QCAHKSWPL_SILICONZ-1
-
-Fixes: af9bc78d14fb ("wifi: ath12k: Read board id to support split-PHY QCN9274")
-Link: https://bugzilla.kernel.org/show_bug.cgi?id=221550
-Signed-off-by: Christopher Griffin <christophergriffin05@gmail.com>
----
-The Arista C-460 (IPQ9574) has three single-band QCN9224 radios whose
-OTP board ID is unset. ath12k therefore loads the single-MAC firmware
-image, then asks that firmware for a second WMI service it does not
-have, and the core fails to start. This opens one WMI endpoint in that
-case.
-
-Tested on the C-460 with OpenWrt (Linux 6.18, ath12k from backports
-7.2, carrying the same change): with WLAN.WBE.1.4.1-00199 all three
-radios start, run APs on 2.4, 5 and 6 GHz that other APs hear, scan,
-and come through a simulated radar channel switch. On ath-next the
-patch is compile-tested (W=1, x86_64).
-
-A separate problem on the same cards, not addressed here: linux-firmware's
-WLAN.WBE.1.6-01243 starts only when the kernel can give it its 28 MiB
-HOST_DDR block in one piece (the C-460 reserves 512 MiB of CMA for it). When
-the block arrives in pieces the firmware asserts in platform_allocram.c and
-drops into its crash-dump state (RDDM) right after WMI init, with or without
-this patch, as was also reported for the Wallys DR9574. With the block in
-one piece all three radios start with this patch on WBE.1.6-01243 as well.
-WLAN.WBE.1.4.1-00199 does not need the contiguous block.
-
-The change, the message and the tests were written with Claude, an AI
-coding assistant.
----
- drivers/net/wireless/ath/ath12k/core.h | 2 ++
- drivers/net/wireless/ath/ath12k/htc.c  | 9 ++++++++-
- drivers/net/wireless/ath/ath12k/mhi.c  | 2 ++
- 3 files changed, 12 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/net/wireless/ath/ath12k/core.h b/drivers/net/wireless/ath/ath12k/core.h
-index 56b509841126f..4d10e606812c2 100644
---- a/drivers/net/wireless/ath/ath12k/core.h
-+++ b/drivers/net/wireless/ath/ath12k/core.h
-@@ -1154,6 +1154,8 @@ struct ath12k_base {
- 	struct ath12k_hw_group *ag;
- 	struct ath12k_wsi_info wsi_info;
- 	enum ath12k_qmi_firmware_mode fw_mode;
-+	/* the MHI firmware image chosen is the dual-MAC one */
-+	bool dualmac;
- 	struct ath12k_ftm_event_obj ftm_event_obj;
- 	bool hw_group_ref;
- 
-diff --git a/drivers/net/wireless/ath/ath12k/htc.c b/drivers/net/wireless/ath/ath12k/htc.c
-index a9241d290534a..56dcfccb4ee53 100644
---- a/drivers/net/wireless/ath/ath12k/htc.c
-+++ b/drivers/net/wireless/ath/ath12k/htc.c
-@@ -774,7 +774,14 @@ int ath12k_htc_init(struct ath12k_base *ab)
- 		htc->wmi_ep_count = 3;
- 		break;
- 	default:
--		htc->wmi_ep_count = ab->hw_params->max_radios;
-+		/* The hardware mode is not known yet. A QCN9274 hw2.0 running
-+		 * the single-MAC firmware image offers no WMI MAC1 service, so
-+		 * asking for max_radios endpoints fails the whole start-up.
-+		 */
-+		if (ab->hw_rev == ATH12K_HW_QCN9274_HW20 && !ab->dualmac)
-+			htc->wmi_ep_count = 1;
-+		else
-+			htc->wmi_ep_count = ab->hw_params->max_radios;
- 		break;
- 	}
- 
-diff --git a/drivers/net/wireless/ath/ath12k/mhi.c b/drivers/net/wireless/ath/ath12k/mhi.c
-index 90b7774ae6e8c..1de8d978c02ea 100644
---- a/drivers/net/wireless/ath/ath12k/mhi.c
-+++ b/drivers/net/wireless/ath/ath12k/mhi.c
-@@ -220,6 +220,8 @@ int ath12k_mhi_register(struct ath12k_pci *ab_pci)
- 		}
- 	}
- 
-+	ab->dualmac = dualmac;
-+
- 	if (!ab->hw_params->fw.unified_fw_image && dualmac) {
- 		if (ab->fw.amss_dualmac_data && ab->fw.amss_dualmac_len > 0) {
- 			/* use MHI firmware file from firmware-N.bin */
-
----
-base-commit: 5a8133e555325daad4cb4638887a5dc55e9e7ed8
-change-id: 20261111-ath12k-single-mac-wmi-ep-6e038f9b1a90
-
-Best regards,
---  
-Christopher Griffin <christophergriffin05@gmail.com>
-
-
+/jeff
 
