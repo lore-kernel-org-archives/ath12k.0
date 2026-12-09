@@ -2,141 +2,156 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B38F8606A31D
-	for <ath12k@archiver.kernel.org>; Tue,  8 Dec 2026 21:43:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC5BD606A31D
+	for <ath12k@archiver.kernel.org>; Wed,  9 Dec 2026 19:25:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Kz0X3spD;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NFzwXK7t;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=McLt/pC7
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WnM81GMV;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Ff0JHgYs;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KC5OsMA/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=YoZJovOzroiQoGHkYTQ+ODtixhP149qHI2Hii81nbmI=; b=Kz0X3spDXL0WCj
-	eLZi+/pZRGVHnrP6f2BVqwSErpDQBRZetGE5WVW0pvTEs+Xtb3JMeP+yQP0c6nO/Q5sBqa05+Yjka
-	IA5n7MxnW9ZKLqmRyI4+7rJm/PCk1GerDS9gdNQ/ASOUBW2ls7FEJ9p33ekzoNFKM46mqijY/E9NT
-	2T2i0NX3mHpaTxgw4qFddWR3wduEmt7ftiwxcS+jk+hy3gKzoA33hQroaedyuGKxFNMgWo+fatDG7
-	KknTPGIzBKfloPWMn6x+cGplSlquABTJh6vPwi525Q7QJXP1RIf9ctIYn/LEyo64CyipiiIUeBzOE
-	0ytA0sXdmOoIY2CoVn7A==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=FMTMtdgg9boP7EJ3u4v4vOV0Q8qPIv0721y35nbdR78=; b=WnM81GMVyYVHc3Khfu92pqOgga
+	r8JZrf4AGYlRY7aH1QU2XAkfYGaTh8SDdcNGJchpg3pkqa97i8Bw1BsynrVIthaI4XNsWUgrRt90u
+	EG0BG9PibI9xyUUNf086CFnJLIyn1gk6eHaKTa+9qZTG2Jdw8yN4qb3JhGs8CiSLJWm4/xQZ7CjB4
+	6K7SNev0C4O2sBSMrTlAqChcK8gNCjlEoTCnJntV8VCEyS7a1MsY2ELr/K/YG3dn1PxuEU0BW89Jt
+	scMsI7G8xVrcToUWp1KFjUTpqBlCTeaxO+qtsDLJIYTc9soqxGidMO82RECPnSqmY1a6ho2fF32aK
+	egBmtQeQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb2yQ-0000000AS0f-0gMc;
-	Tue, 08 Dec 2026 21:43:46 +0000
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+	id 1xbNHv-0000000D5XX-2UN1;
+	Wed, 09 Dec 2026 19:25:15 +0000
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb2yL-0000000AS0K-3FEt
+	id 1xbNHs-0000000D5Wz-3pRg
 	for ath12k@lists.infradead.org;
-	Tue, 08 Dec 2026 21:43:43 +0000
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8Kk2Du3769867
-	for <ath12k@lists.infradead.org>; Tue, 8 Dec 2026 21:43:41 GMT
+	Wed, 09 Dec 2026 19:25:14 +0000
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9I8EgY513318
+	for <ath12k@lists.infradead.org>; Wed, 9 Dec 2026 19:25:11 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	YoZJovOzroiQoGHkYTQ+ODtixhP149qHI2Hii81nbmI=; b=NFzwXK7tS1DeUd/Q
-	9rq67TXIxym46m155w2auMuzgmLgA5i2wsuMfnc7Tqorv8T66gfyV8NX8E3ox2Wb
-	TX3NtTBylXtfRASHLqGqjm9lNB6R0Ca4OgvDahb8gmj68gXXF35yAszBHDpFYZkj
-	XVd5hPTRwH71zoq+B8OQWb8HOe3wUwVHwdXR7PtqO7EMU+bcEn8SNCqrQ6KIDVx0
-	mkNBPAcwbykraW+SyHVQ48y0ad5DHsVtatJge0ErbQuxcVWq7mfv6bVty0E8TVvD
-	wTWsnhOrSyZgRXN7LtiGVHtnoRvBtKNGL2mJgxXjap7dGxEj6NfBNTvdsPy1gdl7
-	9Gmxkg==
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jeres8bhq-1
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=FMTMtdgg9boP7EJ3u4v4vOV0Q8qPIv0721y
+	35nbdR78=; b=Ff0JHgYsB1ptGU0n0IGPTttIt2R64k8hpsPHLOBsSoJkAmWV+qs
+	iEfbse1jwri2Lpq8Pqg7I38/OaEPTEiex07IJGXqTnIh9WHvOFDY/TXIJlHLWm8a
+	g9QAD5iEtz0xBFqCA3fxLUitDeEwXG/b288G+m2IFBVnpfmKQMYv61GQpphhhd1F
+	BqWMBbHQXSMFYXoUM0YZXFCqlb6omZpeTGBn+WqGIn6VcCD1Zlk3IAIaHbmySdC1
+	NPX3xE/P6cb2T0o4Ekjx6aL9hhA/QRs7EzXO5bWBfeiWjOujvrUb8swRj8l+WjnX
+	AKpkM+YVodfcTMS/0CMJRRU9+aQtOCqkiag==
+Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfc0k0aa2-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <ath12k@lists.infradead.org>; Tue, 08 Dec 2026 21:43:41 +0000 (GMT)
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-341eff9e381so270388eec.1
-        for <ath12k@lists.infradead.org>; Tue, 08 Dec 2026 13:43:41 -0800 (PST)
+	for <ath12k@lists.infradead.org>; Wed, 09 Dec 2026 19:25:10 +0000 (GMT)
+Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8e263eb939aso1400692b3a.0
+        for <ath12k@lists.infradead.org>; Wed, 09 Dec 2026 11:25:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796766221; x=1797371021; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=YoZJovOzroiQoGHkYTQ+ODtixhP149qHI2Hii81nbmI=;
-        b=McLt/pC7oV5HfX0gohXgtBiQcI5Q+noOLHqVudHMJghHPk103rCBA9jqFVhmsowI7F
-         lSnqETkJdKoKfBodfymIlMo77pM5+q965zByl86Q2WjZc8fwm753pfjcZ7yJ6WyQdcTW
-         h3CE1KLEHEgEF1w2uWKdYXzSVmfHQBnLxDxYS77WiFusnZvjN8I06vcLuSSmSvb6CHL+
-         wznsFrs3we9d27QV1jciUdTx93hnQTqHSN7V2/fNB2KkVZ7OG5n+WqN/CYGMa2cr3+IJ
-         fRYRHVA7AfSCY3NihXOZSf6EVDjKayWI9O0F8svqTSoXv+vkuq8Lvv5NqXYI0ywN/pFo
-         iy2g==
+        d=oss.qualcomm.com; s=google; t=1796844310; x=1797449110; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=FMTMtdgg9boP7EJ3u4v4vOV0Q8qPIv0721y35nbdR78=;
+        b=KC5OsMA/FaojXkoZOU7D75DfsyYRqB4fGoAKvnBE6Buxoit7W4cTsVhpiQMUQH+xjK
+         f/HDaj8VQmDUN7k9MoORS63I62x9HqnxTdyUwJJg328+W9mK72It/+9/sgq25klgk3/+
+         ba1wbfSjLYmrdcAkCI5kpFg9mE6AEV6rmrnw2HW5EN53CUgu+QO7eXFZR/tK8WHkgjbu
+         FnYwLJJOolNY5Kvwk+yBdGsornOfDFm4ZcXw5Khskyi+CojCamftY64tPGaLG6padmBl
+         ADC2evyWsohlsqrrFpyeq/77JFLyeQ52B518QJYBamh8vk2K53TDMVAlo66bqEQk3ktb
+         wamw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796766221; x=1797371021;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YoZJovOzroiQoGHkYTQ+ODtixhP149qHI2Hii81nbmI=;
-        b=mx+JlrhmBLVUqXumP2iEEFkvU488OmusfrAHjzqlR/1s5J5RN+FzvCJlsla9H8fiNy
-         j6JK/DpiFX3ZYq1DO5uri5RZ4y7CnhYD9mK/KWbOAd2EzTxNstY0mjdfl0sPH9Qj2DNi
-         vl+rvVu9aQEhOlUBhsR5bvk4gNgB6ziXXdLakvJBph+E727gmprkkbG7Frbero+lpohD
-         Ka0ilPaKHTmcpYoftK8SERlyspm7mqUxyHXAiHiClsOm20m9Hez5WtXlkUBn3fUnWCxX
-         onCpviz7NAkBb4Aiv+cVdMl136uuJtO7zAyOqD9GOdCGPIRvrh1h5YPci6NFc7lhHc84
-         EohA==
-X-Gm-Message-State: AB4q+uHvB2LMSh4S6FxHeJYQmSxEPjU4W5uvllTjceunz9ATk9T0L7YR
-	a/BHmuvUjQ1FDRc11Aibn+NqjQRAcGx2N44af3MGDdVeCGyaqV/kVPbmn8StLujwxXWWWh/yVfh
-	aX+ASM6rlOtr9yklvcHo5HYISHo5PFOQsoVVG918qYk82f4wdc6vF4UjI+kZeCLHk
-X-Gm-Gg: AZFdTZfGd88GJx/5slbJBLveQH012F0cbCfZe+1cN6MpL8UgW37+TV4B39B4crAUnt/
-	y9dkpCL0xONOXNNegC3FUnyv8Nz/PyX8ZZUGKj/9yl/lNYU5RVGuYR6qny7yYwx/gU/jbbvgWYi
-	5Ql7uG2mnz86Y8d/Ocxu4fZeYyEkIBSIdpPV+WgDJUEbRx5LlmPbEn7+s9JrTgsovGvU/eQdGpH
-	ydczsHake/VXoWZNKjjCS/CHbRIBf/kBdI5UgDxgegbsmP4vSoXj3ystuLkQo9BAT0ybRDFAI7s
-	+Eklw4rR5ajafXoNIm34GDyow22KAUNlyyTWOBq/Zl++N+msH+/vvz/B3qrFN0S8Wfx/ueC4zSz
-	J8DJIKWGwfa+38kqoWPliIPyB83en87dLYsFCp9Ap3+4zWnMbuUJqIjVLlUw6n3NbnN0mxLYVcg
-	cfuDEkjr4UMaX90WM8eLdg9GrEusQ=
-X-Received: by 2002:a05:7300:7f26:b0:381:d92e:ecab with SMTP id 5a478bee46e88-389bc32a39fmr639465eec.11.1796766220372;
-        Tue, 08 Dec 2026 13:43:40 -0800 (PST)
-X-Received: by 2002:a05:7300:7f26:b0:381:d92e:ecab with SMTP id 5a478bee46e88-389bc32a39fmr639444eec.11.1796766219613;
-        Tue, 08 Dec 2026 13:43:39 -0800 (PST)
-Received: from hu-jjohnson-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef9b84bsm621688eec.19.2026.12.08.13.43.38
+        d=1e100.net; s=20260707; t=1796844310; x=1797449110;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=FMTMtdgg9boP7EJ3u4v4vOV0Q8qPIv0721y35nbdR78=;
+        b=swgplkNUMLbemQ3gaCbZ1LAZvPK5oNDkTjibfq+Xe7NBPCL27VgfHdq2UHFaZYyRL5
+         5zw+04yD5AQHujlmyp2I39pVjK/YFfkiE8IfKdBXN+GyfEW021d/efMAYNBoUamgAnR3
+         dll4XCC8N5seqkhbi0T24Pp9RnM2f1iZkLZg5Oq7NcgjaroNFcb/wSXfTyln5Xh0y6Nl
+         esePDF07uIA1x4JU0thCBN/bDOz2qXDHYfJHrw4f69I3sS8KGLMZ4vTcEU2GeorcMp0a
+         Wpk/TJi4SWrqD1HJqQnB6JInWz2zGKdF7rClZMIizilw8tmtSKaQFbBu4yDEWoKQHYx1
+         z9sQ==
+X-Forwarded-Encrypted: i=1; AL+hErH3kaOUgvHwo+P+uJRSWORbs3Mo8swX1D4Rl08cul1ltOEkWx9yoyzsZWCx+vNStcPDlh14/Cw=@lists.infradead.org
+X-Gm-Message-State: AB4q+uGIMah0uXhgaqoiW0jAosLQGnC40D3JHDigqEVDqiFJlM1NGFm1
+	v2mTwyFJVCKTy+ZbqPSLc6kmj8mUJVqutoKnZa1p+RuSoTCLrehFJOru86FDX7FCuf5ul8mGDCc
+	rNgPkbiiLAHkLU+M5Riu1nwyLewrw/mxgKatv2hLDQaELgvF2qAleIdqJmNkEoNOw
+X-Gm-Gg: AZFdTZeWSIyvXWfWGm8h0kqDn5hSfPlG7eEgPe7J+4Jz62E0FyiiSVSIUvhNA6DoZYX
+	oyVzeVzo259F8YOeryqIJ6eHwQj3TTUFod/k+8r2gQskp6aL/+ywreA+yVAj4NG42A6vCkhfaqi
+	5YVRW6B92YTDDB14IrGweBxnNj8PU4JcY+U3qszrGDu/mrLekQZ7pXS6eqfmh4E+lUthdt+E/0l
+	7A8K0TYv73h0gUzHWtZBH02Zl88FbfrGi3x2pBkz8Cmbezp+VAaWtoE5Yof/0xpJNBSe5Jel7cL
+	/MD1a8yceUqxXTEjDOqQOrrR6r8vfaPSc5mORs6fB6EJglbK1S7sbDM5zL44DD/c4/y6aC2REhw
+	uCyuOebvsCsce64YkqnrRbPXdBhReBPEUSUWtNI+ph43QmqiEeGTbMMYBWJcXabWN2QnqVI8GlK
+	J8
+X-Received: by 2002:a17:90b:6cf:b0:3b7:e56e:49b3 with SMTP id 98e67ed59e1d1-3b86f504d87mr3925216a91.25.1796844309455;
+        Wed, 09 Dec 2026 11:25:09 -0800 (PST)
+X-Received: by 2002:a17:90b:6cf:b0:3b7:e56e:49b3 with SMTP id 98e67ed59e1d1-3b86f504d87mr3925165a91.25.1796844308823;
+        Wed, 09 Dec 2026 11:25:08 -0800 (PST)
+Received: from hu-mojha-hyd.qualcomm.com ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b89d40b83esm483569a91.11.2026.12.09.11.24.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 13:43:39 -0800 (PST)
-From: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
-To: ath12k@lists.infradead.org,
-        Sriram R <sriram.ramachandran@oss.qualcomm.com>
-Cc: linux-wireless@vger.kernel.org
-In-Reply-To: <20261203043705.2936613-1-sriram.ramachandran@oss.qualcomm.com>
-References: <20261203043705.2936613-1-sriram.ramachandran@oss.qualcomm.com>
-Subject: Re: [PATCH ath-next 00/10] wifi: ath12k: Prepare ath12k driver for
- Wi-Fi 8 Control path Changes
-Message-Id: <179676621881.749989.6780852072470587948.b4-ty@b4>
-Date: Tue, 08 Dec 2026 13:43:38 -0800
+        Wed, 09 Dec 2026 11:25:08 -0800 (PST)
+From: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
+To: Sumit Garg <sumit.garg@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Rob Clark <robin.clark@oss.qualcomm.com>,
+        Dmitry Baryshkov <lumag@kernel.org>, David Airlie <airlied@gmail.com>,
+        Simona Vetter <simona@ffwll.ch>,
+        Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+        "Bryan O'Donoghue" <bod@kernel.org>,
+        Mauro Carvalho Chehab <mchehab@kernel.org>,
+        Alex Elder <elder@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
+        "David S. Miller" <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>, Jeff Johnson <jjohnson@kernel.org>,
+        Mathieu Poirier <mathieu.poirier@linaro.org>
+Cc: Abel Vesa <abelvesa@kernel.org>, Sean Paul <sean@poorly.run>,
+        Akhil P Oommen <akhilpo@oss.qualcomm.com>,
+        Abhinav Kumar <abhinav.kumar@linux.dev>,
+        Jessica Zhang <jesszhan0024@gmail.com>,
+        Marijn Suijten <marijn.suijten@somainline.org>,
+        linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+        freedreno@lists.freedesktop.org, linux-media@vger.kernel.org,
+        netdev@vger.kernel.org, linux-wireless@vger.kernel.org,
+        ath12k@lists.infradead.org, linux-remoteproc@vger.kernel.org,
+        Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
+Subject: [PATCH v4 0/9] Migrate PAS clients to qcom_mdt_pas_load() and qcom_pas_prepare_and_auth_reset()
+Date: Thu, 10 Dec 2026 00:54:42 +0530
+Message-ID: <20261209192451.2978605-1-mukesh.ojha@oss.qualcomm.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.16.0
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA3OSBTYWx0ZWRfX5QOek4ct8iAL
- jiB+DoSqMKf4uJMY006LCxV7CSJrVuO8V50M5VA0Xmg7tupAwvh9anDEwjYoR6W4pHbmlAnv8Ir
- ++4sQWgAKuPgFZ7MPL64bt69BXQ+wwE=
-X-Proofpoint-ORIG-GUID: RGx4LOXrguTI7mTZEBL4QhWTrnvYuDpI
-X-Authority-Analysis: v=2.4 cv=brvZl0ai c=1 sm=1 tr=0 ts=6b187a0d cx=c_pps
- a=PfFC4Oe2JQzmKTvty2cRDw==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
- a=EUspDBNiAAAA:8 a=8ALOglzgGjfX4VkgXEUA:9 a=QEXdDO2ut3YA:10
- a=6Ab_bkdmUrQuMsNx7PHu:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA3OSBTYWx0ZWRfX0+HL1y+xfEI4
- gY9T+g0WAo9ctNldr8qeigNeaewd3xstk9bWR5zlAbRmNAXJR0OeTan8zFj1LjVV8cFk6fZv4JW
- murRyhKWvUFZh52/4pOlHNGOz/AZUqVDGXloO5lC2m4g7IFoqr76JKWTY/9odWMp0YuuDIxNgiR
- lGNhZ1sSAZDjJtlwp8BVR/FeZkxWvG8pmZiQvwLmNc7JTlzLlOYdb+y7HrBjrVOJEnDoO6vspYn
- AYA7YSKP1i7a0qkSEQRs5hCwFtJl+U+8DvVsXH66FUuKyJ9Erth//XODVDutIrhhvJxIAIEbyIL
- 1Agpc7v8Y70HIYqRTqbsgaUh/dimB3aiVcUcf3v2ELUpjodrgchu/XFRUO0t6Qtg8MpBXRjlcsR
- Ft9gWs+tzXBAOMP8TiE7N7AlwkamLQHmt46489Yuo7NuT4tY640QQGMLvRI6abisxE76+Me7GBn
- 79OuK1XG3shacQMP5vg==
-X-Proofpoint-GUID: RGx4LOXrguTI7mTZEBL4QhWTrnvYuDpI
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-GUID: KRwTHnVdZHkTuFxRTmdVsSeVyZ-pogYX
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA3MyBTYWx0ZWRfX2JbmGa+HgazU
+ Uo6ClM+uB174PvAz7XCrseoRxqsVwZoOPazxKr2FoXXK4GGh0SnLSAF4A4gRVVOj58x/7ziTc4U
+ Qz0vhc3Xi9SYEsoL6h9vexlpFG3bXP0=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA3MyBTYWx0ZWRfX3IHR+IwFb6yC
+ xrFn/qQ4G7mAikYmRFENPMZOhQrv7gV3wcLQBpiXjhDmTCPywteMSCN/yMBS/ySSFkaH582GOLC
+ LKk6/BXGwScm5diFx7E3RCqtjxD0Q+/HBajk0P1Ke/+HEDwR0vDOspKSlN3SfI5NzgTpORJWO8L
+ eEOZxtR5sUPNg2+DtDOUPxeVhEGuHvC0pBnpga3m3mSaeALxJy2djJDnxsl7NqKBKncMtmtIBRP
+ 0PEyXJdd/RudlUBjtiQXDq81aZ7jLlBDUGVzOiBWPV0ziCNLPET68y4XjoNlmxhqLtfavuTUstD
+ PDDN5vGtgXeZREjOYdkdQV3Wh8b7VMxjCgGe8MmtbvdLikQkLC7Jf+Z+t395DlXuKcs6mHyslA+
+ +qdXV3SES/98jsJyHrUVkW359Yx/gPZLaa46gSTi+sztTgvpLuzehJHrtNeRRiZR2wOvJV5MYn/
+ Jc9Irw4/V0/yB2hOWfg==
+X-Proofpoint-ORIG-GUID: KRwTHnVdZHkTuFxRTmdVsSeVyZ-pogYX
+X-Authority-Analysis: v=2.4 cv=LaOpeTfi c=1 sm=1 tr=0 ts=6b19ab16 cx=c_pps
+ a=mDZGXZTwRPZaeRUbqKGCBw==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=HLFs0uR_R7ZgEvxmAyIA:9 a=zc0IvFSfCIW2DFIPzwfm:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-08_04,2026-12-08_03,2025-10-01_01
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 suspectscore=0 phishscore=0 priorityscore=1501
- lowpriorityscore=0 bulkscore=0 impostorscore=0 adultscore=0 spamscore=0
- malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612080079
+ lowpriorityscore=0 phishscore=0 clxscore=1015 malwarescore=0 bulkscore=0
+ suspectscore=0 adultscore=0 spamscore=0 priorityscore=1501 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090073
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_134342_916029_C40AAD6E 
-X-CRM114-Status: GOOD (  10.00  )
+X-CRM114-CacheID: sfid-20261209_112513_078081_7EDCA077 
+X-CRM114-Status: GOOD (  11.62  )
 X-Spam-Score: -2.8 (--)
 X-BeenThere: ath12k@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -148,53 +163,77 @@ List-Help: <mailto:ath12k-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/ath12k>,
  <mailto:ath12k-request@lists.infradead.org?subject=subscribe>
 Sender: "ath12k" <ath12k-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+In preparation to remove qcom_mdt_load() and qcom_pas_auth_and_reset()
+public function, migrate every user to the new PAS context-aware API
+qcom_mdt_pas_load() and qcom_pas_prepare_and_auth_reset().
 
-On Thu, 03 Dec 2026 10:06:55 +0530, Sriram R wrote:
-> This series introduces the Wi-Fi 8 (QCN9575) control path peer management
-> and association support in the ath12k driver. Wi-Fi 8 firmware introduces
-> several architectural changes compared to Wi-Fi 7 that require corresponding
-> driver updates:
-> 
->  - Peer lifecycle management is now architecture-specific: Wi-Fi 8 requires
->    its own peer create/delete path while Wi-Fi 7 continues to use the
->    existing common path. Peer operations are routed through arch callbacks
->    so each generation can provide its own implementation without modifying
->    the shared path.
-> 
-> [...]
+This series migrates every remaining caller of the deprecated APIs
+(qcom_wcnss, adreno zap shader, iris, venus, IPA, ath12k) and then
+removes qcom_mdt_load() and qcom_pas_auth_and_reset() entirely.
 
-Applied, thanks!
+Requesting the Ack from subsystem owners to get this series merge
+through Bjorn's tree.
 
-[01/10] wifi: ath12k: Refactor peer handling for Wi-Fi 8
-        commit: 851367049c8999d427b9a3e19c15d462470e90ff
-[02/10] wifi: ath12k: update peer index translation and ML peer ID allocation
-        commit: 08ac8cc31e81a619baf2af0865022c01ad69362f
-[03/10] wifi: ath12k: Add peer create confirmation event support
-        commit: a3d8387ee3d8121ad36151812876f269b6e1000a
-[04/10] wifi: ath12k: Introduce ml_ready flag for ML peer ID registration tracking
-        commit: 8b80ebff7c1f93e4347f2c2990c429f7193ba563
-[05/10] wifi: ath12k: Prepare WMI to pass peer id and STA id for Wi-Fi 8
-        commit: da4c38079b9ab0456d8e4d8aff9f56d045324829
-[06/10] wifi: ath12k: Add CUMAC device configuration command support
-        commit: d38f1af852dc3a6d1be18e94c81b0b6ba5d1c57d
-[07/10] wifi: ath12k: Refactor NSS handling to support firmware-advertised capabilities
-        commit: e6bed4f7c5062d722a61e444ce213fbccf1534c1
-[08/10] wifi: ath12k: Authorize AP self peer and use correct peer auth mode
-        commit: 8f27da143f120b11e193e9a1cb26651f33d15ea1
-[09/10] wifi: ath12k: Add WMI peer assoc queue parameter support for Wi-Fi 8
-        commit: 40a7ff2846a8b0fd835f98537428633503bc9358
-[10/10] wifi: ath12k: Add dp peer assoc arch ops and mac integration
-        commit: 3a63af4482e09a10b0084e6b0d974f3767247e61
+Changes in v4:
+ - Addressed Sasiko comments and added new R-b tags.
+ -  Link to v3: https://lore.kernel.org/lkml/20261116162148.2864501-1-mukesh.ojha@oss.qualcomm.com/
 
-Best regards,
+Changes in v3:
+ - Added Acked by tag.
+ - Fixed build warning.
+ - Link to v2: https://lore.kernel.org/lkml/20261113185009.157893-1-mukesh.ojha@oss.qualcomm.com/
+
+Changes in v2:
+ - Addressed Sasiko comments.
+ - Addressed Alex comment and added 1/9 as new patch in this
+   series and use the  API to other patches.
+ - Commit description change.
+ - Link to v1: https://lore.kernel.org/lkml/20260925155737.4161358-1-mukesh.ojha@oss.qualcomm.com/
+
+Mukesh Ojha (9):
+  firmware: qcom: pas: add qcom_pas_context_init() for pre-allocated
+    context
+  remoteproc: qcom_wcnss: migrate to qcom_mdt_pas_load() and
+    qcom_pas_prepare_and_auth_reset()
+  drm/msm/adreno: migrate zap shader loading to qcom_mdt_pas_load() and
+    qcom_pas_prepare_and_auth_reset()
+  media: iris: migrate firmware loading to qcom_mdt_pas_load() and
+    qcom_pas_prepare_and_auth_reset()
+  media: venus: migrate firmware loading to qcom_mdt_pas_load() and
+    qcom_pas_prepare_and_auth_reset()
+  net: ipa: migrate firmware loading to qcom_mdt_pas_load() and
+    qcom_pas_prepare_and_auth_reset()
+  wifi: ath12k: migrate firmware loading to qcom_mdt_pas_load() and
+    qcom_pas_prepare_and_auth_reset()
+  soc: qcom: mdt_loader: remove qcom_mdt_load()
+  firmware: qcom: pas: remove qcom_pas_auth_and_reset()
+
+ drivers/firmware/qcom/qcom_pas.c              | 42 +++++++------
+ drivers/firmware/qcom/qcom_pas.h              |  3 -
+ drivers/firmware/qcom/qcom_pas_tee.c          |  6 --
+ drivers/firmware/qcom/qcom_scm.c              |  7 +--
+ drivers/gpu/drm/msm/adreno/adreno_gpu.c       | 22 ++-----
+ drivers/media/platform/qcom/iris/iris_core.h  |  3 +
+ .../media/platform/qcom/iris/iris_firmware.c  |  9 +--
+ drivers/media/platform/qcom/venus/core.h      |  2 +
+ drivers/media/platform/qcom/venus/firmware.c  | 29 ++++-----
+ drivers/net/ipa/ipa_main.c                    | 23 +++----
+ drivers/net/wireless/ath/ath12k/ahb.c         | 23 ++++---
+ drivers/remoteproc/qcom_wcnss.c               | 12 ++--
+ drivers/soc/qcom/mdt_loader.c                 | 63 +++++++------------
+ include/linux/firmware/qcom/qcom_pas.h        |  3 +-
+ include/linux/soc/qcom/mdt_loader.h           | 12 ----
+ 15 files changed, 109 insertions(+), 150 deletions(-)
+
 -- 
-Jeff Johnson <jeff.johnson@oss.qualcomm.com>
+2.56.1
 
 
