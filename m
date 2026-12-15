@@ -2,34 +2,34 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9076E606A31F
-	for <ath12k@archiver.kernel.org>; Tue, 15 Dec 2026 16:00:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1728E606A31F
+	for <ath12k@archiver.kernel.org>; Tue, 15 Dec 2026 16:00:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xdfATvP7;
-	dkim=pass (1024-bit key) header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=nAMB9FZ3
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Js4umBTB;
+	dkim=pass (1024-bit key) header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=yeowPS3u
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=YbeKqSvfmqiVvscZGKmMerJNetd+z8ptBPwUnWP2yNA=; b=xdfATvP7T1Mr+b
-	s4exR7k+kdW2Y/fsu2BSjfAzTv4jxMb0tWRyhkDMybisLIWDAFZ4swNurDzTb0Zn3Wxe2XwxKAuoJ
-	OxMfMB3FIYgBFPTuNEXjXc7hw7jlQz4QAQsEluGWLdcq1RH4qYswqSHz6DEoMyJwADp4vSZI+Lx4u
-	dUWhBSyVzGbKJ9N3Oe43xKh04T5ehZr+wKDuJ02C/MqATOnY1EkGz2y1S17EDWQDf1/bDWVYxW8MZ
-	Ty5JA7GxR9jyiZKS+D8ht3GlijKRQFRZ73f5gRj6UotRC6UNUJk/5s1qjuHs6A7gQIEfK6L6uSXV+
-	0Sa4q+8tYruSezjQvu2w==;
+	List-Owner; bh=8EfmkbIsl5QXETsFmKxHCCWBH9q0vXFHePw3JyJevfs=; b=Js4umBTBCVwCrc
+	khn2IHL7JjcI733ubg6Ug+MlD25tTXiTA31IB+itbdgRVlYBGkdw0WgM4gr4P/uo4eAhMjdsAUWqq
+	WHOPdLI/khgbcwsGpqVsQEdfFgl0qjLqtwTCZXFvL6fThsvcUcj3Ks1wwvdmx1tOIzG2vvyyZgtXH
+	/LhvH/W209rV9mLiteEs6oeMP6Rf3UcXL3VNPNg1BNmonLXD9lzGSw7Uv1ZSqkcfy4XZ9DPjlJ41L
+	OzxvaxaBt+CUZbEdFmQCz59MYsGNgWf1xPU3Z+t36Tn9Jpt2Uc9aoyG+cYHkSkxuAkchZ5zXyk1VL
+	KVrO1HSCrUnY45rd/uLQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdUxG-0000000B6Cs-16jg;
-	Tue, 15 Dec 2026 16:00:42 +0000
-Received: from mail-m155101.qiye.163.com ([101.71.155.101])
+	id 1xdUxI-0000000B6Ee-2IH8;
+	Tue, 15 Dec 2026 16:00:44 +0000
+Received: from mail-m49197.qiye.163.com ([45.254.49.197])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdUwc-0000000B5oY-1HmQ
+	id 1xdUwc-0000000B5oT-1CX7
 	for ath12k@lists.infradead.org;
-	Tue, 15 Dec 2026 16:00:26 +0000
+	Tue, 15 Dec 2026 16:00:27 +0000
 Received: from localhost.localdomain (unknown [58.250.109.66])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 71076e87c;
+	by smtp.qiye.163.com (Hmail) with ESMTP id 71076e873;
 	Tue, 15 Dec 2026 23:59:52 +0800 (GMT+08:00)
 From: Juntao Hu <hujt25@mail2.sysu.edu.cn>
 To: Jeff Johnson <jjohnson@kernel.org>
@@ -37,28 +37,28 @@ Cc: ath12k@lists.infradead.org,
 	linux-wireless@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Juntao Hu <hujt25@mail2.sysu.edu.cn>
-Subject: [PATCH 3/4] wifi: ath12k: validate skb length before parsing extended reg rules
-Date: Tue, 15 Dec 2026 23:59:49 +0800
-Message-ID: <20261215155950.95803-4-hujt25@mail2.sysu.edu.cn>
+Subject: [PATCH 1/4] wifi: ath12k: clamp HE and EHT PPE threshold numss_m1 from firmware
+Date: Tue, 15 Dec 2026 23:59:47 +0800
+Message-ID: <20261215155950.95803-2-hujt25@mail2.sysu.edu.cn>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261215155950.95803-1-hujt25@mail2.sysu.edu.cn>
 References: <20261215155950.95803-1-hujt25@mail2.sysu.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa27a6e846503a1kunm27c7045d1f28ec
+X-HM-Tid: 0aa27a6e80cd03a1kunm27c7045d1f28e9
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCThpCVkhCQhhCGklCSB9PHlYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDT0lCVkpIGEgZTU5MTR0ZGFYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJTktVSktCVU1NWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
 	NMVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=nAMB9FZ31tmsRW+A+ztPtCiBg7pq/ig//E+Xp63TrxSrZBY1G8O1P1cTVDkJEI6zeOr4+/lORBP7V7ILFTUqEsG+43PFF+M9X2miFXJEIR3rGcFrTah5Fse5DeuhYdJhAvXCyDlJyuOh7aNvyKd2H0IKf5lsWDHjxemVHXb+Nrg=; s=default; c=relaxed/relaxed; d=mail2.sysu.edu.cn; v=1;
-	bh=YbeKqSvfmqiVvscZGKmMerJNetd+z8ptBPwUnWP2yNA=;
+	b=yeowPS3ut44FdZ1Lit9DsDxs90YEQU0NduRW1kiJLtqd/H6Zug+0g1c4ggrr1ON5XrFOMPDxux1MGM4ONahGMg/3w6OWWwq3D6l3kgzSdSIO7nNdRoInG3ZySJia/zpGO8a/o0l3Ug9NppQ/+VFpIi+uYhMWtqtElxeNb4Rkcgo=; s=default; c=relaxed/relaxed; d=mail2.sysu.edu.cn; v=1;
+	bh=8EfmkbIsl5QXETsFmKxHCCWBH9q0vXFHePw3JyJevfs=;
 	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_080005_179050_E3736BC7 
-X-CRM114-Status: UNSURE (   7.33  )
+X-CRM114-CacheID: sfid-20261215_080005_200128_8B88689F 
+X-CRM114-Status: UNSURE (   7.71  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: ath12k@lists.infradead.org
@@ -79,48 +79,77 @@ X-Spam-Status: No, score=-20.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In ath12k_pull_reg_chan_list_ext_update_ev(), the driver validates each
-per-band regulatory rule count against MAX_REG_RULES or
-MAX_6GHZ_REG_RULES and sums them into total_reg_rules, but never checks
-that the received skb actually contains total_reg_rules entries of
-struct ath12k_wmi_reg_rule_ext_params after ev.
+In ath12k_wmi_eht_caps_parse() and ath12k_wmi_mac_phy_caps_parse(),
+the firmware-supplied numss_m1 field is copied directly into
+cap_band->eht_ppet.numss_m1 and cap_band->he_ppet.numss_m1 without
+bounds checking.
 
-A truncated or malformed firmware event reporting more rules than the
-skb payload holds causes create_ext_reg_rules_from_wmi() and
-ath12k_wmi_ignore_num_extra_rules() to perform slab out-of-bounds reads
-past the end of the skb buffer.
+Later during MAC band setup, ath12k_mac_copy_eht_ppe_thresh() and
+ath12k_gen_ppe_thresh() iterate from nss = 0 through fw_ppet->numss_m1,
+indexing fw_ppet->ppet16_ppet8_ru3_ru0[nss] (size WMI_MAX_NUM_SS, 8)
+and writing into cap->eht_ppe_thres[bit / 8] (32 bytes) or
+he_ppet[bit / 8] (25 bytes). A malformed or malicious firmware message
+with numss_m1 >= WMI_MAX_NUM_SS triggers both out-of-bounds slab reads
+on ppet16_ppet8_ru3_ru0[] and out-of-bounds writes past the PPE
+threshold arrays.
 
-Validate that ext_wmi_reg_rule lies within the skb and that the
-remaining skb bytes cover total_reg_rules * sizeof(*ext_wmi_reg_rule)
-before parsing the rules.
+Clamp both he_ppet.numss_m1 and eht_ppet.numss_m1 to WMI_MAX_NUM_SS - 1
+when parsing WMI capabilities from firmware.
 
 Fixes: d889913205cf ("wifi: ath12k: driver for Qualcomm Wi-Fi 7 devices")
 Cc: stable@vger.kernel.org
 Signed-off-by: Juntao Hu <hujt25@mail2.sysu.edu.cn>
 ---
- drivers/net/wireless/ath/ath12k/wmi.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ drivers/net/wireless/ath/ath12k/wmi.c | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/net/wireless/ath/ath12k/wmi.c b/drivers/net/wireless/ath/ath12k/wmi.c
-index 80f8c8d71..1f09e6762 100644
+index 75b259990..7d41c09ee 100644
 --- a/drivers/net/wireless/ath/ath12k/wmi.c
 +++ b/drivers/net/wireless/ath/ath12k/wmi.c
-@@ -6168,6 +6168,15 @@ static int ath12k_pull_reg_chan_list_ext_update_ev(struct ath12k_base *ab,
- 			+ sizeof(*ev)
- 			+ sizeof(struct wmi_tlv));
+@@ -561,7 +561,9 @@ ath12k_pull_mac_phy_cap_svc_ready_ext(struct ath12k_wmi_pdev *wmi_handle,
+ 			cap_band->he_cap_phy_info[i] =
+ 				le32_to_cpu(mac_caps->he_cap_phy_info_2g[i]);
  
-+	if ((u8 *)ext_wmi_reg_rule < skb->data ||
-+	    (u8 *)ext_wmi_reg_rule > skb_tail_pointer(skb) ||
-+	    size_mul(total_reg_rules, sizeof(*ext_wmi_reg_rule)) >
-+	    (size_t)(skb_tail_pointer(skb) - (u8 *)ext_wmi_reg_rule)) {
-+		ath12k_warn(ab, "Insufficient skb length for %u reg rules\n",
-+			    total_reg_rules);
-+		return -EINVAL;
-+	}
-+
- 	if (num_2g_reg_rules) {
- 		reg_info->reg_rules_2g_ptr =
- 			create_ext_reg_rules_from_wmi(num_2g_reg_rules,
+-		cap_band->he_ppet.numss_m1 = le32_to_cpu(mac_caps->he_ppet2g.numss_m1);
++		cap_band->he_ppet.numss_m1 =
++			min_t(u32, le32_to_cpu(mac_caps->he_ppet2g.numss_m1),
++			      WMI_MAX_NUM_SS - 1);
+ 		cap_band->he_ppet.ru_bit_mask = le32_to_cpu(mac_caps->he_ppet2g.ru_info);
+ 
+ 		for (i = 0; i < WMI_MAX_NUM_SS; i++)
+@@ -582,7 +584,9 @@ ath12k_pull_mac_phy_cap_svc_ready_ext(struct ath12k_wmi_pdev *wmi_handle,
+ 			cap_band->he_cap_phy_info[i] =
+ 				le32_to_cpu(mac_caps->he_cap_phy_info_5g[i]);
+ 
+-		cap_band->he_ppet.numss_m1 = le32_to_cpu(mac_caps->he_ppet5g.numss_m1);
++		cap_band->he_ppet.numss_m1 =
++			min_t(u32, le32_to_cpu(mac_caps->he_ppet5g.numss_m1),
++			      WMI_MAX_NUM_SS - 1);
+ 		cap_band->he_ppet.ru_bit_mask = le32_to_cpu(mac_caps->he_ppet5g.ru_info);
+ 
+ 		for (i = 0; i < WMI_MAX_NUM_SS; i++)
+@@ -600,7 +604,9 @@ ath12k_pull_mac_phy_cap_svc_ready_ext(struct ath12k_wmi_pdev *wmi_handle,
+ 			cap_band->he_cap_phy_info[i] =
+ 				le32_to_cpu(mac_caps->he_cap_phy_info_5g[i]);
+ 
+-		cap_band->he_ppet.numss_m1 = le32_to_cpu(mac_caps->he_ppet5g.numss_m1);
++		cap_band->he_ppet.numss_m1 =
++			min_t(u32, le32_to_cpu(mac_caps->he_ppet5g.numss_m1),
++			      WMI_MAX_NUM_SS - 1);
+ 		cap_band->he_ppet.ru_bit_mask = le32_to_cpu(mac_caps->he_ppet5g.ru_info);
+ 
+ 		for (i = 0; i < WMI_MAX_NUM_SS; i++)
+@@ -5234,7 +5240,8 @@ static void ath12k_wmi_eht_caps_parse(struct ath12k_pdev *pdev, u32 band,
+ 		cap_band->eht_mcs_320 = le32_to_cpu(supp_mcs[3]);
+ 	}
+ 
+-	cap_band->eht_ppet.numss_m1 = le32_to_cpu(ppet->numss_m1);
++	cap_band->eht_ppet.numss_m1 = min_t(u32, le32_to_cpu(ppet->numss_m1),
++					    WMI_MAX_NUM_SS - 1);
+ 	cap_band->eht_ppet.ru_bit_mask = le32_to_cpu(ppet->ru_info);
+ 	for (i = 0; i < WMI_MAX_NUM_SS; i++)
+ 		cap_band->eht_ppet.ppet16_ppet8_ru3_ru0[i] =
 -- 
 2.34.1
 
