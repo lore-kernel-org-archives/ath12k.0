@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E3C4606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAB8F606A689
 	for <ath12k@archiver.kernel.org>; Wed, 16 Dec 2026 09:03:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jT3NJDom;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ORm+52En
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=swLURHU/;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hrGJoN6w
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,72 +14,72 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=lXC/bDKgvZAq8xaE8sidEO6SzUhZpkifQG9ccrdjriU=; b=jT3NJDomK7h7XMaNZOOWnVBtHp
-	49tzRwFfSr1GWxe8IF+J2a01/pCB3RDvoIaZTqGCPZgwdkFMTHZE2C5h4OCF2N9GcsPFGTRS3eD7k
-	CtjuNCMPVHFAQwLVEsfHXZY3T6NeR92P5LNB8WKl3diIXDjophNOpYIts7FK2yILJ8D9d275EP6bW
-	/qIA0x3P04flohbybUo68NYzhkQeS7aiqF8WaYcyEEAEFEr4GMyv0JGWnaLwm+0QFUqrxZ5ChpgDw
-	dJHGATBk6wS2Y0aVh6pcPSalKKGJIVtMvz8gyopHmkJf19WVwfgwTAzXizS4gS//QCH4Inclfnf0H
-	x5OBdHAw==;
+	bh=JfRW0SPoALVVWDl2xAXTfh37dfRQmby6sb8WYvVZUog=; b=swLURHU/yop8JFpGS4ypOepYoq
+	2fmnI2vakned0D0K1bjldz+CkeMqcHmWBG65y5VgzmX/J5RUUxiHTzeyBHlvysSCZ6+NQFGZ/Kii9
+	XV8vqRi3rDSv9ESLfIjagNluuN3mFssyL/6Fd9bigomkPQh26H7PJUse/uLoUPaYqjqTFiEaABU9w
+	y1CkfqSkKLwdArBdrYcK1jfdQLvXirbJ/PubpFog8TJviSQzXfEoTItSrV+mhT2pcVRGY9mE7lhxr
+	nZW9wjfGkZ26Vue0hbgKIJx4yHNZcPiWQ+NUKvQ2bzjJCkKD8y9LcqtIUlkokf5Il9oOae399prtj
+	SwMPGgNA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdkus-0000000D36N-0fGF;
+	id 1xdkus-0000000D37X-2lcg;
 	Wed, 16 Dec 2026 09:03:18 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdkup-0000000D327-3XKM;
-	Wed, 16 Dec 2026 09:03:15 +0000
+	id 1xdkuq-0000000D32T-1BJo;
+	Wed, 16 Dec 2026 09:03:16 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 1424B6267D;
+	by tor.source.kernel.org (Postfix) with ESMTP id 56AF3626A3;
 	Wed, 16 Dec 2026 09:03:15 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797411794;
-	b=zOzrjKVNoIA338ADHnWwrJbA40jT+O0Z0b01HTxaRVsnfuRmiEG2EonDWA/h+L6pFhya
-	 OHDNPwkYYg/XCWftLeJy+0cEu3hyJNqHM8N7NbIIuvJ9VqWPTmEPQLXnihkqaCj9NWXXv
-	 CqVtr1OBoDTwBUAhuS0VGPHBl3wz1p7GLaUxyfVbYpQzGNrBIQoKHyanJAsRKswZ73hqo
-	 ZsITprhwEev91LKEXvoSGHvVnu7+Ss1KhkAGuGbXzI4Bztfw4zlybATZEPYaVjc48xL9p
-	 lI41Cul4eXWHcnq5i9Ug7AQ98h/rSixSYgIuseLRqj+OGeV69TdmiJ9s6ClPGznTkHQ==
+	t=1797411795;
+	b=ifcSYrUQwplXJoGaHo3eOF6FkHTcuYfqtmHgiqWJXrgM8rfFuv1PJtBWT71vTSLy6Jyc
+	 28F+m6lwM3tHWbExf5KulnXY+jEyO2RchW3bVnomkWBVH7wx/RJ63CSME5W8Vibcy5ZVB
+	 J+Tuf9GOSoT2nRKWBtaYz0YTiIS40nfYo/9KzSfnndoPjyyJqL/+cFS+CwW0Wn8ePjN3O
+	 he2jlxB14A3Gcd6bWYwHXXDUsKTldNhp8thETwHbrgHSXsAfCxjox/yyyqamUw2toLEY8
+	 o5YFNs9pF1tPLIEfuyZx51lPZCjRHx3iRSw9pFOGY80UO2RXN3GmNtDWDQZ4kJVXyvQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797411794;
+	c=relaxed/relaxed; t=1797411795;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=lXC/bDKgvZAq8xaE8sidEO6SzUhZpkifQG9ccrdjriU=;
-	b=a6VN/WKh0T7HuWXmbNrWIZn4OZMCQE1nswe1lNpyv6tVFMyJRFmYhvFN8u2miSyH5+2X
-	 H0XbWw4v5kAlGgMtSytHYpCXuUOuONGxTkmx+PcKZMAhZnmrqVOunpDXDWOmrDSEmHUGP
-	 BiQ4/LPtShD/sw7rLUZgDUz9qLf6kekYHO89cVjub0nYcylHNylydo0P+tsCrHE3/Wlut
-	 Rlu/fvld6y7zWCDOR/ktFgaWUbLAsrxzsdQn2REp4Jump4c7X3Mrq4ee31ZhiwITeVv1O
-	 x0TJW14ZenPsX6z+vP/LWyyDancW6KHFgYfYOmlRxWz6fmwVqcy2mQgWm7pFpGNt2YQ==
+	bh=JfRW0SPoALVVWDl2xAXTfh37dfRQmby6sb8WYvVZUog=;
+	b=Kp2wTWQBSBvHzBtnumCQ/SJbOWFnBWMDa07pu4aBYVPJVC43+UWQn1igcx5tL02Q3s+V
+	 jRSedtk0TVtGp2kBVxjdpNDD14Xxcr3C9Yu+iR6loHjJTAINQWUchk7PIWDKH8eAUK3YE
+	 K+foE17W3wKIyGdnhZGyAJYQUay+T0S7kwhql4QVYFzkLeHVj5h9qsqR1qArjwPSoWvmb
+	 +JCjEV/Tg/f5jV3+D3j10yjdPDLSTR6kI45sn8XZDOWvO+vERvm+UDSz1JqjbFGkwN3vP
+	 KUy5wOKyaP8SPcmnWstzAevfjpYaS80ayUVW55vwUwxrfQzYSjXy6ML6X5NRg7Qz+Mg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id CE1C61F01567;
+	by smtp.kernel.org (Postfix) with ESMTPS id 9E5F61F01566;
 	Wed, 16 Dec 2026 09:03:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797411794;
-	bh=lXC/bDKgvZAq8xaE8sidEO6SzUhZpkifQG9ccrdjriU=;
+	s=k20260515; t=1797411795;
+	bh=JfRW0SPoALVVWDl2xAXTfh37dfRQmby6sb8WYvVZUog=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ORm+52EnMGutgNuJJUvetGCucArQVdKh9VPM275j+Q43xteQTUCGob33DM5UbFLxn
-	 lFwRju5OC/0TuCKqdWe798N7B9Srg83ndRO2hggAL/q6P9qe40GhhL2kae0/U2Vs5t
-	 sk6LGBcThhbOdx+4dwCcscrzRZdfNlfQiJqMGcKbaVGg51TUSxKyBdn08e8pFjjKti
-	 eagcH58lxMxHY6EWvwYqRxSEOCy+znAkWyOWaPB3tclxWwIZWdrOACmPSEPlfQpHCt
-	 a5Pb4WJeDMk2jtDcrCsG6BVWs5Fr16SJ+zROWNYKWu0cXFwQD/uSTlR9gLSd8BfBBt
-	 1xDVUGW8bYW1g==
+	b=hrGJoN6w/UVmswCYkbJeCzFBEM0Z9WCHAxNN3VtLFOccqnl+nXN0l6JbZPY+iwULQ
+	 ZIJkd32qUNdgh8R8JTVRI0YHyoMYVhH+3rriJ980RsB0IxblsLUEOp1zkN2pqFlv/d
+	 dUTCfLwVAgyTTQJb0Q5uHBfChOREJjo1TZjtYrr3DOnP2BtZ7w7v1GAuhRbTvMtn6Y
+	 UJQTk/hObbYaxXHwNFcK+sbDQbo39usqqKPC3mHz4GZB5MrklirdENNfl64zhXluf+
+	 y8DY0MMmPHjXgoTFDLa3hDcR9teoaQLAKvexrfNPvh4NUADeATFdFV11FtX/xRUuD9
+	 KYAvKRpwrVV4A==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 605BA545D7;
+	by lkml.kernel.org (Postfix) with ESMTP id 30264545D3;
 	Wed, 16 Dec 2026 09:03:13 +0000 (UTC)
 From: Manivannan Sadhasivam via B4 Relay <devnull+manivannan.sadhasivam.oss.qualcomm.com@kernel.org>
-Date: Wed, 16 Dec 2026 10:03:09 +0100
-Subject: [PATCH net-next v7 4/4] wifi: ath12k: Connect to the QMI server
+Date: Wed, 16 Dec 2026 10:03:08 +0100
+Subject: [PATCH net-next v7 3/4] wifi: ath11k: Connect to the QMI server
  belonging to the device owned by this driver
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261216-qrtr-multi-ep-v7-4-b7634376bfe6@oss.qualcomm.com>
+Message-Id: <20261216-qrtr-multi-ep-v7-3-b7634376bfe6@oss.qualcomm.com>
 References: <20261216-qrtr-multi-ep-v7-0-b7634376bfe6@oss.qualcomm.com>
 In-Reply-To: <20261216-qrtr-multi-ep-v7-0-b7634376bfe6@oss.qualcomm.com>
 To: Manivannan Sadhasivam <mani@kernel.org>, 
@@ -97,19 +97,18 @@ Cc: linux-arm-msm@vger.kernel.org, netdev@vger.kernel.org,
  Juha-Matti Tilli <juha-matti.tilli@iki.fi>, 
  Jeff Hugo <jeff.hugo@oss.qualcomm.com>, 
  Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, 
- Daizhuang Bai <daizhuang.bai@oss.qualcomm.com>, 
  Jeff Johnson <jeff.johnson@oss.qualcomm.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4724;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4200;
  i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
- bh=mhErcsLQdS5uRROGeaSOA51h7VNX0VQpNNW/OtbOflM=;
- b=owGbwMvMwMUYOl/w2b+J574ynlZLYshWCj6neMvTceGrpY9DX74xSW87f1CVJ47pSpenoO7n0
- H3/tL51djIaszAwcjHIiimypC911mr0OH1jSYT6dJhBrEwgUxi4OAVgItdt2f/Z7p79xPmnYrTS
- RkfJ1WsbX96d+L6uySuNR+KCMtcX+VnKDw+mCTrfPG/nUHDbsv2zgESQ+/IPngnRgh+TrFt6Ko4
- dElPlstvSWpRbt+5Tg5h+15J/+1LXX83//vas6cNVO8pVGdtvNPdomGfanhOc4cjnGev9zzf/rt
- W519uWWJi0uduXf9V67aoypdjBhXuRwvnS7Ufqc3NszWzf9zEzpPhoXerp+BdfuvNTzdqe9Osub
- +rnxmu869Mr+X7Gq35V+O0r1421zmvzhyrcrTTeHMvDcF/N9eTZC+wOMbpsP/fOSjIPdgvUumbf
- L5h69PSelK36ygkH9xj+vDElpZAp6YQRp9IL1tuVdq+EAA==
+ bh=8jdd/IxbkpdXzxb0pbbCtVyl0Xl30Xp8Q0D9LtdyvhY=;
+ b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrIlPOzUYMfmQTHUpL6SFhhq1E7vpWj8nq+q65d
+ dW/OseHC9eJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCayJTzgAKCRBVnxHm/pHO
+ 9f98CACgQNoAqe/p62kDGmxzRIC1Tg+ChJY1IjgW/WVlme1LeEWmoZoy1enuhfuXU766jpAeJH6
+ Dr2KEF63Hp0FxFLrFrMvr4jGSO2C5aDpb22YSJyTWwwzkWQ8hF0TiDMavMt3+/CBpnav5kudgs2
+ Bdnp7iT1NDAva4h7V0n1n5axMFth4Xr/cVP8RVGgIEPyMSCFijDLxOMn+k9nRcJNeY/qYm6oBLr
+ 5EMVhrHzfxWm28/+587Bg4NspoFD3MSZqUxuSQBRaWhosDS8bgI/hByIXXEmsavw2FKbtkM9kD5
+ C9caOn3HsSDQ+OI9NxSiASKxApK/3iA6GGxtaqJYjLr211Yh
 X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
  fpr=C668AEC3C3188E4C611465E7488550E901166008
 X-Endpoint-Received: by B4 Relay for
@@ -137,7 +136,7 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 
-When two identical ath12k PCIe devices are connected to the same host, both
+When two identical ath11k PCIe devices are connected to the same host, both
 advertise the WLFW service with the same service and instance id. The QMI
 lookup reports both servers to each device, so a device may connect to the
 firmware running on the other device.
@@ -150,94 +149,81 @@ that do not assign one. In the new_server callback, reject any service
 whose node id does not match. A node id of zero disables the check, so
 transports that do not assign one keep their current behavior.
 
-Tested-on: 2x WCN7850 hw2.0 WLAN.IOE_HMT.1.1-00018-QCAHMTSWPL_V1.0_V2.0_SILICONZ-1
-Tested-on: QCC2072 hw1.0 PCI WLAN.COL.1.0.c2-00277-QCACOLSWPL_V1_TO_SILICONZ-1
-
 Reviewed-by: Simon Horman <horms@kernel.org>
-Tested-by: Juha-Matti Tilli <juha-matti.tilli@iki.fi>
-Tested-by: Daizhuang Bai <daizhuang.bai@oss.qualcomm.com>
 Acked-by: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
 Signed-off-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 ---
- drivers/net/wireless/ath/ath12k/hif.h |  9 +++++++++
- drivers/net/wireless/ath/ath12k/pci.c |  9 +++++++++
- drivers/net/wireless/ath/ath12k/qmi.c | 12 ++++++++++++
- 3 files changed, 30 insertions(+)
+ drivers/net/wireless/ath/ath11k/hif.h |  9 +++++++++
+ drivers/net/wireless/ath/ath11k/pci.c |  9 +++++++++
+ drivers/net/wireless/ath/ath11k/qmi.c | 11 +++++++++++
+ 3 files changed, 29 insertions(+)
 
-diff --git a/drivers/net/wireless/ath/ath12k/hif.h b/drivers/net/wireless/ath/ath12k/hif.h
-index aecdb0c5f285..c2cfe9a75493 100644
---- a/drivers/net/wireless/ath/ath12k/hif.h
-+++ b/drivers/net/wireless/ath/ath12k/hif.h
-@@ -31,6 +31,7 @@ struct ath12k_hif_ops {
- 	void (*ce_irq_disable)(struct ath12k_base *ab);
- 	void (*get_ce_msi_idx)(struct ath12k_base *ab, u32 ce_id, u32 *msi_idx);
- 	void (*coredump_download)(struct ath12k_base *ab);
-+	unsigned int (*get_qrtr_node_id)(struct ath12k_base *ab);
+diff --git a/drivers/net/wireless/ath/ath11k/hif.h b/drivers/net/wireless/ath/ath11k/hif.h
+index 017fed1b4bd1..f432fa4890be 100644
+--- a/drivers/net/wireless/ath/ath11k/hif.h
++++ b/drivers/net/wireless/ath/ath11k/hif.h
+@@ -32,6 +32,7 @@ struct ath11k_hif_ops {
+ 	void (*ce_irq_disable)(struct ath11k_base *ab);
+ 	void (*get_ce_msi_idx)(struct ath11k_base *ab, u32 ce_id, u32 *msi_idx);
+ 	void (*coredump_download)(struct ath11k_base *ab);
++	unsigned int (*get_qrtr_node_id)(struct ath11k_base *ab);
  };
  
- static inline int ath12k_hif_map_service_to_pipe(struct ath12k_base *ab, u16 service_id,
-@@ -153,4 +154,12 @@ static inline void ath12k_hif_coredump_download(struct ath12k_base *ab)
- 	if (ab->hif.ops->coredump_download)
+ static inline void ath11k_hif_ce_irq_enable(struct ath11k_base *ab)
+@@ -159,4 +160,12 @@ static inline void ath11k_hif_coredump_download(struct ath11k_base *ab)
  		ab->hif.ops->coredump_download(ab);
  }
-+
-+static inline unsigned int ath12k_hif_get_qrtr_node_id(struct ath12k_base *ab)
+ 
++static inline unsigned int ath11k_hif_get_qrtr_node_id(struct ath11k_base *ab)
 +{
 +	if (!ab->hif.ops->get_qrtr_node_id)
 +		return 0;
 +
 +	return ab->hif.ops->get_qrtr_node_id(ab);
 +}
- #endif /* ATH12K_HIF_H */
-diff --git a/drivers/net/wireless/ath/ath12k/pci.c b/drivers/net/wireless/ath/ath12k/pci.c
-index 12bbb75570f1..e56f2f9d721e 100644
---- a/drivers/net/wireless/ath/ath12k/pci.c
-+++ b/drivers/net/wireless/ath/ath12k/pci.c
++
+ #endif /* _HIF_H_ */
+diff --git a/drivers/net/wireless/ath/ath11k/pci.c b/drivers/net/wireless/ath/ath11k/pci.c
+index a163168f3617..d40c057e130c 100644
+--- a/drivers/net/wireless/ath/ath11k/pci.c
++++ b/drivers/net/wireless/ath/ath11k/pci.c
 @@ -10,6 +10,7 @@
- #include <linux/pci.h>
+ #include <linux/of.h>
  #include <linux/time.h>
  #include <linux/vmalloc.h>
 +#include <net/qrtr.h>
  
  #include "pci.h"
  #include "core.h"
-@@ -1493,6 +1494,13 @@ void ath12k_pci_power_down(struct ath12k_base *ab, bool is_suspend)
- 	ath12k_pci_sw_reset(ab_pci->ab, false);
+@@ -900,6 +901,13 @@ static int ath11k_pci_start(struct ath11k_base *ab)
+ 	return 0;
  }
  
-+static unsigned int ath12k_pci_get_qrtr_node_id(struct ath12k_base *ab)
++static unsigned int ath11k_pci_get_qrtr_node_id(struct ath11k_base *ab)
 +{
-+	struct ath12k_pci *ab_pci = ath12k_pci_priv(ab);
++	struct ath11k_pci *ab_pci = ath11k_pci_priv(ab);
 +
 +	return qrtr_host_node_id(ab_pci->mhi_ctrl->index);
 +}
 +
- static const struct ath12k_hif_ops ath12k_pci_hif_ops = {
- 	.start = ath12k_pci_start,
- 	.stop = ath12k_pci_stop,
-@@ -1513,6 +1521,7 @@ static const struct ath12k_hif_ops ath12k_pci_hif_ops = {
- #ifdef CONFIG_ATH12K_COREDUMP
- 	.coredump_download = ath12k_pci_coredump_download,
+ static const struct ath11k_hif_ops ath11k_pci_hif_ops = {
+ 	.start = ath11k_pci_start,
+ 	.stop = ath11k_pcic_stop,
+@@ -921,6 +929,7 @@ static const struct ath11k_hif_ops ath11k_pci_hif_ops = {
+ #ifdef CONFIG_DEV_COREDUMP
+ 	.coredump_download = ath11k_pci_coredump_download,
  #endif
-+	.get_qrtr_node_id = ath12k_pci_get_qrtr_node_id,
++	.get_qrtr_node_id = ath11k_pci_get_qrtr_node_id,
  };
  
- static enum ath12k_device_family
-diff --git a/drivers/net/wireless/ath/ath12k/qmi.c b/drivers/net/wireless/ath/ath12k/qmi.c
-index 817bd820623d..86ec7f2431e2 100644
---- a/drivers/net/wireless/ath/ath12k/qmi.c
-+++ b/drivers/net/wireless/ath/ath12k/qmi.c
-@@ -9,6 +9,7 @@
- #include "qmi.h"
- #include "core.h"
- #include "debug.h"
-+#include "hif.h"
- #include <linux/of.h>
- #include <linux/firmware.h>
- #include <linux/of_address.h>
-@@ -3992,8 +3993,19 @@ static int ath12k_qmi_ops_new_server(struct qmi_handle *qmi_hdl,
- 	struct ath12k_qmi *qmi = container_of(qmi_hdl, struct ath12k_qmi, handle);
- 	struct ath12k_base *ab = qmi->ab;
+ static void ath11k_pci_read_hw_version(struct ath11k_base *ab, u32 *major, u32 *minor)
+diff --git a/drivers/net/wireless/ath/ath11k/qmi.c b/drivers/net/wireless/ath/ath11k/qmi.c
+index 7dc07339b957..09c23ddffb38 100644
+--- a/drivers/net/wireless/ath/ath11k/qmi.c
++++ b/drivers/net/wireless/ath/ath11k/qmi.c
+@@ -3170,8 +3170,19 @@ static int ath11k_qmi_ops_new_server(struct qmi_handle *qmi_hdl,
+ 	struct ath11k_qmi *qmi = container_of(qmi_hdl, struct ath11k_qmi, handle);
+ 	struct ath11k_base *ab = qmi->ab;
  	struct sockaddr_qrtr *sq = &qmi->sq;
 +	unsigned int node_id;
  	int ret;
@@ -248,7 +234,7 @@ index 817bd820623d..86ec7f2431e2 100644
 +	 * transport has not assigned a unique node id, so accept the server
 +	 * unfiltered.
 +	 */
-+	node_id = ath12k_hif_get_qrtr_node_id(ab);
++	node_id = ath11k_hif_get_qrtr_node_id(ab);
 +	if (node_id && service->node != node_id)
 +		return -EINVAL;
 +
