@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0739860A263E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5331160A3802
 	for <ath12k@archiver.kernel.org>; Wed, 16 Dec 2026 09:03:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rxf9cU58;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X2BtK/RU
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IYwmVH7M;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YJ3QXivK
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,72 +14,72 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=AhH05593k4vDtIj8/4O9rP+aVUntd0yIi2Cjvb8S5K8=; b=rxf9cU58MfG5XTwnp/RlsNc13c
-	kVfVkAtcLOl+1yp/4FxRPsV2xNIbD8kJveEBCGmr2vlFlfr+wNTo4uZOx989YGY4z3Ps21xKHoNS2
-	UPWCet/2U0eAMwi98czH94OXZV/wMGhYN3wddh5unSVcR2bJ6fdJUdee3wCS0qwB1U2P/tMfH0Sqq
-	x7BeqpgXotxsOcQyz5cXkbphkvavL3Z9r8HYpPIMIqAjBL9EWU9ajvU14xJ6Cnz3fNOsUb0OdFYEf
-	a+fVc19fMkyYy8JBgtzxXc2OJ3w3lNecTzJwgVCTAc+p6Hzrko8SMR1+5auPh2l3R1+S+9Q+4Xzjr
-	weHZ+IxQ==;
+	bh=TB85+fTJ0PDZp3C+h4RJN/bBffR7ANr43BuJ1mm5mgA=; b=IYwmVH7MG3BEihn361rFxq1X+1
+	LGDJrMpyHdohp8bNHiuSKCrjo5O48w4G4+B5nFvToO/M6OLteEm71IObMGx94Cz+1Rs6ILdhui7v4
+	O/6iAY3Ado7DYQuFc7NzlGmofAkvl2USnrsBVzpholw3GEY4h+TSGiKJw6GUfz5AV68nDNulSkX05
+	Nm1XkwAMAnLYOBYvxeAXJ1ADFMAQXRJNHVVWKGnReTrkrbWu2Hx0ljusUh7ZKYktbs++RCTOwkFrb
+	Wx7N0iDZ5JUtRYpiiZSt4GO9BnkBtB3NVKM9kqMQzafkX9j5yI6RbbvXg6mO1mrxUwpakdUDRxpJi
+	ZI0/C9/g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdkur-0000000D34t-31Kk;
-	Wed, 16 Dec 2026 09:03:17 +0000
+	id 1xdkur-0000000D35n-4BiZ;
+	Wed, 16 Dec 2026 09:03:18 +0000
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdkup-0000000D325-2FmQ;
+	id 1xdkup-0000000D324-2GBf;
 	Wed, 16 Dec 2026 09:03:15 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B33DC45736;
+	by sea.source.kernel.org (Postfix) with ESMTP id 90312452D8;
 	Wed, 16 Dec 2026 09:03:14 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797411794;
-	b=T3xrKFk8cZTvsl0ULsCtxlD2sIZAx7JNaPuaNCmyKeaRzyvC7tGbZ2hl62jl1hLzbOGM
-	 mofmC2p2z7LZzN6Wd0xAAYKyXeNRpD9wg+S9hRZs+X0kLAbzSfE8LjfIJmOgPKpoeV2oD
-	 XaIcUelfOYmSldB13b/mbIiJF/3CAZysLBUcqhcRKo3OIbQCtSXfY7lTvdu3Q/erFrTAA
-	 3bc5n2sCMdRGBOhw0hxkuocmSXG6BvkNx4Oj6oKW5ZBWH1EV2tws7vRpusijIo48bxBVW
-	 EorOe5v6blRC5eLuykop7mQHZsQ3MEuOKeHubYBOmvNK6iJ3H7CgMgoasOAsR2kaurA==
+	b=YU6cie5iW4I/zE9phYJr5qz3USC6QJJv5MeHygq19PYv2YFRe7mgc7Yuspj++bi+RRWz
+	 ahh8TeivpPi/+e1KmrdQ4MZRrBNyaXoWB/IqQHuEn2HYveFoG9V5Kzd8uKtSTB7o/B+iP
+	 HQV60KINYSAni72JQ/jBA5aC8vADglNPREBRlNtBOPlGn5w4c21xh+PB07Budw3lu0OBR
+	 /QVjt7UfyzzbENqDK90t0PYlXJfMF52Ojp18LcDsLs8QIqsz+RhC2QnNtTDFpAL6ysRsR
+	 8dTHe+9M+JpWFwLln+TUbPgX36Hh0nYeWtv+V7QfVjeeVUZzoInmWaYjZ7wsbqZr2Ng==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797411794;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=AhH05593k4vDtIj8/4O9rP+aVUntd0yIi2Cjvb8S5K8=;
-	b=NAm3CfCvq8i/tRzepNGrI2WUuRh4SJcN1QwIxfqqEFXktu/X5urNgMGKGxiRity1n4hV
-	 LBDxdtsS+/Y9PHJ2G1soBQG/hz2RFTY2w4qBR4BR+SbgJMRRTOp2FTR9lGDb+WbSkmYaO
-	 XEMzPCSMS08jIyK7rsTe9C8l69OyDinHS4Ub6TZ3KBiStAdtquZslCQISqPZuGNbUsTyI
-	 BvgM2u/Ed4NqivUY0phVA0JITi8SHkapITEi4PZAjXjCGdmoQmQVE6UNIBSZstg+nRy7N
-	 +1oWHVYXWaMaxytmv/pvOMaoofVNJsn1EEgTIItRfV57sJE46rm9ETx7MFrYNuMStow==
+	bh=TB85+fTJ0PDZp3C+h4RJN/bBffR7ANr43BuJ1mm5mgA=;
+	b=0OhTR8LzJKK0C3MCBCSIRsXzqgKLRbuI0iUBxd7Wwhqckj4BHk8vMs+iHTU/c+2tgDiK
+	 6zTt6SSK8rm3K+Rb2Kh9XOISG+LoDx2cMgnAh2MjzM+FHapUU7Lar0FgwyEmHZX1DCr/q
+	 veu+o5XfTqOzvo3KIxZY0J7OLyUKd/iOi1EHHWUvHFGcHQRTCpNUBhVJRRY62eIh1GFD5
+	 xq1mhvBWpUwXAgz2tkctlFneW+ToVI1yns6kqV0xjR424rzMFn7boAazv9MW7fL20VvWv
+	 g+d3NGqv694YH0jSiunaUYGU21CHDApOtXW6EmVJ9E4v4buQA8bXFORGSLnuzXQH2qw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 6890B1F01565;
+	by smtp.kernel.org (Postfix) with ESMTPS id 3A5CE1F01562;
 	Wed, 16 Dec 2026 09:03:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797411794;
-	bh=AhH05593k4vDtIj8/4O9rP+aVUntd0yIi2Cjvb8S5K8=;
+	bh=TB85+fTJ0PDZp3C+h4RJN/bBffR7ANr43BuJ1mm5mgA=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=X2BtK/RUOelhPhEC0KdcUD4BVsxopvSVFAZBjuUqEasmhbDM65V8jghnE3v8g4a0c
-	 dcSpN7j3mveRZopaNN2SOBQIbazAnC2ZCnVXB/D8yLjpmq7/wTvviKTtzavD5oyFfb
-	 15qxm1WYAjdXODIu/jCLrl5LCCatkbKqpwNr84j6ntzrW0o/YNWgl5buOGEmfPgSxA
-	 cc9330Jk5YzBMafzh6R93DU6E3+Xi50AcU8ptaWy0bM3Wua74di/zPNcCFoieZrSe7
-	 SaE8QXEmP+Ns3xZsgFuzOi1SWJeI897C57ct6/R6LVdo/B84vaG6GqGfe542pI4MvG
-	 6fc2iwbZupmDQ==
+	b=YJ3QXivKFt73bLB6Jfs+B/5U7JXmI0zzO2szdFXpOTj7bkWzHsHAszUQQAPNohbT1
+	 IM793VV1xVyevMCO4ZrYChgYiPIiXbgJ6gaFb8Euq2QAaFeT7P+A8oceEMeADD5DyJ
+	 obf41zFftfSz7xpjwD1dNEObvdphRoKXoGo+UomXHmtauNITK9ikPD83HoW+459WZs
+	 hFp+OHvuLj0tLZ8o18XseaXD74zk/LLclGZvS4WibiOXIb1KMA2+O13YS0r6G/qJVf
+	 E0XDldmw1lTqnoNOF3XheqbCFJiaC3sOrVklk5fmXYT9Mr0S2I4iv0vZsROyIO0jg3
+	 lMUtdc/2MHlyg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id F075F545C5;
+	by lkml.kernel.org (Postfix) with ESMTP id C22C5545C9;
 	Wed, 16 Dec 2026 09:03:12 +0000 (UTC)
 From: Manivannan Sadhasivam via B4 Relay <devnull+manivannan.sadhasivam.oss.qualcomm.com@kernel.org>
-Date: Wed, 16 Dec 2026 10:03:07 +0100
-Subject: [PATCH net-next v7 2/4] net: qrtr: Assign unique node id for MHI
- endpoints
+Date: Wed, 16 Dec 2026 10:03:06 +0100
+Subject: [PATCH net-next v7 1/4] net: qrtr: Allow the host QRTR to assign a
+ unique node id
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261216-qrtr-multi-ep-v7-2-b7634376bfe6@oss.qualcomm.com>
+Message-Id: <20261216-qrtr-multi-ep-v7-1-b7634376bfe6@oss.qualcomm.com>
 References: <20261216-qrtr-multi-ep-v7-0-b7634376bfe6@oss.qualcomm.com>
 In-Reply-To: <20261216-qrtr-multi-ep-v7-0-b7634376bfe6@oss.qualcomm.com>
 To: Manivannan Sadhasivam <mani@kernel.org>, 
@@ -98,16 +98,16 @@ Cc: linux-arm-msm@vger.kernel.org, netdev@vger.kernel.org,
  Jeff Hugo <jeff.hugo@oss.qualcomm.com>, 
  Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3627;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=11359;
  i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
- bh=XZ62ygbuqzqzmADeFDPfxNF67PPvAX0S0DWHQ0SMGLk=;
- b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrIlPN4VO0CSAAWfpcPyxboKP8wsWm8qvWJq4Fg
- H4nWar+ZjmJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCayJTzQAKCRBVnxHm/pHO
- 9VQ4B/9cxJRh3bDCwshLQxz4oMWeml5ZrXJT+Rd3CobPwl0K2iMn6vwU6BqHdYmyPDFJzl2Pqc4
- ziv6ZzHNCCg9HnruXw5tfBFFZqdVc0TD3bPiQfSkl1YQ6RKMBA8BANKLnDg70+UodL3s8HhthmK
- Jg21IX9V8JEeYhrITvb/korVs+Ojpm0LhMS/b7aBKxMJAj33TaCitcFi+kOedCuDo9mL4hcgC4i
- 0nqTV3nDZgkYu4+5DekEobM7MMSGG1n3aRDGHcfUmtLvkiGN0Gkk4SmbN1rpcxYGjzc3qYxRkq6
- kwh71BmMaB3yW0Hfyn1aWjoQD8tJJiE/DJ/zi6M1uDapbrWm
+ bh=Z6ZY5O0rqy9v1eZJqfc1PLPzPRc7moMiswk2mESf1SE=;
+ b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrIlPNIxZ40pPI4Xu/vcllSqSHT0+vgjTwz8AE9
+ 4BtEZJZMfaJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCayJTzQAKCRBVnxHm/pHO
+ 9T/iB/0buPfFhlN8IV1QD5ZlEDnHZ9x2yFSNHu1LVAM2/20dR26LQJ2CoaB6Xxa97PlmkyGddkO
+ cXtbuW5NbTh8u0QANUYG29p+/6XgiP9bWBQ/wysDvPoBQ7qGQowHXrBHnYzXsFKjNpg9VtKAwvw
+ Q/iVcJR9vXuH8igZut7KjC1uJFtK9/ZVDDCaJUVM0Oz/bfUw/Hyq42DYvJU5rjMbdXsZ3zMRgDR
+ W+S+pg9ldNPwT1eYwwL5QbLd9UPatcBYVQP7lAdNhKyL/Sumqllk/glM2qZo2DvH2AoKobwNXrb
+ cNlEc9NkNc5TtlNy59IM/oQA9B5H3QIQERZ7AJL9aX8lsMDy
 X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
  fpr=C668AEC3C3188E4C611465E7488550E901166008
 X-Endpoint-Received: by B4 Relay for
@@ -128,108 +128,340 @@ Sender: "ath12k" <ath12k-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 
-Now that the QRTR driver allows using the unique node id for each device,
-which is different from the node id received from the remote node, compute
-a unique node id using a new API, qrtr_host_node_id().
+Currently, QRTR identifies each remote node by the value of the
+'src_node_id' field in the received packet and uses the node id as the key
+to store the node to the internal 'qrtr_nodes' radix tree.
 
-This API takes the 'index' parameter and adds it to QRTR_NODE_HOST_BASE.
-The index comes from an allocator, so the host assigned ids are unique
-among themselves. The base is chosen just above the 16-bit range a v2
-header can express, so an endpoint using v2 can never advertise itself
-with an id in the host range. That is the only guarantee. An endpoint
-using v1 can advertise any 32-bit id for itself, and a bridged node id
-travels in a control packet, which is 32-bit for both header versions. So
-a collision is possible, but unlikely as the firmware assigned node ids
-are either smaller than this base or in the range of 0x08e5ff85. Such a
-collision is caught when the id is added to the node lookup table.
+But this approach comes with a limitation. When more than one remote node
+share the same id, then QRTR can only add the first node to the radix tree
+and has to drop the successive nodes with the same node id as the 'key' in
+radix tree has to be unique. This prevents connecting identical Qcom PCIe
+WLAN devices to a single host at the same time.
 
-Finally, call the new API from MHI endpoint driver by passing the MHI
-controller index as the parameter. The MHI controller index is unique for
-each controller, thereby for each MHI endpoint device.
+To fix this limitation, allow the host QRTR to use the node id (nid)
+received from the endpoint driver during qrtr_endpoint_register() as the
+unique node id and use it as the 'key' for the internal radix tree. Also,
+store the received 'src_id' in a new 'qrtr_node->ep_nid' field and replace
+the 'ep_nid' with the unique 'nid' in the QRTR control packets if both
+differ i.e., an endpoint driver has passed a unique 'nid' during
+qrtr_endpoint_register(). To maintain symmetry, replace the 'nid' with the
+'ep_nid' while sending the packet back to the remote node if both differ.
 
+A node can also bridge other distant nodes, so the source id of an
+incoming packet is not always the id the endpoint advertises for itself.
+Keep adding such ids to the radix tree as additional keys for the same
+node, as it was done before this change. Otherwise the bridged nodes would
+lose their route and qrtr_sendmsg() would start failing with -ECONNRESET
+for them.
+
+Since 'nid' is now valid from qrtr_endpoint_register() while 'ep_nid' is
+only learnt from the first packet the endpoint sends, there is a window
+where the node is addressable but its own id is not yet known. So make the
+readiness condition in qrtr_node_enqueue() and qrtr_bcast_enqueue() track
+'ep_nid' instead of 'nid'. qrtr_node_enqueue() rejects anything but a
+HELLO with -EAGAIN and qrtr_bcast_enqueue() skips the node. HELLO is
+exempt because it is what provokes the packet that sets 'ep_nid'.
+
+Currently, all QRTR endpoint drivers pass 'QRTR_EP_NID_AUTO' as the 'nid'
+during qrtr_endpoint_register(). So 'ep_nid' and 'nid' are same and the
+routing behavior is not changed.
+
+Finally, since qrtr_node_rewrite_ctrl() dereferences the control packet for
+DEL_SERVER and DEL_CLIENT as well, extend the existing length check in
+qrtr_endpoint_post() to cover both types.
+
+Reviewed-by: Simon Horman <horms@kernel.org>
 Signed-off-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 ---
- MAINTAINERS        |  1 +
- include/net/qrtr.h | 29 +++++++++++++++++++++++++++++
- net/qrtr/mhi.c     |  4 +++-
- 3 files changed, 33 insertions(+), 1 deletion(-)
+ net/qrtr/af_qrtr.c | 152 ++++++++++++++++++++++++++++++++++++++++++++++-------
+ 1 file changed, 134 insertions(+), 18 deletions(-)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 0cf311e6c4be..dfec5181c6e1 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -23139,6 +23139,7 @@ QUALCOMM IPC ROUTER (QRTR) DRIVER
- M:	Manivannan Sadhasivam <mani@kernel.org>
- L:	linux-arm-msm@vger.kernel.org
- S:	Maintained
-+F:	include/net/qrtr.h
- F:	include/trace/events/qrtr.h
- F:	include/uapi/linux/qrtr.h
- F:	net/qrtr/
-diff --git a/include/net/qrtr.h b/include/net/qrtr.h
-new file mode 100644
-index 000000000000..41e56e1d19f1
---- /dev/null
-+++ b/include/net/qrtr.h
-@@ -0,0 +1,29 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
+diff --git a/net/qrtr/af_qrtr.c b/net/qrtr/af_qrtr.c
+index 45cb8e8c36ca..2dfdb4f29060 100644
+--- a/net/qrtr/af_qrtr.c
++++ b/net/qrtr/af_qrtr.c
+@@ -118,7 +118,8 @@ static DEFINE_XARRAY_ALLOC(qrtr_ports);
+  * @ep_lock: lock for endpoint management and callbacks
+  * @ep: endpoint
+  * @ref: reference count for node
+- * @nid: node id
++ * @nid: node id assigned by the host QRTR
++ * @ep_nid: endpoint's own node id, taken from the first packet received
+  * @qrtr_tx_flow: xarray of qrtr_tx_flow, keyed by node << 32 | port
+  * @qrtr_tx_lock: lock for qrtr_tx_flow inserts
+  * @hello_sent: hello packet send successful
+@@ -132,6 +133,7 @@ struct qrtr_node {
+ 	struct qrtr_endpoint *ep;
+ 	struct kref ref;
+ 	unsigned int nid;
++	unsigned int ep_nid;
+ 
+ 	struct xarray qrtr_tx_flow;
+ 	struct mutex qrtr_tx_lock; /* for qrtr_tx_flow */
+@@ -349,6 +351,8 @@ static int qrtr_node_enqueue(struct qrtr_node *node, struct sk_buff *skb,
+ {
+ 	struct qrtr_hdr_v1 *hdr;
+ 	size_t len = skb->len;
++	unsigned int dst_node;
++	unsigned int ep_nid;
+ 	int rc, confirm_rx;
+ 
+ 	mutex_lock(&node->ep_lock);
+@@ -359,6 +363,13 @@ static int qrtr_node_enqueue(struct qrtr_node *node, struct sk_buff *skb,
+ 	}
+ 	mutex_unlock(&node->ep_lock);
+ 
++	/* Only HELLO can go out before the endpoint's own node id is known */
++	ep_nid = READ_ONCE(node->ep_nid);
++	if (ep_nid == QRTR_EP_NID_AUTO && type != QRTR_TYPE_HELLO) {
++		kfree_skb(skb);
++		return -EAGAIN;
++	}
 +
-+#ifndef _NET_QRTR_H
-+#define _NET_QRTR_H
-+
-+#include <linux/types.h>
-+
+ 	confirm_rx = qrtr_tx_wait(node, to->sq_node, to->sq_port, type);
+ 	if (confirm_rx < 0) {
+ 		kfree_skb(skb);
+@@ -371,10 +382,14 @@ static int qrtr_node_enqueue(struct qrtr_node *node, struct sk_buff *skb,
+ 	hdr->src_node_id = cpu_to_le32(from->sq_node);
+ 	hdr->src_port_id = cpu_to_le32(from->sq_port);
+ 	if (to->sq_port == QRTR_PORT_CTRL) {
+-		hdr->dst_node_id = cpu_to_le32(READ_ONCE(node->nid));
++		hdr->dst_node_id = cpu_to_le32(ep_nid);
+ 		hdr->dst_port_id = cpu_to_le32(QRTR_PORT_CTRL);
+ 	} else {
+-		hdr->dst_node_id = cpu_to_le32(to->sq_node);
++		/* Put back the endpoint's own node id */
++		dst_node = to->sq_node;
++		if (dst_node == READ_ONCE(node->nid))
++			dst_node = ep_nid;
++		hdr->dst_node_id = cpu_to_le32(dst_node);
+ 		hdr->dst_port_id = cpu_to_le32(to->sq_port);
+ 	}
+ 
+@@ -424,23 +439,75 @@ static struct qrtr_node *qrtr_node_lookup(unsigned int nid)
+ 	return node;
+ }
+ 
+-/* Assign node id to node.
 +/*
-+ * Base for the node ids the host assigns to endpoints. It sits just above the
-+ * 16-bit range a v2 header can express, so an endpoint using v2 can never
-+ * advertise itself with an id in this range, but that is the only guarantee.
-+ * An endpoint using v1 can advertise any 32-bit id for itself, and a bridged
-+ * node id travels in a control packet, which is 32-bit for both header
-+ * versions. So a collision is possible, but unlikely as the firmware assigned
-+ * node ids are either smaller than this base or in the range of 0x08e5ff85.
-+ * A collision is caught when the id is added to the node lookup table.
-+ */
-+#define QRTR_NODE_HOST_BASE 0x10000u
++ * Add 'nid' as a lookup key for 'node', and adopt it as the node's own id if
++ * the node does not have one yet.
++ *
++ * Callers must hold 'qrtr_nodes_lock'.
+  *
+- * This is mostly useful for automatic node id assignment, based on
+- * the source id in the incoming packet.
++ * Return: 0 on success; negative error code on failure
+  */
+-static void qrtr_node_assign(struct qrtr_node *node, unsigned int nid)
++static int __qrtr_node_assign(struct qrtr_node *node, unsigned int nid)
+ {
+-	unsigned long flags;
++	int rc;
+ 
+ 	if (nid == QRTR_EP_NID_AUTO)
+-		return;
++		return 0;
 +
-+/*
-+ * Compute host node id from a per-device index. The index must be unique among
-+ * the host assigned endpoints.
-+ */
-+static inline unsigned int qrtr_host_node_id(unsigned int index)
-+{
-+	return QRTR_NODE_HOST_BASE + index;
++	if (radix_tree_lookup(&qrtr_nodes, nid) == node)
++		return 0;
++
++	rc = radix_tree_insert(&qrtr_nodes, nid, node);
++	if (rc)
++		return rc;
+ 
+-	spin_lock_irqsave(&qrtr_nodes_lock, flags);
+-	radix_tree_insert(&qrtr_nodes, nid, node);
+ 	if (node->nid == QRTR_EP_NID_AUTO)
+ 		WRITE_ONCE(node->nid, nid);
++
++	return 0;
 +}
 +
-+#endif /* _NET_QRTR_H */
-diff --git a/net/qrtr/mhi.c b/net/qrtr/mhi.c
-index 1040c3c8cfd6..e9377f818b4d 100644
---- a/net/qrtr/mhi.c
-+++ b/net/qrtr/mhi.c
-@@ -6,6 +6,7 @@
- #include <linux/mhi.h>
- #include <linux/module.h>
- #include <linux/skbuff.h>
-+#include <net/qrtr.h>
- #include <net/sock.h>
++/*
++ * Assign node id to node.
++ *
++ * Return: 0 on success; negative error code on failure
++ */
++static int qrtr_node_assign(struct qrtr_node *node, unsigned int nid)
++{
++	unsigned long flags;
++	int rc;
++
++	spin_lock_irqsave(&qrtr_nodes_lock, flags);
++	rc = __qrtr_node_assign(node, nid);
+ 	spin_unlock_irqrestore(&qrtr_nodes_lock, flags);
++
++	return rc;
++}
++
++/*
++ * Replace the node id in the control packet with 'node->nid', if both are
++ * different.
++ */
++static void qrtr_node_rewrite_ctrl(struct qrtr_node *node, unsigned int type,
++				   struct sk_buff *skb)
++{
++	unsigned int ep_nid = READ_ONCE(node->ep_nid);
++	unsigned int host_nid = READ_ONCE(node->nid);
++	struct qrtr_ctrl_pkt *pkt;
++	__le32 *nid;
++
++	if (host_nid == ep_nid)
++		return;
++
++	pkt = (struct qrtr_ctrl_pkt *)skb->data;
++	if (type == QRTR_TYPE_DEL_CLIENT || type == QRTR_TYPE_RESUME_TX)
++		nid = &pkt->client.node;
++	else
++		nid = &pkt->server.node;
++
++	/* Rewrite only the endpoint's node id, not those of bridged nodes */
++	if (le32_to_cpu(*nid) == ep_nid)
++		*nid = cpu_to_le32(host_nid);
+ }
  
- #include "qrtr.h"
-@@ -127,7 +128,8 @@ static int qcom_mhi_qrtr_probe(struct mhi_device *mhi_dev,
- 	if (rc)
- 		return rc;
+ /**
+@@ -459,9 +526,12 @@ int qrtr_endpoint_post(struct qrtr_endpoint *ep, const void *data, size_t len)
+ 	struct qrtr_sock *ipc;
+ 	struct sk_buff *skb;
+ 	struct qrtr_cb *cb;
++	unsigned long flags;
+ 	size_t size;
+ 	unsigned int ver;
++	unsigned int nid;
+ 	size_t hdrlen;
++	int rc = 0;
  
--	rc = qrtr_endpoint_register(&qdev->ep, QRTR_EP_NID_AUTO);
-+	rc = qrtr_endpoint_register(&qdev->ep,
-+				    qrtr_host_node_id(mhi_dev->mhi_cntrl->index));
- 	if (rc)
- 		goto err_unprepare;
+ 	if (len == 0 || len & 3)
+ 		return -EINVAL;
+@@ -523,6 +593,8 @@ int qrtr_endpoint_post(struct qrtr_endpoint *ep, const void *data, size_t len)
+ 		goto err;
  
+ 	if ((cb->type == QRTR_TYPE_NEW_SERVER ||
++	     cb->type == QRTR_TYPE_DEL_SERVER ||
++	     cb->type == QRTR_TYPE_DEL_CLIENT ||
+ 	     cb->type == QRTR_TYPE_RESUME_TX) &&
+ 	    size < sizeof(struct qrtr_ctrl_pkt))
+ 		goto err;
+@@ -533,14 +605,40 @@ int qrtr_endpoint_post(struct qrtr_endpoint *ep, const void *data, size_t len)
+ 
+ 	skb_put_data(skb, data + hdrlen, size);
+ 
+-	qrtr_node_assign(node, cb->src_node);
++	nid = cb->src_node;
++
++	spin_lock_irqsave(&qrtr_nodes_lock, flags);
++
++	if (node->ep_nid == QRTR_EP_NID_AUTO)
++		WRITE_ONCE(node->ep_nid, nid);
++
++	/*
++	 * Add the source id to the lookup table only if 'node->nid' is auto
++	 * assigned or the packet came from a bridged node.
++	 */
++	if (node->nid == QRTR_EP_NID_AUTO || nid != node->ep_nid) {
++		rc = __qrtr_node_assign(node, nid);
++		/* Let the next packet assign both ids again */
++		if (rc && node->ep_nid == nid)
++			WRITE_ONCE(node->ep_nid, QRTR_EP_NID_AUTO);
++	}
++
++	spin_unlock_irqrestore(&qrtr_nodes_lock, flags);
++
++	if (rc)
++		goto err_nid;
+ 
+ 	if (cb->type == QRTR_TYPE_NEW_SERVER) {
+ 		/* Remote node endpoint can bridge other distant nodes */
+-		const struct qrtr_ctrl_pkt *pkt;
++		const struct qrtr_ctrl_pkt *pkt = data + hdrlen;
+ 
+-		pkt = data + hdrlen;
+-		qrtr_node_assign(node, le32_to_cpu(pkt->server.node));
++		nid = le32_to_cpu(pkt->server.node);
++
++		if (nid != READ_ONCE(node->ep_nid)) {
++			rc = qrtr_node_assign(node, nid);
++			if (rc)
++				goto err_nid;
++		}
+ 	}
+ 
+ 	if (cb->type == QRTR_TYPE_HELLO) {
+@@ -548,6 +646,15 @@ int qrtr_endpoint_post(struct qrtr_endpoint *ep, const void *data, size_t len)
+ 		smp_store_release(&node->hello_rcvd, true);
+ 	}
+ 
++	if (cb->src_node == READ_ONCE(node->ep_nid))
++		cb->src_node = READ_ONCE(node->nid);
++
++	if (cb->type == QRTR_TYPE_NEW_SERVER ||
++	    cb->type == QRTR_TYPE_DEL_SERVER ||
++	    cb->type == QRTR_TYPE_DEL_CLIENT ||
++	    cb->type == QRTR_TYPE_RESUME_TX)
++		qrtr_node_rewrite_ctrl(node, cb->type, skb);
++
+ 	if (cb->type == QRTR_TYPE_RESUME_TX) {
+ 		qrtr_tx_resume(node, skb);
+ 	} else {
+@@ -565,6 +672,8 @@ int qrtr_endpoint_post(struct qrtr_endpoint *ep, const void *data, size_t len)
+ 
+ 	return 0;
+ 
++err_nid:
++	pr_err_ratelimited("qrtr: cannot route node id %u: %d\n", nid, rc);
+ err:
+ 	kfree_skb(skb);
+ 	return -EINVAL;
+@@ -684,6 +793,7 @@ EXPORT_SYMBOL_GPL(qrtr_endpoint_hello);
+ int qrtr_endpoint_register(struct qrtr_endpoint *ep, unsigned int nid)
+ {
+ 	struct qrtr_node *node;
++	int rc;
+ 
+ 	if (!ep || !ep->xmit)
+ 		return -EINVAL;
+@@ -696,6 +806,7 @@ int qrtr_endpoint_register(struct qrtr_endpoint *ep, unsigned int nid)
+ 	mutex_init(&node->ep_lock);
+ 	skb_queue_head_init(&node->rx_queue);
+ 	node->nid = QRTR_EP_NID_AUTO;
++	node->ep_nid = QRTR_EP_NID_AUTO;
+ 	node->ep = ep;
+ 
+ 	node->hello_sent = false;
+@@ -704,7 +815,12 @@ int qrtr_endpoint_register(struct qrtr_endpoint *ep, unsigned int nid)
+ 	xa_init(&node->qrtr_tx_flow);
+ 	mutex_init(&node->qrtr_tx_lock);
+ 
+-	qrtr_node_assign(node, nid);
++	rc = qrtr_node_assign(node, nid);
++	if (rc) {
++		pr_err("qrtr: cannot assign node id %u: %d\n", nid, rc);
++		kfree(node);
++		return rc;
++	}
+ 
+ 	mutex_lock(&qrtr_node_lock);
+ 	list_add(&node->item, &qrtr_all_nodes);
+@@ -988,8 +1104,8 @@ static int qrtr_bcast_enqueue(struct qrtr_node *node, struct sk_buff *skb,
+ 
+ 	mutex_lock(&qrtr_node_lock);
+ 	list_for_each_entry(node, &qrtr_all_nodes, item) {
+-		/* Skip nodes with no assigned node ID yet. */
+-		if (READ_ONCE(node->nid) == QRTR_EP_NID_AUTO)
++		/* Skip nodes whose own node id is not known yet. */
++		if (READ_ONCE(node->ep_nid) == QRTR_EP_NID_AUTO)
+ 			continue;
+ 		skbn = pskb_copy(skb, GFP_KERNEL);
+ 		if (!skbn)
 
 -- 
 2.43.0
