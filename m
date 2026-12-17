@@ -2,91 +2,87 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F606606A685
-	for <ath12k@archiver.kernel.org>; Thu, 17 Dec 2026 17:47:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5317A606A32C
+	for <ath12k@archiver.kernel.org>; Thu, 17 Dec 2026 17:47:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TcwuOUS4;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F1nr/eHu
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VgGFC/U8;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tlm/kCiQ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
-	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=HXskl8RV3Ew0hANW5Ybjk+Yp9uTRZfy3/gf2slkTTSw=; b=TcwuOUS4IUKNJYNp3L0JoCtvEU
-	L93/lITixpNGTWXoqcPUOF1/1Us+MBMl0swghJmh95PJMhcwYn8lFVJOppLXMdgx2sYGwImy4YZOU
-	RIcvAe+S9A56ZT404DyS9XFpFxBcX4GzyA7iiKjyrgPsrxyyhIznoxv+q1UyKp3W6zLTqqAAT1COF
-	IWvKP1E7oWIFyLyhWtt/GY1rXMP9/QzdnbezJuGMWsWmVCoRpL0jLc7VwshsspO92JHtRHDUD74Ig
-	Pl6wk8J1AoQGuWmz4ST62yyabw6uH3NVXqYaf0dXWU2xOGNrOEtv+xqjwBFXMZy2D54VjQg0ZMEBH
-	qO4ML5WQ==;
+	bh=10HbAbxMP57053SrK6aNygO5gOvr0dpz2eOouUnRy0k=; b=VgGFC/U88QW3wpks8ltJ4XVYqZ
+	PPwqA/P1zKTJ8bHFlGhznUWLYjQ56Q6c9y2MJay08zc0R/O6mCepX0J7Y/DpTvGtJlzhAoFBmnzFW
+	PiBO+c5FwZqL7m+u1eKl2BMTr2qeYM5/wpOqgBelGyxKEPlrJFz6XSq0OW1FFOq2ZWwPhPq1dWrO4
+	TT4vMKBOWkVLVM+XzPIGpVSx/FLW++e+QFH1Op7YXKRYXYIhtn2/nM3Qi1LjFJs+IlaC4PInJqMPe
+	8XEaz8NEQrSemdy4ySIB9y5aDpQKzt9LXNkJJWiCkqej7gm1HDAH9ZgCbODMAllXnfZsNMuQRuKp2
+	7QzLE3hQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeFZp-0000000Ha0E-2G0y;
-	Thu, 17 Dec 2026 17:47:37 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xeFZt-0000000Ha2G-0FOV;
+	Thu, 17 Dec 2026 17:47:41 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeFZn-0000000HZzv-3Qhi
+	id 1xeFZp-0000000Ha0D-3MDT
 	for ath12k@lists.infradead.org;
-	Thu, 17 Dec 2026 17:47:35 +0000
+	Thu, 17 Dec 2026 17:47:37 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 523C043EA6;
-	Thu, 17 Dec 2026 17:47:35 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 21BD1605F7;
+	Thu, 17 Dec 2026 17:47:37 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797529655;
-	b=OUFNrRWLl4Ad+AKWNIvbzhi6HJLgOXWpGBzrgBIPQLEo+TT4NHo+cCXvqJlYWfowj9BI
-	 hRRbATmjHCHffzyTy0NNpaw3ESD9+knMhaCeNgsDmJO8rjJNrA9BXdSzl1EnI28b9kIib
-	 7QAVya8HpepIhWVrOjTXQn618tGbPj9BQZ+W4BkucuTHI5CHWgt4ybxIeLDjEtYb9VlYa
-	 iwSuzVknuqy1lPsGbr1BLhVqQ6VXlv2z41nQTGS5StJdg8qZ553Y0aJ4juZuwV9tw5oEd
-	 qIGeQqpNJPhBQgv7UMR6JGZe8SJHzF/Rfq4TatTpyQlNcj1hhLuauIqlYay1punkD3Q==
+	t=1797529656;
+	b=Y/n1oddGbjYxQr0Q6hUKiR+f+eFH9vT8uNPyhQRIUXMJhnKscZAvnMddTk34WP3N4IHR
+	 Xgx9zta+Ew6AsQd1LD1WgXGaeXSLtIVpbpL4Cx/uplyFLcMXOTAzuc+bS5DhKqvHHBji7
+	 fivddExL+5GBR4lCCZgIcUryeTgH7Bw5u8HtrsfwDL8kN2SOuXKTnbFGKzPY0hLCKtroe
+	 z8t9SRoeGeR1wUQsqMhn7l+UgxArrX9TGqCl8lLP7MzhY/qpKdnpZ4Tv18QiA3bZCJOJu
+	 KXT7Ha0RReEc5a3JqU4PL/EoMIP7lvEbfs6hpDvAf2VGj1X3Ao8RISVvvlIiPm+waXQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797529655;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=HXskl8RV3Ew0hANW5Ybjk+Yp9uTRZfy3/gf2slkTTSw=;
-	b=lJQmIGfJx5LW0Kje3nyd03kxWZkyMj327KPv9WHQhFxjw11+C68svcumA13vkNghhgk1
-	 sMb0ScecP+HAXoqFZ3OD0zwuuKkcs423P4tW4tXe2Bv2xaoJnECG1szhGvhEFmCJNedZ3
-	 NbQNjQYQRgOQe83NGMn+/HQebbHuRgD6aE0HLYlRg94Nj6XlCM3GUCQrZBtLZIQeG9Bxo
-	 6K7Cz+S9fc4OqXyu4uD4Felko3BCxgZPI6vZnoU1L3KszKpkr+2FFKrjU/NhmBs+kbFhq
-	 ujP6Y1qz1iezqJI6xzjGU0qKy3tHyUewb02REJ8H0OM68JJlpk2xVuHg9XaQjZbeQ8g==
+	c=relaxed/relaxed; t=1797529656;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=10HbAbxMP57053SrK6aNygO5gOvr0dpz2eOouUnRy0k=;
+	b=EvUoYCBKsWFK3NnJiz0/jGoB05AU7fZx9Ipj3Pe+zIZmDCX0ot0mxGYXuIgFBcoGRlO2
+	 68VRl78/C708j9AQ/jjveAvETIP6YRAvj2VaCU/NlpEP+XP8RHAASt9JzwaLD8XHupuJE
+	 MRJQJH+f7vLGF9jQOquAbZSqsxkEYUOG57Bk6+SaQOj2TYkAWzqksox2eBnpkkEteCU8B
+	 xFmXuOyjzuEPeMCeE3jvx/YyIe7ph/hGj5FxYsjp7C/39lhYry3Ld+7D91Fwh/6fM4SDU
+	 bhLxSAMj9Rk87+jtKP5NyPJ1gSOrulsHF6LuIwjQOfFudfxRQF2RoF9a1CWGn90Avhw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 953A21F000D9;
-	Thu, 17 Dec 2026 17:47:34 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 926111F000D9;
+	Thu, 17 Dec 2026 17:47:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797529655;
-	bh=HXskl8RV3Ew0hANW5Ybjk+Yp9uTRZfy3/gf2slkTTSw=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=F1nr/eHu2MhWrT8CKRYFkvL/XShM/VwsVCeoLsL9djw6c8RqPNLWlQ+FjaZI9qPS3
-	 9fUxldhNa6rf7T767+xOeIKeThxaqkL6uNhm310VpuevMspbsGCkC9tfFOmJcB8j8c
-	 Q+X1zbepXkRrTJjZY0iiUVQOkAq7wgKddwIbErt5Us5OQZIfS/zPaipVqUAuywzIHa
-	 eCJjqXUWR6r5Y3CYZN3yuu2Pi51eRYLtNfbewl60h71BpMiE1JH38Sy9i8uvmoWa36
-	 QmA23CiX+27rDEHGRDbwhSrYOJGc3ekXG6mK0GdZIlima6LWfqGC8NvBgJPrdF60XQ
-	 32EPcheg1vM4A==
+	s=k20260515; t=1797529656;
+	bh=10HbAbxMP57053SrK6aNygO5gOvr0dpz2eOouUnRy0k=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Tlm/kCiQZ3Aye4ZMT97FO7ghLvqyryR0bogH2NaJyn0lgjQcdO1f0b8hQJlJkhKaC
+	 7+6ovLlOqxzlYrjcCLH3FEchkAEQhfoyMC0vJFGiqXJMWucCT1PiSwEdDfRXNfirOq
+	 f2m/lJ9BpMVGejopj84utl+APsZHclCuG7rkydnEt7BdaZN6hVL7zLOS2YxhsBuG+D
+	 PR/BS98H/P0OWC2kOAvJlToeaPStpOvDtMKCxXEKtm9t3DzCUBV/i/f+l/u5lq4h24
+	 We71O8iw5K5bqhILchTlGggK7EEuUzcQmkwugbG7PvTTFoR8Ig6rg0CTdsNVhS5bNq
+	 54EH3UpzLPV/Q==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E873241191;
-	Thu, 17 Dec 2026 17:47:33 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 1EC2241195;
+	Thu, 17 Dec 2026 17:47:35 +0000 (UTC)
 From: Christopher Griffin via B4 Relay <devnull+christophergriffin05.gmail.com@kernel.org>
-Subject: [PATCH RFC ath-next v2 0/3] wifi: ath12k: the DT
- ieee80211-freq-limit property, per device
-Date: Thu, 17 Dec 2026 11:47:33 -0600
-Message-Id: <20261217-b4-ath12k-of-freq-limit-v2-0-8aedc1cd6c90@gmail.com>
+Date: Thu, 17 Dec 2026 11:47:35 -0600
+Subject: [PATCH RFC ath-next v2 2/3] wifi: ath12k: support the DT
+ ieee80211-freq-limit property
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIADUgJGsC/3WOzQ6CMBCEX4Xs2TVtEYKeTEx8AK+GA/QHVvnRt
- hIM4d0tcPY4u/PNzAROW9IOTtEEVg/kqO+CELsIZF10lUZSQYNgIuWCZVgesPA1F0/sDRqr39h
- QSx6lYolKOI9TpSDQL6sNjWvyHW7Xy3ILIHZ69JBvBvcpH1r6JX951+R8b7/rloGv4FbL2d/ag
- SNDGYbFR1PKzCTnqi2o2cu+hXye5x/DVUPt4QAAAA==
-X-Change-ID: 20261208-b4-ath12k-of-freq-limit-cd05d51136dd
+Message-Id: <20261217-b4-ath12k-of-freq-limit-v2-2-8aedc1cd6c90@gmail.com>
+References: <20261217-b4-ath12k-of-freq-limit-v2-0-8aedc1cd6c90@gmail.com>
+In-Reply-To: <20261217-b4-ath12k-of-freq-limit-v2-0-8aedc1cd6c90@gmail.com>
 To: Jeff Johnson <jjohnson@kernel.org>
 Cc: Johannes Berg <johannes@sipsolutions.net>, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -97,16 +93,17 @@ Cc: Johannes Berg <johannes@sipsolutions.net>,
  devicetree@vger.kernel.org, 
  Christopher Griffin <christophergriffin05@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797529653; l=5728;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797529653; l=12367;
  i=christophergriffin05@gmail.com; s=20261024; h=from:subject:message-id;
- bh=3dRU2jdma6tmuSvitIVihjaoWirCLD6SLZ3V0s3eB2I=;
- b=RgBASk+KdkMiLfOFOJbz46/Cc7WAiGb7m9W2cpyW7kmuQiFWrIHp6x+zH8ve5gkbMouqwwDEM
- uv9oz1PMKVcCOZA5SmMhURU5NKG7/Rl1d+eGw50a+AbYZCwXX2ZEGjk
+ bh=n8JKZXE2bfujRGtrxW///pVRWLnwgSIyrxPnu9FKkfY=;
+ b=NmjqB71lKIHfb0M5MzFQUHQ3damkk5L9hz4glUDYnMrNICPGAJIhM2aI0xpDl2xbCIK6Uhw96
+ /IdrQWOsaDtAH1MfBuq4XDPWd+2Quc/AdWVS1SjKEqut1rV5RdfRUjD
 X-Developer-Key: i=christophergriffin05@gmail.com; a=ed25519;
  pk=oa9tkTNpiGoFWdGvpDHXLSobApmsh9BfrJRJrRJAvWA=
 X-Endpoint-Received: by B4 Relay for
  christophergriffin05@gmail.com/20261024 with auth_id=1309
 X-Original-From: Christopher Griffin <christophergriffin05@gmail.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: ath12k@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -118,127 +115,354 @@ List-Subscribe: <https://lists.infradead.org/mailman/listinfo/ath12k>,
  <mailto:ath12k-request@lists.infradead.org?subject=subscribe>
 Reply-To: christophergriffin05@gmail.com
 Sender: "ath12k" <ath12k-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-ath9k, ath10k, ath11k and mt76 let the DT node of a device limit it to
-the frequencies its front end serves. ath12k has no such thing, and I
-need it for an IPQ5332 access point with two QCN9274 hw2.0 cards: the
-2.4 GHz card runs as a single MAC, its board data announces 2.4, 5 and
-6 GHz, and a scan that includes 5 GHz channels on it makes the
-firmware (WLAN.WBE.1.6-01243) assert on about every second run.
+From: Christopher Griffin <christophergriffin05@gmail.com>
 
-This is an RFC because the simple form, the call of
-wiphy_read_of_freq_limits() that ath11k has, does not fit ath12k: that
-function reads the node of the wiphy's device and limits every band of
-the wiphy, and an ath12k wiphy can hold the radios of several devices,
-each with a node of its own. The series reads the property per device
-and applies it to the bands and the frequency range of that device's
-radios only.
+ath9k, ath10k and ath11k call wiphy_read_of_freq_limits(), so that the
+DT node of a device can limit it to the frequencies its front end
+serves. ath12k does not, and the property is ignored there.
 
-Patch 1 lets the four ath12k bindings carry the property. Patch 2
-reads it and applies it. Patch 3 leaves a band out of the wiphy when
-no channel of it is usable, which is what a limit to one band does to
-the other two.
+It is needed on an IPQ5332 access point with two QCN9274 hw2.0 cards.
+One of them is the 2.4 GHz radio and runs as a single MAC, and its
+board data announces 2.4, 5 and 6 GHz for it. The card has no path for
+5 GHz: it never receives a 5 GHz BSS, and a scan that includes 5 GHz
+channels makes the firmware (WLAN.WBE.1.6-01243) assert on about every
+second run. Scans of 2.4 GHz alone are clean.
 
-Questions:
+wiphy_read_of_freq_limits() does not fit ath12k as it is. It reads the
+node of the wiphy's device and limits every band of the wiphy, and an
+ath12k wiphy can hold the radios of several devices, each with a node
+of its own. So read the property once per device, in
+ath12k_core_init(), and apply it where the channels and the frequency
+range of a radio are set up:
 
-- The parser is in the driver, 40 lines that cfg80211 already has in
-  net/wireless/of.c, because nothing there takes a node or a single
-  band. Would a cfg80211 helper for that be preferred, with ath12k as
-  its first user?
-- ar->freq_range is one range per radio, so a property that leaves a
-  radio two pieces of one band gives it the span of both, and a second
-  radio of the wiphy that serves the gap would not be picked for it.
-  cfg80211 takes several ranges per radio; should ath12k keep a range
-  per piece? I know of no board like that.
-- ar->supports_6ghz, ah->use_6ghz_regd and what follows from them in
-  ath12k_mac_hw_register() still go by what the firmware announces. On
-  the board above the 2.4 GHz wiphy so keeps the 6 GHz feature flags
-  without a 6 GHz band. Nothing came of it in the tests; say so if it
-  should follow the limit.
+- ath12k_mac_update_ch_list() disables the channels of the radio's
+  band that no range of the property holds, by the rule of cfg80211:
+  the 20 MHz channel has to fit in one range. It works on the radio's
+  own copy of the band, before that becomes the band of the wiphy or
+  is merged into it, so the radio of another device in the same band
+  keeps its channels. A channel that is disabled before registration
+  stays disabled across regulatory updates.
 
-Tests, on the IPQ5332 access point with OpenWrt (Linux 6.18, ath12k
-from backports 7.2 with the same driver changes). On ath-next the
-series is compile-tested only (x86_64, W=1, with and without
-CONFIG_OF).
+- ath12k_mac_update_freq_range() narrows the range it is given to the
+  channels that the property leaves in it, from the lower edge of the
+  lowest to the upper edge of the highest. ar->freq_range is what the
+  wiphy reports for the radio and what picks the radio for a channel,
+  and it is computed again after each regulatory update. Narrowed so,
+  two radios that a board limits to the lower and the upper part of
+  5 GHz are told apart, and no channel that the property disables
+  falls in the range. A radio has one range, so a property that leaves
+  a radio two pieces of one band gives it the span of both.
 
-- The 2.4 GHz card, limited to 2.4 GHz, registers band 1 only, through
-  regulatory changes and a forced firmware crash with an AP up.
-- A limit that ends inside 5 GHz channel 52 (5265 MHz): the 5 GHz
-  radio reports 5170-5250 MHz. v1 reported 5170-5265.
-- A limit that leaves the dual-MAC card's 6 GHz radio no channel: with
-  MLO, one wiphy with the 5 GHz band only; with MLO off (a module
-  parameter added for the test only), two wiphys and one warning. v1
-  failed there: a WARN in wiphy_register(), and both of the card's
-  wiphys gone.
-- No limit, and a limit to 5170-5330 MHz, on the dual-MAC card: the
-  channel lists, 20 scans per radio with three APs up, and one forced
-  firmware crash per card are as with v1.
+- ath12k_mac_update_band() lets a radio that has a usable channel in a
+  band set up the band of the wiphy when the radio before it has none.
+  The band of the wiphy carries the HT, VHT and iftype data of the
+  radio that set it up. Without this, a radio that the property keeps
+  out of a band would set that band up for a wiphy that also holds a
+  radio of another device that serves it.
 
-OpenWrt's ath12k also carries two patches of its own for a pdev that
-covers 5 and 6 GHz (the NAKed change linked below, in two parts). By
-the code they do not act on the radios tested: the dual-MAC card has
-one 5 GHz and one 6 GHz pdev, and the other card is limited to 2.4 GHz.
+ar->supports_6ghz and ah->use_6ghz_regd still follow the firmware: the
+pdev runs the firmware's 6 GHz regulatory handling, whatever the board
+serves. For the same reason a pdev that covers 5 and 6 GHz keeps no
+5 GHz part in its frequency range, as without the property, and a
+limit that leaves it 5 GHz alone leaves it nothing to start on.
 
-Not tested: a wiphy with the radios of more than one device, and two
-radios of one wiphy in the same band. My boards have neither, so the
-parts of patch 2 for them rest on reading the code.
+A malformed property is ignored with a warning, as cfg80211 does it.
+Without the property nothing changes.
 
-dt_binding_check (dtschema 2026.9) passes for the four bindings, also
-with the property added to their examples, and it reports a value of
-three cells there.
+Tested on that access point together with the next patch, with
+OpenWrt (Linux 6.18, ath12k from backports 7.2, where the same change
+runs). The 2.4 GHz card, limited to <2400000 2500000>, registers band
+1 only and keeps it through iw reg set DE, US and DE, and through a
+forced firmware crash with an AP up. The other card, limited to
+<5170000 5265000>, <5925000 7125000>, has channels 36-48 enabled and
+52 and up disabled, and its 5 GHz radio reports 5170-5250 MHz, where
+v1 of this patch reported 5170-5265. With that card unlimited, or
+limited to <5170000 5330000>, <5925000 7125000>, the channel lists are
+those of v1, 20 scans per radio with three APs up are clean, and a
+forced firmware crash on each card recovers with the bands unchanged.
 
-The patches, their messages and this letter were written with Claude,
-an AI coding assistant.
-
+Tested-on: QCN9274 hw2.0 PCI WLAN.WBE.1.6-01243-QCAHKSWPL_SILICONZ-1
+Signed-off-by: Christopher Griffin <christophergriffin05@gmail.com>
 ---
-Changes in v2, from the Sashiko review of v1:
-- Patch 1: qcom,qcn6432.yaml allows the property too; it sits after
-  the resources of each node.
-- Patch 2: the frequency range of a radio is narrowed to the channels
-  the limit leaves, so a channel it disables, at the edge of a range,
-  does not route to the radio. A radio that the limit keeps out of a
-  band no longer sets up the wiphy's band, with its caps, before a
-  radio that serves it.
-- Patch 3: a wiphy whose bands the limit all empties keeps them and
-  warns. With v1, wiphy_register() refused it and the group's other
-  wiphys went with it.
-- Not changed: a limit to 5 GHz on a pdev that covers 5 and 6 GHz
-  leaves it no frequency range, so it does not start. ath12k sets such
-  a pdev up for 6 GHz, and the change that would give it 5 GHz as well
-  was NAKed as unsupported:
-  https://lore.kernel.org/all/20250313-ath12-wideband-caps-v1-1-23ac4247cd8a@8devices.com/
-- The AI disclosure is in this letter only, not in the changelogs.
-- Rebased on ath-next.
-- Link to v1: https://patch.msgid.link/20261210-b4-ath12k-of-freq-limit-v1-0-c20839fbc8f5@gmail.com
+ drivers/net/wireless/ath/ath12k/core.c |  48 ++++++++++++++
+ drivers/net/wireless/ath/ath12k/core.h |   7 +++
+ drivers/net/wireless/ath/ath12k/mac.c  | 112 +++++++++++++++++++++++++++++++--
+ 3 files changed, 163 insertions(+), 4 deletions(-)
 
----
-Christopher Griffin (3):
-      dt-bindings: net: wireless: ath12k: allow ieee80211-freq-limit
-      wifi: ath12k: support the DT ieee80211-freq-limit property
-      wifi: ath12k: do not register a band without a usable channel
+diff --git a/drivers/net/wireless/ath/ath12k/core.c b/drivers/net/wireless/ath/ath12k/core.c
+index 65cc8ba2342c5..5db29d3780e6a 100644
+--- a/drivers/net/wireless/ath/ath12k/core.c
++++ b/drivers/net/wireless/ath/ath12k/core.c
+@@ -2313,11 +2313,58 @@ void ath12k_core_hw_group_set_mlo_capable(struct ath12k_hw_group *ag)
+ 	}
+ }
+ 
++static int ath12k_core_read_of_freq_limits(struct ath12k_base *ab)
++{
++	const char *prop = "ieee80211-freq-limit";
++	struct device_node *np = ab->dev->of_node;
++	struct ieee80211_freq_range *limits;
++	int n, i;
++
++	if (!of_property_present(np, prop))
++		return 0;
++
++	n = of_property_count_u32_elems(np, prop);
++	if (n <= 0 || n % 2)
++		goto err_format;
++
++	n /= 2;
++	limits = kzalloc_objs(*limits, n);
++	if (!limits)
++		return -ENOMEM;
++
++	for (i = 0; i < n; i++) {
++		of_property_read_u32_index(np, prop, 2 * i,
++					   &limits[i].start_freq_khz);
++		of_property_read_u32_index(np, prop, 2 * i + 1,
++					   &limits[i].end_freq_khz);
++
++		if (!limits[i].start_freq_khz ||
++		    limits[i].start_freq_khz >= limits[i].end_freq_khz) {
++			kfree(limits);
++			goto err_format;
++		}
++	}
++
++	ab->of_freq_limits = limits;
++	ab->n_of_freq_limits = n;
++
++	return 0;
++
++err_format:
++	ath12k_warn(ab, "ignoring the %s property: wrong format\n", prop);
++
++	return 0;
++}
++
+ int ath12k_core_init(struct ath12k_base *ab)
+ {
+ 	struct ath12k_hw_group *ag;
+ 	int ret;
+ 
++	ret = ath12k_core_read_of_freq_limits(ab);
++	if (ret)
++		return ret;
++
+ 	mutex_lock(&ath12k_hw_group_mutex);
+ 
+ 	ag = ath12k_core_hw_group_assign(ab);
+@@ -2365,6 +2412,7 @@ void ath12k_core_free(struct ath12k_base *ab)
+ 	ath12k_wmi_free();
+ 	destroy_workqueue(ab->workqueue_aux);
+ 	destroy_workqueue(ab->workqueue);
++	kfree(ab->of_freq_limits);
+ 	kfree(ab);
+ }
+ 
+diff --git a/drivers/net/wireless/ath/ath12k/core.h b/drivers/net/wireless/ath/ath12k/core.h
+index 172a02dd24e1e..3cd284e633807 100644
+--- a/drivers/net/wireless/ath/ath12k/core.h
++++ b/drivers/net/wireless/ath/ath12k/core.h
+@@ -1178,6 +1178,13 @@ struct ath12k_base {
+ 	struct ath12k_reg_freq reg_freq_2ghz;
+ 	struct ath12k_reg_freq reg_freq_5ghz;
+ 	struct ath12k_reg_freq reg_freq_6ghz;
++
++	/* The ranges of the ieee80211-freq-limit property of the device's
++	 * DT node, if it has one
++	 */
++	struct ieee80211_freq_range *of_freq_limits;
++	int n_of_freq_limits;
++
+ 	const struct ath12k_mem_profile_based_param *profile_param;
+ 	enum ath12k_qmi_mem_mode target_mem_mode;
+ 
+diff --git a/drivers/net/wireless/ath/ath12k/mac.c b/drivers/net/wireless/ath/ath12k/mac.c
+index 429925b6270d8..0f187d586fae3 100644
+--- a/drivers/net/wireless/ath/ath12k/mac.c
++++ b/drivers/net/wireless/ath/ath12k/mac.c
+@@ -14357,12 +14357,86 @@ void ath12k_mac_op_set_rekey_data(struct ieee80211_hw *hw,
+ }
+ EXPORT_SYMBOL(ath12k_mac_op_set_rekey_data);
+ 
++/* The DT node of a device can limit it to the frequencies its front end
++ * serves, with ieee80211-freq-limit. wiphy_read_of_freq_limits() is not
++ * used for that: it reads the node of the wiphy's device and limits every
++ * band of the wiphy, and a wiphy can hold the radios of several devices.
++ */
++static bool ath12k_mac_of_freq_limit_chan(struct ath12k_base *ab,
++					  u32 center_freq)
++{
++	const struct ieee80211_freq_range *limit;
++	u32 start = MHZ_TO_KHZ(center_freq - ATH12K_HALF_20MHZ_BW);
++	u32 end = MHZ_TO_KHZ(center_freq + ATH12K_HALF_20MHZ_BW);
++	int i;
++
++	if (!ab->n_of_freq_limits)
++		return true;
++
++	/* As in cfg80211: the 20 MHz channel has to fit in one range */
++	for (i = 0; i < ab->n_of_freq_limits; i++) {
++		limit = &ab->of_freq_limits[i];
++
++		if (start >= limit->start_freq_khz &&
++		    end <= limit->end_freq_khz)
++			return true;
++	}
++
++	return false;
++}
++
++/* Narrow freq_low..freq_high (MHz) to the channels in it that the limit
++ * leaves usable, by the rule of ath12k_mac_of_freq_limit_chan(): from the
++ * lower edge of the lowest to the upper edge of the highest. Returns
++ * false if there is no such channel.
++ */
++static bool ath12k_mac_of_freq_limit_range(struct ath12k_base *ab,
++					   u32 *freq_low, u32 *freq_high)
++{
++	static const struct {
++		const struct ieee80211_channel *chans;
++		int n_chans;
++	} tables[] = {
++		{ ath12k_2ghz_channels, ARRAY_SIZE(ath12k_2ghz_channels) },
++		{ ath12k_5ghz_channels, ARRAY_SIZE(ath12k_5ghz_channels) },
++		{ ath12k_6ghz_channels, ARRAY_SIZE(ath12k_6ghz_channels) },
++	};
++	u32 low = U32_MAX, high = 0, freq;
++	int i, j;
++
++	if (!ab->n_of_freq_limits)
++		return true;
++
++	for (i = 0; i < ARRAY_SIZE(tables); i++) {
++		for (j = 0; j < tables[i].n_chans; j++) {
++			freq = tables[i].chans[j].center_freq;
++			if (freq < *freq_low || freq > *freq_high ||
++			    !ath12k_mac_of_freq_limit_chan(ab, freq))
++				continue;
++
++			low = min(low, freq - ATH12K_HALF_20MHZ_BW);
++			high = max(high, freq + ATH12K_HALF_20MHZ_BW);
++		}
++	}
++
++	if (!high)
++		return false;
++
++	*freq_low = low;
++	*freq_high = high;
++
++	return true;
++}
++
+ void ath12k_mac_update_freq_range(struct ath12k *ar,
+ 				  u32 freq_low, u32 freq_high)
+ {
+ 	if (!(freq_low && freq_high))
+ 		return;
+ 
++	if (!ath12k_mac_of_freq_limit_range(ar->ab, &freq_low, &freq_high))
++		return;
++
+ 	if (ar->freq_range.start_freq || ar->freq_range.end_freq) {
+ 		ar->freq_range.start_freq = min(ar->freq_range.start_freq,
+ 						MHZ_TO_KHZ(freq_low));
+@@ -14385,6 +14459,12 @@ static void ath12k_mac_update_ch_list(struct ath12k *ar,
+ {
+ 	int i;
+ 
++	for (i = 0; i < band->n_channels; i++) {
++		if (!ath12k_mac_of_freq_limit_chan(ar->ab,
++						   band->channels[i].center_freq))
++			band->channels[i].flags |= IEEE80211_CHAN_DISABLED;
++	}
++
+ 	if (!(freq_low && freq_high))
+ 		return;
+ 
+@@ -14411,10 +14491,23 @@ static u32 ath12k_get_phy_id(struct ath12k *ar, u32 band)
+ 	return 0;
+ }
+ 
++static bool ath12k_mac_band_usable(const struct ieee80211_supported_band *band)
++{
++	int i;
++
++	for (i = 0; i < band->n_channels; i++) {
++		if (!(band->channels[i].flags & IEEE80211_CHAN_DISABLED))
++			return true;
++	}
++
++	return false;
++}
++
+ static int ath12k_mac_update_band(struct ath12k *ar,
+-				  struct ieee80211_supported_band *orig_band,
++				  struct ieee80211_supported_band **wiphy_band,
+ 				  struct ieee80211_supported_band *new_band)
+ {
++	struct ieee80211_supported_band *orig_band = *wiphy_band;
+ 	int i;
+ 
+ 	if (!orig_band || !new_band)
+@@ -14423,6 +14516,17 @@ static int ath12k_mac_update_band(struct ath12k *ar,
+ 	if (orig_band->band != new_band->band)
+ 		return -EINVAL;
+ 
++	/* The band of the wiphy carries the HT, VHT and iftype data of the
++	 * radio that set it up. If the ieee80211-freq-limit of that radio's
++	 * device left it no channel in the band, the radio that has one
++	 * sets up the band instead.
++	 */
++	if (!ath12k_mac_band_usable(orig_band) &&
++	    ath12k_mac_band_usable(new_band)) {
++		*wiphy_band = new_band;
++		return 0;
++	}
++
+ 	for (i = 0; i < new_band->n_channels; i++) {
+ 		if (new_band->channels[i].flags & IEEE80211_CHAN_DISABLED)
+ 			continue;
+@@ -14510,7 +14614,7 @@ static int ath12k_mac_setup_channels_rates(struct ath12k *ar,
+ 			bands[NL80211_BAND_2GHZ] = band;
+ 		} else {
+ 			/* Split mac in same band under same wiphy */
+-			ret = ath12k_mac_update_band(ar, bands[NL80211_BAND_2GHZ], band);
++			ret = ath12k_mac_update_band(ar, &bands[NL80211_BAND_2GHZ], band);
+ 			if (ret) {
+ 				kfree(channels);
+ 				band->channels = NULL;
+@@ -14558,7 +14662,7 @@ static int ath12k_mac_setup_channels_rates(struct ath12k *ar,
+ 			} else {
+ 				/* Split mac in same band under same wiphy */
+ 				ret = ath12k_mac_update_band(ar,
+-							     bands[NL80211_BAND_6GHZ],
++							     &bands[NL80211_BAND_6GHZ],
+ 							     band);
+ 				if (ret) {
+ 					kfree(ar->mac.sbands[NL80211_BAND_2GHZ].channels);
+@@ -14616,7 +14720,7 @@ static int ath12k_mac_setup_channels_rates(struct ath12k *ar,
+ 			} else {
+ 				/* Split mac in same band under same wiphy */
+ 				ret = ath12k_mac_update_band(ar,
+-							     bands[NL80211_BAND_5GHZ],
++							     &bands[NL80211_BAND_5GHZ],
+ 							     band);
+ 				if (ret) {
+ 					kfree(ar->mac.sbands[NL80211_BAND_2GHZ].channels);
 
- .../bindings/net/wireless/qcom,ath12k-wsi.yaml     |   5 +
- .../bindings/net/wireless/qcom,ath12k.yaml         |   5 +
- .../bindings/net/wireless/qcom,ipq5332-wifi.yaml   |   5 +
- .../bindings/net/wireless/qcom,qcn6432.yaml        |   5 +
- drivers/net/wireless/ath/ath12k/core.c             |  48 +++++++
- drivers/net/wireless/ath/ath12k/core.h             |   7 +
- drivers/net/wireless/ath/ath12k/mac.c              | 148 ++++++++++++++++++++-
- 7 files changed, 219 insertions(+), 4 deletions(-)
----
-base-commit: 6c17058df51333bde765894cdb421862187d8c9d
-change-id: 20261208-b4-ath12k-of-freq-limit-cd05d51136dd
-
-Best regards,
---  
-Christopher Griffin <christophergriffin05@gmail.com>
+-- 
+2.43.0
 
 
 
