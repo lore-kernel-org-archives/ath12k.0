@@ -2,136 +2,135 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77817606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8106606A338
 	for <ath12k@archiver.kernel.org>; Fri, 18 Dec 2026 07:00:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ORhgB2DU;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=SOkNHIqJ;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=HmbLYUNN
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Jhnq4eeX;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Yb2FFUa6;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=aBuyp3vA
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=AUT85du380ijDdykEDqZbiIU0g6+BLNBBRclQbYdb+A=; b=ORhgB2DULWPSj1
-	KyOPgAUbskol2kgjSoTAcUoyxbSb8kQkFpjoJ3T2Rn53C05p/Tnvb7u7GWDO+o+/SKHETjDplQzFi
-	qN5wGaAOffWUb4AhJifdLfW6qaZk8ktvrnVlHdkrQpPTWmmkKfE3keRKkbRhzwGO1AboIoGbdfwPw
-	5Ie5ZNtIsDtooVV1jVX8Q8UaNtq1it4L5HEsdIpz/DWj2KjFVfweVVPgYr2VVal7C/VBnVvj+uFuL
-	vbgoDNsi/4+fMLHXLew4suYx+rnOSLJThubKYb4liJ8CH4TveMXjoBiRcTUHzCRw6Z8ZwoQT7rcTa
-	sGIjo77M02WsvnrcUrfQ==;
+	List-Owner; bh=6Te0Qf4IisJAdsxwYIhWfgdbjZ3UorfT7YP3nSKG/z0=; b=Jhnq4eeX2uxZyO
+	WGE6L/2ATzJSZiNQvBG8U5X5Z+gSjFCxg8o3PnXbCVEuVSVTtaE5+baX8FZft7+p5AyKFzuiWKOHf
+	aiNVKRDgiZyH8pY/EDoTCINk27phLsy59AN5UKKuaBOUm0PB+Fvqomm+LQSC98M5SmkkKFNl2dcYX
+	gbvOPyY3pLO8tuAkYdYUnHygf7O1r3+thsbmseaIb+HEN3xcFonLEC3JDyqwYJX9924Jb+ao+P/C2
+	fpkxf0pmAJkXvqK3b/bUyg/62+Ea2nNflNf9yInMm+ikJKKQhLBE9F77tXGCXv4nHuuwoFArKtpnm
+	F2EYGTIry0qQxJiA7mNw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeRwq-00000001Pdt-0RZa;
+	id 1xeRwq-00000001PeB-1Xc3;
 	Fri, 18 Dec 2026 07:00:12 +0000
 Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeRvl-00000001PIl-3Wrd
+	id 1xeRvq-00000001PIo-12v3
 	for ath12k@lists.infradead.org;
-	Fri, 18 Dec 2026 06:59:42 +0000
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI3bM4W1483488
-	for <ath12k@lists.infradead.org>; Fri, 18 Dec 2026 06:59:04 GMT
+	Fri, 18 Dec 2026 06:59:43 +0000
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI3ccf22107338
+	for <ath12k@lists.infradead.org>; Fri, 18 Dec 2026 06:59:09 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=AUT85du380i
-	jDdykEDqZbiIU0g6+BLNBBRclQbYdb+A=; b=SOkNHIqJhI92sHZWgJ7QRcxTW63
-	ikxGkcF+m/ezsjI18OY2eMh2E50TO15+FjSTmbmp7P3p9UdezD7nhja65mqBRFdq
-	COGLXyrDZKYpPau8fE6RF6GJeAn1cBDHmuseCyyfbfQg2mmlpOv9qjmUWBmzLoJH
-	lzC3Ss4wvg9TMN/Qxc9l47kQNLK2BzCjR6d6jMRnUPYJFuSCmhBbetItnS0mMcaP
-	CcvLlkNSCZlWR/r25x1fSJgvx7yI3Rc7dPFVOxr6BAwfOibs5tuZvfgVVYtrmgDp
-	sEXWYHqhiPXVOOOiApLNmaVUSyl5H1n3t45f+/BcIudhaTp3O2KCIcY+vFw==
-Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmp7aabmw-1
+	:mime-version:references:subject:to; s=qcppdkim1; bh=6Te0Qf4IisJ
+	AdsxwYIhWfgdbjZ3UorfT7YP3nSKG/z0=; b=Yb2FFUa6YTvRIgMirewSuTmEwrI
+	HmOb+t46iVmJhUiH51FtEIdlVdJ1tQRqgbNaQ9rAfLQ4ZmbCj7l9/0wz5s2V1LDt
+	Fh+cq7WI0DMNLrM8gtLR8Nq7rEU9dO73Un2pwPToStEd775oBKJopzLHjSRwFkIp
+	hd+Azuan5kpMfxlsiZuuKPHpz5F6E20lxjskN0WD2Z3dFYZTEdpfgNyd18Pykc9v
+	3z3cedrvKt/m2WyfSG6iUgHfrD8qNb++EqQ3htuNK/JY0nSeSm7vwE/tusP3wa6N
+	kMJ2K1xnykXTfvnF2nITaGIvT6HVquUGHTRho8BV636FpdZkT6W+3NK52fw==
+Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmp882a57-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <ath12k@lists.infradead.org>; Fri, 18 Dec 2026 06:59:04 +0000 (GMT)
-Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1383723dfddso2009981c88.0
-        for <ath12k@lists.infradead.org>; Thu, 17 Dec 2026 22:59:04 -0800 (PST)
+	for <ath12k@lists.infradead.org>; Fri, 18 Dec 2026 06:59:09 +0000 (GMT)
+Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-1383723dfddso2010078c88.0
+        for <ath12k@lists.infradead.org>; Thu, 17 Dec 2026 22:59:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797577144; x=1798181944; darn=lists.infradead.org;
+        d=oss.qualcomm.com; s=google; t=1797577148; x=1798181948; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=AUT85du380ijDdykEDqZbiIU0g6+BLNBBRclQbYdb+A=;
-        b=HmbLYUNNJ/Id+JePODu4Hu4wb/Xfr+1bza+wNwymH0ErJbeYhOIAUxlXdLfHQFp64g
-         sur2N6bi6SBVM9oGgzLL19K0rLRKgBqMFj28HP2LM8QN1ALTeK5QdV6Ovt7pu6xNtVPy
-         uXi7wJrF1XQSHBR5tAX4nzuTWaetUIOMi0Dsqa1bZYRW0m2E50oQEnAbz6kmJ57RVCwO
-         satCRTbBRThc2St+CZYhypnUhdIqeofMwzug+wEHrQtP137UvRae6Dwp/4q7RryG32hU
-         yVXDtgiR8UE6Px+a9QOO9ZtutwQa4OQm4c5GBmFMztcL/bIfqLLaTN0HW+ZkgEs9gmaB
-         q4/Q==
+        bh=6Te0Qf4IisJAdsxwYIhWfgdbjZ3UorfT7YP3nSKG/z0=;
+        b=aBuyp3vA83k9j/a4N3WeCC0nhqXvjpZDZbNbOTBtAcdgx/nIrHfmDhXllhA31OBtzf
+         iiFuhpaovpMTP80jd55nhymjWxQMsvRzwnkyHc8ojGwO8LpDWAmMIn4KhLVj1zaR8fxw
+         JV8JE2AaVTlaul343TjwrIayWDxkaE3ZVrcXuMlVUazy/1US0iLvtRpS86oH2hmDrsFj
+         5APIg9+SwczwU91KZx6VJpC5wvcPrcR+DeoL1UJoNEaHe+cA4UhUxO9QRS69bU/l6rHv
+         u4vavO3UEyjfdeSSMadcxZUrT29NUGH/m27kHav49D+3POpJRUR9zMU8oWwyNaIuYMFo
+         0Ldg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797577144; x=1798181944;
+        d=1e100.net; s=20260707; t=1797577148; x=1798181948;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AUT85du380ijDdykEDqZbiIU0g6+BLNBBRclQbYdb+A=;
-        b=QuWKoyjFupMmCiOfmxZNtwIsQcbgL8B8+6p3h1pah4izpDDWsurv6Lt0nU7pdGKtwZ
-         hvV5vLldmOhIQbFoYpic4jQo4t4sGTwXihvoT8u4g4mKOl5p1gCUIvecVqo0HUpOVJ3N
-         dcmZq2tgwQ4WiOgNrPUjHxgcbaIP96vI0sUduOr9sLmTO8V2a1kS0j4wp3uvHYe3WQrr
-         nOrFghgO7gMi2OJ+Ic02oosiIeIKF/YdCCbrx22qQPLL/W5BbP7Pql8KVteXqbp2cZTp
-         4ICpZVGk41tXOWn/9ANs8F4kpFUkF0n29D50ttASGFEssdMmmdGGKBVIOknY2IScYFya
-         Frkg==
-X-Gm-Message-State: AB4q+uHznThWnVtSGI+rJSC75VLWL7vXCIL9lF5gA/AHBwj7XSiCKuZ7
-	rfaKM0yW3fpT6WN5qc37lpXd/MwClz+PPHKgrOTK03Ngg5em/uNQD/LZ8L6oC654ZgZbyhxkqCC
-	8psFNNXzz318A2QREPqXscr4dZyv/PJ6qBBD3DXac37logibCzaPfAkJN+dR21z6ogjO6ffdg
-X-Gm-Gg: AZFdTZfPjvrFy9n79b3TYMSTjAV60yZ1HqVKFTsMzkH1RJ0s/HCDmHPFJXkufW1YGre
-	X/eWyedKFJhFM5VKANNkh3Ch9Tyqs7scqhPDq9lvt4mjWzzaoSQ9vSqVtbwxboqkvJiY8UEgwJn
-	CyAp8NuJQ9KcLIJitEwnaurEjcBm29h7fiiddqS/FNvY9IUmDizxMDrX/I0FYwkbxXa9ujr9f7M
-	8t9OCMGcloMzpdXnbO4PDJAe9BJ4EJfIw2CVzS7FlE80hupOb3EK/QV+yrXz8kZj31+qJYepXRU
-	Zf2zpXoqHFn7U+WpxTDyOhgcfWmq/ptOceyF6/Ptm5HqNQhzTBvF1ColQZ+SOckrdy4AiO7ceKG
-	O7iKJSMNDOvSoplMvnyEpeUi3jQl7ND2o55oNqlv4E4NI1oeESrjtGf2qv2aNGgv3kp10m0pMCG
-	pUubfsWuWZEwNL5c1EBZwixsN5+lKycO68/0rEYafCSPJalNPMBEfP2KmEdrPYzFIkzMpM3P6KU
-	RWfUw==
-X-Received: by 2002:a05:7023:d20f:20b0:1b7:8073:c15e with SMTP id a92af1059eb24-1bc0a8e448dmr4193201c88.17.1797577143337;
-        Thu, 17 Dec 2026 22:59:03 -0800 (PST)
-X-Received: by 2002:a05:7023:d20f:20b0:1b7:8073:c15e with SMTP id a92af1059eb24-1bc0a8e448dmr4193185c88.17.1797577142629;
-        Thu, 17 Dec 2026 22:59:02 -0800 (PST)
+        bh=6Te0Qf4IisJAdsxwYIhWfgdbjZ3UorfT7YP3nSKG/z0=;
+        b=N18Bo8LvmubYdLEc6y3ARJ/iURY+71vkP/vs0pXMr+KTkQgdj8uTjyLLnaP6VCv7zt
+         yqXLkY6goEHVSreYsQBYXUVD/+7JviBkhaUr7NTfbdlXiGe41Y7g/FqJljYIsQEIRAxS
+         GC42M6yf20Xicttc1dmxhiBsizkmWzxCsCoqA8G6Q9SQ4vRPxezVa8as9MuRVUiVxjVT
+         sTgJ1Ya0ICKWdAiN1vVWwFGVwNWIushtxF/KDz2pzN52Grd3krvKCnfS3PMmpl0zFUX2
+         BZPbHijFyriB9RGnRWnLhJack0AmMtyV/RdSHY+ZMzXDOsY+zc0gmXYE0I5PuW7SpfpF
+         96nQ==
+X-Gm-Message-State: AB4q+uFhgyKgrfnMBvaIwkCtUhOwKWik3hwCDkKKbzrIXRNDJt3Ak4Xg
+	A2Y/oEC93+r7i1qoEWA+10NOAGXkNDzre4taYYWocAhfUwMMldfJjGiQVXyja/dME/KK9jxnedA
+	YEZlDl5cuYSnBHj6VUMM6lXt1+1myymJQTXqDcgHzW5FeSMT2cNYTNhT/ZTwE7oVv7i4HnRA6
+X-Gm-Gg: AZFdTZdxtjut56Z11+sJjYQcTNARs4UVIWRAhr0+nqV/9dSfwTAWfvEchsB8BI9PBGD
+	Z6rL+z7MVWtThsTkf7WlWlWALvJjPMN4hK3vgux+M5QFuC7KkxGEm5s/WT9iPD1wbTlXavsbUNd
+	KZM0Ywash09YzfhEawKJq6O4iL8ks7SqSz8vfAT6lAe4IC1IB1qm6HlKsaauUZR6DeRvdnlL0/x
+	GiB9ZdEZ3Z/mQWMZROZT3VArSsoasmROGYCWG3h+JXLMu6ZL/LSj5PECGcXLw9qfs8MPwJ6BTaC
+	ThOug3hUOfo3oTWWQ68kt/a0Set18Y0S5g8+5YefKy201PKKVPQXGkrvc7ZgrVFUDQ4IzVCdZ/O
+	hsVWKLxnfXgM7T51s4mWapZh97v70Kep1+PohWyPtw5vHxgchSJZ0zN06RhbAopG2HuzyvOfUXN
+	hrbIfRIBJXOOTcSRQbQfVXGTTYgKNZ9lMZlhzYcKCX8pxwA/ZOMRsMbAebpeqe1rGTLfEyD68yp
+	WeA8A==
+X-Received: by 2002:a05:7023:e58:20b0:1b7:fa12:62b1 with SMTP id a92af1059eb24-1bc09e4636dmr3874548c88.6.1797577148112;
+        Thu, 17 Dec 2026 22:59:08 -0800 (PST)
+X-Received: by 2002:a05:7023:e58:20b0:1b7:fa12:62b1 with SMTP id a92af1059eb24-1bc09e4636dmr3874522c88.6.1797577147565;
+        Thu, 17 Dec 2026 22:59:07 -0800 (PST)
 Received: from hu-ppranees-blr.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841d8409sm22627279c88.12.2026.12.17.22.59.00
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841d8409sm22627279c88.12.2026.12.17.22.59.05
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 22:59:02 -0800 (PST)
+        Thu, 17 Dec 2026 22:59:06 -0800 (PST)
 From: P Praneesh <praneesh.p@oss.qualcomm.com>
 To: ath12k@lists.infradead.org
 Cc: linux-wireless@vger.kernel.org, praneesh.p@oss.qualcomm.com
-Subject: [PATCH ath-next 7/9] wifi: ath12k: abstract pdev lifecycle behind arch ops
-Date: Fri, 18 Dec 2026 12:28:18 +0530
-Message-ID: <20261218065820.2192534-8-praneesh.p@oss.qualcomm.com>
+Subject: [PATCH ath-next 9/9] wifi: ath12k: allocate DP hardware-group storage in common code
+Date: Fri, 18 Dec 2026 12:28:20 +0530
+Message-ID: <20261218065820.2192534-10-praneesh.p@oss.qualcomm.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261218065820.2192534-1-praneesh.p@oss.qualcomm.com>
 References: <20261218065820.2192534-1-praneesh.p@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=feo4WEQF c=1 sm=1 tr=0 ts=6b24d9b8 cx=c_pps
- a=SvEPeNj+VMjHSW//kvnxuw==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+X-Proofpoint-ORIG-GUID: c6zkWDk3e54wA-I0zTC4aUQGL4thdhf6
+X-Authority-Analysis: v=2.4 cv=EuNHPicA c=1 sm=1 tr=0 ts=6b24d9bd cx=c_pps
+ a=kVLUcbK0zfr7ocalXnG1qA==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22 a=EUspDBNiAAAA:8
- a=K4UjSxdSS9xBj5_KRcIA:9 a=Kq8ClHjjuc5pcCNDwlU0:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAyNyBTYWx0ZWRfX62k4C1dW7t+/
- E4+sB3v0S2tJDaxCT9UR0mu3WLbXZi21SkLa1svWim12l+5s31C9E5TbikFzRueW4hdN+kxGOFT
- iIESUxvgsGad6SA88X5sqFYLd/3Y/ow=
-X-Proofpoint-GUID: lopszPV2xivWtNAY4f6BrSXNDRrBeyPa
-X-Proofpoint-ORIG-GUID: lopszPV2xivWtNAY4f6BrSXNDRrBeyPa
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAyNyBTYWx0ZWRfX56zwrAk6TXMS
- ylXesvEzUtvWRq1ZnoNaXTK9bOKYD2b//x7je2ekd5pSsJywAyED9IYEzkYda8J/7dEWPANZ+/y
- C8hWfgu0ltXESU4gNYDUCzK3YLNL7RioOUMXcyi9vuh42zvL5AQdkDf3ZdLXwOduf+jb7aOgGLj
- YU8oT6bhOFJsg/TnBAC5hBs6nLKPhKo67u/n+q96fLSDuCuB75DEx7ZTRSvtjtdOtAJ1uON6+vj
- cGRXSntfGnDjA++ofYN3pYl23dK2US/VJNaPim5QLFGjGh7Fi4GV1Wph6JOIgeSTaz/UIwQkbdw
- rJawptVYS27fQDGyS7t5WuXBq39SqaEMehPK+eQHni4/WcefDbj6BgObCfiwtw9s1A466vSvDJC
- O+0DsFqApm25jXAFe0VYoq2052EJ2xlBaeEID1kTEAobtX1NqsWTYLxeyg/DQ0fQQuqoiBp1vr8
- v4QEgcc6KxDx+8Ld9sw==
+ a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22 a=EUspDBNiAAAA:8
+ a=W9KJuuIsif3T41Ir3Z4A:9 a=vr4QvYf-bLy2KjpDp97w:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAyNyBTYWx0ZWRfX/XfBlPR9Nyqb
+ cPhiv5CHWnSwPFe6vh95NZ9R2QpImIX6WQAjK7DH7iD92CVRik3zdKf+d2CAtkhsSqeuAya4Tgq
+ Yu8ay1BBqf/4WpyS+15NqkjHa9Kul+6Il0AlU+negC2/1KZLAFo29rFY4CllO4i23gOudL2+cCq
+ 5O2vLyNgndOx7nGqAna1SHup84MkD7N8MrjJc6gnughTjYIPLyiuAnyBN2vn/TUAsL5SgZHZ2qz
+ 2uO8dhe57/Pu+qOtO6rUUDI74wfzayg1hOkz+QMmFRM9lSgFWjHbvaJVZd1vX3PjTeJ49IV9/B9
+ AIvd4p9NwL/FJhmp1yE+8t0Tyit5oXKtl6wHHyOx+N3+BGxojJGwXmwI23LT2rFaVCQ24exVmU1
+ ax/hPuWc4QTCE5BhrWKHE9J3NvTUxnz/Z3RCEup6x7TViRQ+pcxRzXUYnySOrqQFjNgfljlOe8A
+ T5D1kjUZPk51bLhaA5Q==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAyNyBTYWx0ZWRfXzraDmptDz4kQ
+ Ysr4EBwQFJMsSf1Fsu4hSncmVmveAQ4vrBflriUvujfoSoH9iLzqKivUJ131gU1IqlDihjpX+Kp
+ oZTiGEbxO+cD4vONVV/M+Ou+fGiDHSA=
+X-Proofpoint-GUID: c6zkWDk3e54wA-I0zTC4aUQGL4thdhf6
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-18_01,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 clxscore=1015 spamscore=0 bulkscore=0 adultscore=0
- lowpriorityscore=0 impostorscore=0 priorityscore=1501 malwarescore=0
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612180027
+ priorityscore=1501 spamscore=0 adultscore=0 phishscore=0 clxscore=1015
+ lowpriorityscore=0 suspectscore=0 malwarescore=0 bulkscore=0 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180027
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_225915_308365_512A8721 
-X-CRM114-Status: GOOD (  21.10  )
+X-CRM114-CacheID: sfid-20261217_225921_753269_1C944842 
+X-CRM114-Status: GOOD (  18.87  )
 X-Spam-Score: -2.8 (--)
 X-BeenThere: ath12k@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -151,431 +150,213 @@ X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Common pdev and MLO setup directly call Wi-Fi 7 RX HTT configuration
-and partner cookie-conversion helpers. These hardware-specific calls
-prevent other generations from providing their own setup.
+Embedding DP group state in the hardware group fixes its size for all
+generations. Wi-Fi 8 needs additional private state, which the embedded
+structure cannot accommodate.
 
-Route RX HTT configuration and DP MLO initialization through architecture
-operations. Move RX HTT setup into the Wi-Fi 7 implementation while
-preserving the existing pdev allocation and cleanup.
-Pass the DP context to the RX HTT operation and derive the base pointer
-inside the Wi-Fi 7 implementation for the existing HTT helpers.
+Let each architecture report its private DP hardware-group storage size
+through an optional callback. Allocate the common structure and private
+storage together in common code, and free the allocation through its
+hardware-group owner. Without the callback, allocate only the common
+storage, as required by Wi-Fi 7. Give DP instances a direct pointer to
+the shared group state and keep its lifetime tied to the hardware group.
 
-Keep partner RX cookie-conversion setup in the Wi-Fi 7 MLO operation.
-Expose the shared CMEM programming helper for both device cookie
-initialization and Wi-Fi 7 partner mappings, and remove the exported
-partner setup helper from common code. Move the descriptor type enum
-to the common header with the shared helper declaration.
-
-Remove the stale TODO requesting HTT setup verification for QCN9274.
-The RX HTT setup has been verified with working RX traffic on QCN9274.
+Release referenced resources during architecture teardown before freeing
+the group allocation.
 
 Tested-on: QCN9274 hw2.0 PCI WLAN.WBE.1.6-01243-QCAHKSWPL_SILICONZ-1
 Tested-on: WCN7850 hw2.0 PCI WLAN.HMT.1.1.c7-00108-QCAHMTSWPL_V1.0_V2.0_SILICONZ_UPSTREAM-3
 
 Signed-off-by: P Praneesh <praneesh.p@oss.qualcomm.com>
 ---
- drivers/net/wireless/ath/ath12k/core.c        |  3 +-
- drivers/net/wireless/ath/ath12k/dp.c          | 41 ++++-------
- drivers/net/wireless/ath/ath12k/dp.h          | 14 +++-
- drivers/net/wireless/ath/ath12k/dp_htt.c      |  1 +
- drivers/net/wireless/ath/ath12k/dp_rx.c       | 72 -------------------
- drivers/net/wireless/ath/ath12k/dp_rx.h       |  1 -
- drivers/net/wireless/ath/ath12k/wifi7/dp.c    | 21 ++++++
- drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c | 71 ++++++++++++++++++
- drivers/net/wireless/ath/ath12k/wifi7/dp_rx.h |  1 +
- 9 files changed, 123 insertions(+), 102 deletions(-)
+ drivers/net/wireless/ath/ath12k/core.c        |  7 +++++
+ drivers/net/wireless/ath/ath12k/core.h        |  5 +---
+ drivers/net/wireless/ath/ath12k/dp.c          | 28 +++++++++++++++++--
+ drivers/net/wireless/ath/ath12k/dp.h          |  7 +++++
+ drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c |  8 +++---
+ 5 files changed, 45 insertions(+), 10 deletions(-)
 
 diff --git a/drivers/net/wireless/ath/ath12k/core.c b/drivers/net/wireless/ath/ath12k/core.c
-index 7196d0fae308..3199f4be22f2 100644
+index 7546d7de5b1a..c2efe535e44b 100644
 --- a/drivers/net/wireless/ath/ath12k/core.c
 +++ b/drivers/net/wireless/ath/ath12k/core.c
-@@ -23,6 +23,7 @@
- #include "wow.h"
- #include "dp_cmn.h"
- #include "peer.h"
-+#include "dp.h"
- #include "qmi.h"
+@@ -1937,6 +1937,12 @@ static struct ath12k_hw_group *ath12k_core_hw_group_alloc(struct ath12k_base *ab
+ 	if (!ag)
+ 		return NULL;
  
- unsigned int ath12k_debug_mask;
-@@ -1158,7 +1159,7 @@ static int ath12k_core_mlo_setup(struct ath12k_hw_group *ag)
- 		return ret;
++	ag->dp_hw_grp = ath12k_dp_hw_group_alloc(ath12k_ab_to_dp(ab));
++	if (!ag->dp_hw_grp) {
++		kfree(ag);
++		return NULL;
++	}
++
+ 	ag->id = count;
+ 	list_add(&ag->list, &ath12k_hw_group_list);
+ 	mutex_init(&ag->mutex);
+@@ -1962,6 +1968,7 @@ static void ath12k_core_hw_group_free(struct ath12k_hw_group *ag)
  
- 	for (i = 0; i < ag->num_devices; i++) {
--		ret = ath12k_dp_partner_cc_init(ag->ab[i]);
-+		ret = ath12k_dp_arch_mlo_init(ath12k_ab_to_dp(ag->ab[i]));
- 		if (ret)
- 			goto err_mlo_teardown;
- 	}
+ 	ath12k_core_free_wsi_info(ag);
+ 	list_del(&ag->list);
++	ath12k_dp_hw_group_free(ag->dp_hw_grp);
+ 	kfree(ag);
+ 
+ 	mutex_unlock(&ath12k_hw_group_mutex);
+diff --git a/drivers/net/wireless/ath/ath12k/core.h b/drivers/net/wireless/ath/ath12k/core.h
+index 172a02dd24e1..df428954e4d6 100644
+--- a/drivers/net/wireless/ath/ath12k/core.h
++++ b/drivers/net/wireless/ath/ath12k/core.h
+@@ -925,10 +925,7 @@ struct ath12k_hw_link {
+  * wiphy, protected with struct ath12k_hw_group::mutex.
+  */
+ struct ath12k_hw_group {
+-	/* Keep dp_hw_grp as the first member to allow efficient
+-	 * usage of cache lines for DP fields
+-	 */
+-	struct ath12k_dp_hw_group dp_hw_grp;
++	struct ath12k_dp_hw_group *dp_hw_grp;
+ 	struct ath12k_hw_link hw_links[ATH12K_GROUP_MAX_RADIO];
+ 	struct list_head list;
+ 	u8 id;
 diff --git a/drivers/net/wireless/ath/ath12k/dp.c b/drivers/net/wireless/ath/ath12k/dp.c
-index c2b15e682e9a..7d043366877b 100644
+index 7d043366877b..9b7bfc8857c0 100644
 --- a/drivers/net/wireless/ath/ath12k/dp.c
 +++ b/drivers/net/wireless/ath/ath12k/dp.c
-@@ -12,11 +12,6 @@
- #include "peer.h"
- #include "dp_cmn.h"
+@@ -4,6 +4,7 @@
+  * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+  */
  
--enum ath12k_dp_desc_type {
--	ATH12K_DP_TX_DESC,
--	ATH12K_DP_RX_DESC,
--};
--
- int ath12k_dp_arch_device_init(struct ath12k_dp *dp)
- {
- 	return dp->ops->device_init(dp);
-@@ -27,6 +22,16 @@ void ath12k_dp_arch_device_deinit(struct ath12k_dp *dp)
++#include <linux/overflow.h>
+ #include "core.h"
+ #include "dp_tx.h"
+ #include "hif.h"
+@@ -22,6 +23,27 @@ void ath12k_dp_arch_device_deinit(struct ath12k_dp *dp)
  	dp->ops->device_deinit(dp);
  }
  
-+int ath12k_dp_arch_rx_htt_setup(struct ath12k_dp *dp)
++size_t ath12k_dp_arch_get_hw_grp_priv_size(struct ath12k_dp *dp)
 +{
-+	return dp->ops->rx_htt_setup(dp);
++	if (!dp->ops->get_hw_grp_priv_size)
++		return 0;
++
++	return dp->ops->get_hw_grp_priv_size();
 +}
 +
-+int ath12k_dp_arch_mlo_init(struct ath12k_dp *dp)
++struct ath12k_dp_hw_group *ath12k_dp_hw_group_alloc(struct ath12k_dp *dp)
 +{
-+	return dp->ops->mlo_init(dp);
++	size_t priv_size = ath12k_dp_arch_get_hw_grp_priv_size(dp);
++
++	return kzalloc(size_add(sizeof(struct ath12k_dp_hw_group), priv_size),
++		       GFP_KERNEL);
 +}
 +
- void ath12k_dp_peer_cleanup(struct ath12k *ar, int vdev_id, const u8 *addr)
++void ath12k_dp_hw_group_free(struct ath12k_dp_hw_group *dp_hw_grp)
++{
++	kfree(dp_hw_grp);
++}
++
+ int ath12k_dp_arch_rx_htt_setup(struct ath12k_dp *dp)
  {
- 	struct ath12k_base *ab = ar->ab;
-@@ -844,7 +849,7 @@ int ath12k_dp_pdev_alloc(struct ath12k_base *ab)
- 	int ret;
- 	int i;
+ 	return dp->ops->rx_htt_setup(dp);
+@@ -1510,13 +1532,14 @@ int ath12k_dp_cmn_device_init(struct ath12k_dp *dp)
+ void ath12k_dp_cmn_hw_group_unassign(struct ath12k_dp *dp,
+ 				     struct ath12k_hw_group *ag)
+ {
+-	struct ath12k_dp_hw_group *dp_hw_grp = &ag->dp_hw_grp;
++	struct ath12k_dp_hw_group *dp_hw_grp = ag->dp_hw_grp;
  
--	ret = ath12k_dp_rx_htt_setup(ab);
-+	ret = ath12k_dp_arch_rx_htt_setup(dp);
- 	if (ret)
- 		goto out;
+ 	lockdep_assert_held(&ag->mutex);
  
-@@ -1279,9 +1284,8 @@ static int ath12k_dp_cc_desc_init(struct ath12k_base *ab)
- 	return 0;
+ 	dp_hw_grp->dp[dp->device_id] = NULL;
+ 
+ 	dp->ag = NULL;
++	dp->dp_hw_grp = NULL;
+ 	dp->device_id = ATH12K_INVALID_DEVICE_ID;
  }
  
--static int ath12k_dp_cmem_init(struct ath12k_base *ab,
--			       struct ath12k_dp *dp,
--			       enum ath12k_dp_desc_type type)
-+int ath12k_dp_cmem_init(struct ath12k_base *ab, struct ath12k_dp *dp,
-+			enum ath12k_dp_desc_type type)
+@@ -1524,11 +1547,12 @@ void ath12k_dp_cmn_hw_group_assign(struct ath12k_dp *dp,
+ 				   struct ath12k_hw_group *ag)
  {
- 	const struct ath12k_dp_profile_params *dp_params = &ab->profile_param->dp_params;
- 	u32 cmem_base, val, addr;
-@@ -1320,24 +1324,7 @@ static int ath12k_dp_cmem_init(struct ath12k_base *ab,
+ 	struct ath12k_base *ab = dp->ab;
+-	struct ath12k_dp_hw_group *dp_hw_grp = &ag->dp_hw_grp;
++	struct ath12k_dp_hw_group *dp_hw_grp = ag->dp_hw_grp;
  
- 	return 0;
+ 	dp->ag = ag;
+ 	dp->device_id = ab->device_id;
+ 	dp_hw_grp->dp[dp->device_id] = dp;
++	dp->dp_hw_grp = dp_hw_grp;
  }
--
--int ath12k_dp_partner_cc_init(struct ath12k_base *ab)
--{
--	struct ath12k_hw_group *ag = ab->ag;
--	int i, ret;
--
--	for (i = 0; i < ag->num_devices; i++) {
--		if (ag->ab[i] == ab)
--			continue;
--
--		ret = ath12k_dp_cmem_init(ab, ath12k_ab_to_dp(ag->ab[i]),
--					  ATH12K_DP_RX_DESC);
--		if (ret)
--			return ret;
--	}
--
--	return 0;
--}
-+EXPORT_SYMBOL(ath12k_dp_cmem_init);
  
- static u32 ath12k_dp_get_num_spt_pages(struct ath12k_base *ab)
- {
+ void ath12k_dp_reoq_lut_addr_reset(struct ath12k_dp *dp)
 diff --git a/drivers/net/wireless/ath/ath12k/dp.h b/drivers/net/wireless/ath/ath12k/dp.h
-index 884f01af844a..54a426010292 100644
+index 54a426010292..9066e8f63d9e 100644
 --- a/drivers/net/wireless/ath/ath12k/dp.h
 +++ b/drivers/net/wireless/ath/ath12k/dp.h
-@@ -26,6 +26,11 @@ struct ath12k_dp_rx_tid;
- struct ath12k_dp_rx_tid_rxq;
- struct ath12k_dp_vif;
- 
-+enum ath12k_dp_desc_type {
-+	ATH12K_DP_TX_DESC,
-+	ATH12K_DP_RX_DESC,
-+};
-+
- struct ath12k_dp_profile_params {
- 	u32 tx_comp_ring_size;
- 	u32 rxdma_monitor_buf_ring_size;
-@@ -429,6 +434,8 @@ struct ath12k_dp_arch_ops {
+@@ -434,6 +434,7 @@ struct ath12k_dp_arch_ops {
  			     struct ath12k_wmi_peer_assoc_holq_arg *holq_args);
  	int (*device_init)(struct ath12k_dp *dp);
  	void (*device_deinit)(struct ath12k_dp *dp);
-+	int (*rx_htt_setup)(struct ath12k_dp *dp);
-+	int (*mlo_init)(struct ath12k_dp *dp);
++	size_t (*get_hw_grp_priv_size)(void);
+ 	int (*rx_htt_setup)(struct ath12k_dp *dp);
+ 	int (*mlo_init)(struct ath12k_dp *dp);
  };
+@@ -475,6 +476,7 @@ struct ath12k_device_dp_stats {
  
- struct ath12k_device_dp_tx_err_stats {
-@@ -669,6 +676,10 @@ int ath12k_dp_arch_rx_tid_delete_handler(struct ath12k_dp *dp,
+ struct ath12k_dp {
+ 	struct ath12k_base *ab;
++	struct ath12k_dp_hw_group *dp_hw_grp;
+ 	u32 mon_dest_ring_stuck_cnt;
+ 	u8 num_bank_profiles;
+ 	/* protects the access and update of bank_profiles */
+@@ -676,6 +678,11 @@ int ath12k_dp_arch_rx_tid_delete_handler(struct ath12k_dp *dp,
  int ath12k_dp_arch_device_init(struct ath12k_dp *dp);
  void ath12k_dp_arch_device_deinit(struct ath12k_dp *dp);
  
-+int ath12k_dp_arch_rx_htt_setup(struct ath12k_dp *dp);
++size_t ath12k_dp_arch_get_hw_grp_priv_size(struct ath12k_dp *dp);
 +
-+int ath12k_dp_arch_mlo_init(struct ath12k_dp *dp);
++struct ath12k_dp_hw_group *ath12k_dp_hw_group_alloc(struct ath12k_dp *dp);
++void ath12k_dp_hw_group_free(struct ath12k_dp_hw_group *dp_hw_grp);
 +
- static inline void ath12k_dp_get_mac_addr(u32 addr_l32, u16 addr_h16, u8 *addr)
- {
- 	memcpy(addr, &addr_l32, 4);
-@@ -834,7 +845,6 @@ ath12k_dp_rxdma_buf_ring_size(const struct ath12k_dp_profile_params *p)
+ int ath12k_dp_arch_rx_htt_setup(struct ath12k_dp *dp);
  
- u8 ath12k_dp_drv_link_id_to_device_id(struct ath12k_hw_group *ag, u8 drv_link_id);
- void ath12k_dp_vdev_tx_attach(struct ath12k *ar, struct ath12k_link_vif *arvif);
--int ath12k_dp_partner_cc_init(struct ath12k_base *ab);
- int ath12k_dp_pdev_alloc(struct ath12k_base *ab);
- void ath12k_dp_pdev_pre_alloc(struct ath12k *ar);
- void ath12k_dp_pdev_free(struct ath12k_base *ab);
-@@ -861,6 +871,8 @@ int ath12k_dp_srng_common_setup(struct ath12k_base *ab);
- void ath12k_dp_reoq_lut_cleanup(struct ath12k_base *ab);
- void ath12k_dp_cc_cleanup(struct ath12k_base *ab);
- int ath12k_dp_cc_init(struct ath12k_base *ab);
-+int ath12k_dp_cmem_init(struct ath12k_base *ab, struct ath12k_dp *dp,
-+			enum ath12k_dp_desc_type type);
- int ath12k_dp_reoq_lut_setup(struct ath12k_base *ab);
- int ath12k_wbm_idle_ring_setup(struct ath12k_base *ab, u32 *n_link_desc);
- void ath12k_wbm_idle_ring_cleanup(struct ath12k_base *ab);
-diff --git a/drivers/net/wireless/ath/ath12k/dp_htt.c b/drivers/net/wireless/ath/ath12k/dp_htt.c
-index 25c1f915defd..e320b5b7a38c 100644
---- a/drivers/net/wireless/ath/ath12k/dp_htt.c
-+++ b/drivers/net/wireless/ath/ath12k/dp_htt.c
-@@ -909,6 +909,7 @@ int ath12k_dp_tx_htt_srng_setup(struct ath12k_base *ab, u32 ring_id,
- 
- 	return ret;
- }
-+EXPORT_SYMBOL(ath12k_dp_tx_htt_srng_setup);
- 
- int ath12k_dp_tx_htt_h2t_ver_req_msg(struct ath12k_base *ab)
- {
-diff --git a/drivers/net/wireless/ath/ath12k/dp_rx.c b/drivers/net/wireless/ath/ath12k/dp_rx.c
-index f9554daa3e4b..f7e4385430cb 100644
---- a/drivers/net/wireless/ath/ath12k/dp_rx.c
-+++ b/drivers/net/wireless/ath/ath12k/dp_rx.c
-@@ -1613,78 +1613,6 @@ void ath12k_dp_rx_pdev_free(struct ath12k_base *ab, int mac_id)
- 	ath12k_dp_rx_pdev_srng_free(ar);
- }
- 
--int ath12k_dp_rx_htt_setup(struct ath12k_base *ab)
--{
--	struct ath12k_dp *dp = ath12k_ab_to_dp(ab);
--	u32 ring_id;
--	int i, ret;
--
--	/* TODO: Need to verify the HTT setup for QCN9224 */
--	ring_id = dp->rx_refill_buf_ring.refill_buf_ring.ring_id;
--	ret = ath12k_dp_tx_htt_srng_setup(ab, ring_id, 0, HAL_RXDMA_BUF);
--	if (ret) {
--		ath12k_warn(ab, "failed to configure rx_refill_buf_ring %d\n",
--			    ret);
--		return ret;
--	}
--
--	if (ab->hw_params->rx_mac_buf_ring) {
--		for (i = 0; i < ab->hw_params->num_rxdma_per_pdev; i++) {
--			ring_id = dp->rx_mac_buf_ring[i].ring_id;
--			ret = ath12k_dp_tx_htt_srng_setup(ab, ring_id,
--							  i, HAL_RXDMA_BUF);
--			if (ret) {
--				ath12k_warn(ab, "failed to configure rx_mac_buf_ring%d %d\n",
--					    i, ret);
--				return ret;
--			}
--		}
--	}
--
--	for (i = 0; i < ab->hw_params->num_rxdma_dst_ring; i++) {
--		ring_id = dp->rxdma_err_dst_ring[i].ring_id;
--		ret = ath12k_dp_tx_htt_srng_setup(ab, ring_id,
--						  i, HAL_RXDMA_DST);
--		if (ret) {
--			ath12k_warn(ab, "failed to configure rxdma_err_dest_ring%d %d\n",
--				    i, ret);
--			return ret;
--		}
--	}
--
--	if (ab->hw_params->rxdma1_enable) {
--		ring_id = dp->rxdma_mon_buf_ring.refill_buf_ring.ring_id;
--		ret = ath12k_dp_tx_htt_srng_setup(ab, ring_id,
--						  0, HAL_RXDMA_MONITOR_BUF);
--		if (ret) {
--			ath12k_warn(ab, "failed to configure rxdma_mon_buf_ring %d\n",
--				    ret);
--			return ret;
--		}
--	} else {
--		for (i = 0; i < ab->hw_params->num_rxdma_per_pdev; i++) {
--			ring_id =
--				dp->rx_mon_status_refill_ring[i].refill_buf_ring.ring_id;
--			ret = ath12k_dp_tx_htt_srng_setup(ab, ring_id, i,
--							  HAL_RXDMA_MONITOR_STATUS);
--			if (ret) {
--				ath12k_warn(ab,
--					    "failed to configure mon_status_refill_ring%d %d\n",
--					    i, ret);
--				return ret;
--			}
--		}
--	}
--
--	ret = ab->hw_params->hw_ops->rxdma_ring_sel_config(ab);
--	if (ret) {
--		ath12k_warn(ab, "failed to setup rxdma ring selection config\n");
--		return ret;
--	}
--
--	return 0;
--}
--
- int ath12k_dp_mon_rx_alloc(struct ath12k_base *ab)
- {
- 	const struct ath12k_dp_profile_params *dp_params = &ab->profile_param->dp_params;
-diff --git a/drivers/net/wireless/ath/ath12k/dp_rx.h b/drivers/net/wireless/ath/ath12k/dp_rx.h
-index 011d61b8d447..94b6a6b8ff63 100644
---- a/drivers/net/wireless/ath/ath12k/dp_rx.h
-+++ b/drivers/net/wireless/ath/ath12k/dp_rx.h
-@@ -234,7 +234,6 @@ int ath12k_dp_rxdma_ring_buf_setup(struct ath12k_base *ab,
- 				   struct dp_rxdma_ring *rx_ring);
- int ath12k_dp_rx_pdev_reo_setup(struct ath12k_base *ab);
- void ath12k_dp_rx_pdev_reo_cleanup(struct ath12k_base *ab);
--int ath12k_dp_rx_htt_setup(struct ath12k_base *ab);
- int ath12k_dp_mon_rx_alloc(struct ath12k_base *ab);
- void ath12k_dp_mon_rx_free(struct ath12k_base *ab);
- int ath12k_dp_rx_pdev_alloc(struct ath12k_base *ab, int pdev_idx);
-diff --git a/drivers/net/wireless/ath/ath12k/wifi7/dp.c b/drivers/net/wireless/ath/ath12k/wifi7/dp.c
-index 6cc98fe96959..391393c31b59 100644
---- a/drivers/net/wireless/ath/ath12k/wifi7/dp.c
-+++ b/drivers/net/wireless/ath/ath12k/wifi7/dp.c
-@@ -427,6 +427,25 @@ static int ath12k_wifi7_dp_device_init(struct ath12k_dp *dp)
- 	return ret;
- }
- 
-+static int ath12k_wifi7_dp_mlo_init(struct ath12k_dp *dp)
-+{
-+	struct ath12k_hw_group *ag = dp->ab->ag;
-+	struct ath12k_base *ab = dp->ab;
-+	int i, ret;
-+
-+	for (i = 0; i < ag->num_devices; i++) {
-+		if (ag->ab[i] == ab)
-+			continue;
-+
-+		ret = ath12k_dp_cmem_init(ab, ath12k_ab_to_dp(ag->ab[i]),
-+					  ATH12K_DP_RX_DESC);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	return 0;
-+}
-+
- static const struct ath12k_dp_arch_ops ath12k_wifi7_dp_arch_ops = {
- 	.service_srng = ath12k_wifi7_dp_service_srng,
- 	.tx_get_vdev_bank_config = ath12k_wifi7_dp_tx_get_vdev_bank_config,
-@@ -445,6 +464,8 @@ static const struct ath12k_dp_arch_ops ath12k_wifi7_dp_arch_ops = {
- 	.peer_delete = ath12k_wifi7_dp_peer_delete,
- 	.device_init = ath12k_wifi7_dp_device_init,
- 	.device_deinit = ath12k_wifi7_dp_device_deinit,
-+	.rx_htt_setup = ath12k_wifi7_dp_rx_htt_setup,
-+	.mlo_init = ath12k_wifi7_dp_mlo_init,
- };
- 
- struct ath12k_dp *ath12k_wifi7_dp_device_alloc(struct ath12k_base *ab)
+ int ath12k_dp_arch_mlo_init(struct ath12k_dp *dp);
 diff --git a/drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c b/drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c
-index c7ef797b4ff2..1735273cc3da 100644
+index 1735273cc3da..82fd868245a6 100644
 --- a/drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c
 +++ b/drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c
-@@ -1646,6 +1646,77 @@ ath12k_wifi7_dp_rx_null_q_desc_sg_drop(struct ath12k_dp *dp, int msdu_len,
- 	}
- }
- 
-+int ath12k_wifi7_dp_rx_htt_setup(struct ath12k_dp *dp)
-+{
-+	struct ath12k_base *ab = dp->ab;
-+	u32 ring_id;
-+	int i, ret;
-+
-+	ring_id = dp->rx_refill_buf_ring.refill_buf_ring.ring_id;
-+	ret = ath12k_dp_tx_htt_srng_setup(ab, ring_id, 0, HAL_RXDMA_BUF);
-+	if (ret) {
-+		ath12k_warn(ab, "failed to configure rx_refill_buf_ring %d\n",
-+			    ret);
-+		return ret;
-+	}
-+
-+	if (ab->hw_params->rx_mac_buf_ring) {
-+		for (i = 0; i < ab->hw_params->num_rxdma_per_pdev; i++) {
-+			ring_id = dp->rx_mac_buf_ring[i].ring_id;
-+			ret = ath12k_dp_tx_htt_srng_setup(ab, ring_id,
-+							  i, HAL_RXDMA_BUF);
-+			if (ret) {
-+				ath12k_warn(ab, "failed to configure rx_mac_buf_ring%d %d\n",
-+					    i, ret);
-+				return ret;
-+			}
-+		}
-+	}
-+
-+	for (i = 0; i < ab->hw_params->num_rxdma_dst_ring; i++) {
-+		ring_id = dp->rxdma_err_dst_ring[i].ring_id;
-+		ret = ath12k_dp_tx_htt_srng_setup(ab, ring_id,
-+						  i, HAL_RXDMA_DST);
-+		if (ret) {
-+			ath12k_warn(ab, "failed to configure rxdma_err_dest_ring%d %d\n",
-+				    i, ret);
-+			return ret;
-+		}
-+	}
-+
-+	if (ab->hw_params->rxdma1_enable) {
-+		ring_id = dp->rxdma_mon_buf_ring.refill_buf_ring.ring_id;
-+		ret = ath12k_dp_tx_htt_srng_setup(ab, ring_id,
-+						  0, HAL_RXDMA_MONITOR_BUF);
-+		if (ret) {
-+			ath12k_warn(ab, "failed to configure rxdma_mon_buf_ring %d\n",
-+				    ret);
-+			return ret;
-+		}
-+	} else {
-+		for (i = 0; i < ab->hw_params->num_rxdma_per_pdev; i++) {
-+			ring_id =
-+				dp->rx_mon_status_refill_ring[i].refill_buf_ring.ring_id;
-+			ret = ath12k_dp_tx_htt_srng_setup(ab, ring_id, i,
-+							  HAL_RXDMA_MONITOR_STATUS);
-+			if (ret) {
-+				ath12k_warn(ab,
-+					    "failed to configure mon_status_refill_ring%d %d\n",
-+					    i, ret);
-+				return ret;
-+			}
-+		}
-+	}
-+
-+	ret = ab->hw_params->hw_ops->rxdma_ring_sel_config(ab);
-+	if (ret) {
-+		ath12k_warn(ab, "failed to setup rxdma ring selection config\n");
-+		return ret;
-+	}
-+
-+	return 0;
-+}
-+
- static int ath12k_wifi7_dp_rx_h_null_q_desc(struct ath12k_pdev_dp *dp_pdev,
- 					    struct sk_buff *msdu,
- 					    struct hal_rx_desc_data *rx_info,
-diff --git a/drivers/net/wireless/ath/ath12k/wifi7/dp_rx.h b/drivers/net/wireless/ath/ath12k/wifi7/dp_rx.h
-index 3da80da19ced..916e3d0e0a1d 100644
---- a/drivers/net/wireless/ath/ath12k/wifi7/dp_rx.h
-+++ b/drivers/net/wireless/ath/ath12k/wifi7/dp_rx.h
-@@ -59,4 +59,5 @@ ath12k_wifi7_dp_rxdesc_mpdu_valid(struct ath12k_base *ab,
- 				  struct hal_rx_desc *rx_desc);
- int ath12k_wifi7_dp_rx_tid_delete_handler(struct ath12k_base *ab,
- 					  struct ath12k_dp_rx_tid_rxq *rx_tid);
-+int ath12k_wifi7_dp_rx_htt_setup(struct ath12k_dp *dp);
- #endif
+@@ -618,7 +618,7 @@ ath12k_wifi7_dp_rx_process_received_packets(struct ath12k_dp *dp,
+ 					    int ring_id)
+ {
+ 	struct ath12k_hw_group *ag = dp->ag;
+-	struct ath12k_dp_hw_group *dp_hw_grp = &ag->dp_hw_grp;
++	struct ath12k_dp_hw_group *dp_hw_grp = dp->dp_hw_grp;
+ 	struct ieee80211_rx_status rx_status = {};
+ 	struct ath12k_skb_rxcb *rxcb;
+ 	struct sk_buff *msdu;
+@@ -687,7 +687,7 @@ int ath12k_wifi7_dp_rx_process(struct ath12k_dp *dp, int ring_id,
+ 	struct ath12k_hw_group *ag = dp->ag;
+ 	struct ath12k_base *ab = dp->ab;
+ 	struct ath12k_hal *hal = dp->hal;
+-	struct ath12k_dp_hw_group *dp_hw_grp = &ag->dp_hw_grp;
++	struct ath12k_dp_hw_group *dp_hw_grp = dp->dp_hw_grp;
+ 	struct list_head rx_desc_used_list[ATH12K_MAX_DEVICES];
+ 	int num_buffs_reaped[ATH12K_MAX_DEVICES] = {};
+ 	struct ath12k_rx_desc_info *desc_info;
+@@ -1457,7 +1457,7 @@ int ath12k_wifi7_dp_rx_process_err(struct ath12k_dp *dp, struct napi_struct *nap
+ 	struct ath12k_base *ab = dp->ab;
+ 	struct ath12k_hal *hal = dp->hal;
+ 	struct ath12k_hw_group *ag = dp->ag;
+-	struct ath12k_dp_hw_group *dp_hw_grp = &ag->dp_hw_grp;
++	struct ath12k_dp_hw_group *dp_hw_grp = dp->dp_hw_grp;
+ 	struct ath12k_dp *partner_dp;
+ 	struct list_head rx_desc_used_list[ATH12K_MAX_DEVICES];
+ 	u32 msdu_cookies[HAL_NUM_RX_MSDUS_PER_LINK_DESC];
+@@ -2029,7 +2029,7 @@ int ath12k_wifi7_dp_rx_process_wbm_err(struct ath12k_dp *dp,
+ 	struct ath12k *ar;
+ 	struct ath12k_pdev_dp *dp_pdev;
+ 	struct ath12k_hw_group *ag = dp->ag;
+-	struct ath12k_dp_hw_group *dp_hw_grp = &ag->dp_hw_grp;
++	struct ath12k_dp_hw_group *dp_hw_grp = dp->dp_hw_grp;
+ 	struct ath12k_dp *partner_dp;
+ 	struct dp_rxdma_ring *rx_ring;
+ 	struct hal_rx_wbm_rel_info err_info;
 
