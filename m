@@ -2,135 +2,136 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8106606A338
-	for <ath12k@archiver.kernel.org>; Fri, 18 Dec 2026 07:00:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 428A6606A32F
+	for <ath12k@archiver.kernel.org>; Fri, 18 Dec 2026 07:00:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Jhnq4eeX;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Yb2FFUa6;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=aBuyp3vA
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iF7Sajt0;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fgOk3PG9;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hkkODZDz
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=6Te0Qf4IisJAdsxwYIhWfgdbjZ3UorfT7YP3nSKG/z0=; b=Jhnq4eeX2uxZyO
-	WGE6L/2ATzJSZiNQvBG8U5X5Z+gSjFCxg8o3PnXbCVEuVSVTtaE5+baX8FZft7+p5AyKFzuiWKOHf
-	aiNVKRDgiZyH8pY/EDoTCINk27phLsy59AN5UKKuaBOUm0PB+Fvqomm+LQSC98M5SmkkKFNl2dcYX
-	gbvOPyY3pLO8tuAkYdYUnHygf7O1r3+thsbmseaIb+HEN3xcFonLEC3JDyqwYJX9924Jb+ao+P/C2
-	fpkxf0pmAJkXvqK3b/bUyg/62+Ea2nNflNf9yInMm+ikJKKQhLBE9F77tXGCXv4nHuuwoFArKtpnm
-	F2EYGTIry0qQxJiA7mNw==;
+	List-Owner; bh=vNFhBmeL2es4MBVK5ZOKsqLfhDOOKGCay6+iH64iAok=; b=iF7Sajt0E5FjgW
+	Uh3hB29k9mHPiu6uXKz6SVx0gKxNHsyFVfPwwXKGIFaczNU8/CAvpORNqOhv3WcXxm8lhrtNnzBZU
+	qDImcftjW9kXwvrsIf1ZEi4C1jAQuvUXPZUr7HF7/huUBpy8XLU8QeljjM4PE3T4cSNkd/88IRUix
+	uhMxdSqrMJY3YUkl/JIqWOOAPGyjO6DjdCMVvKcMiOQ/oBBER55eB8qc7AFrX7rOMbY8yQe6cicBO
+	yagapr6GGNukm8PXCIIhPgAbkvsuReyiweh71RiMIfqSLCZ4BfOM92QWC9Q2GNIxSHBsCz6yO0O/J
+	PKlusprLM24u14SfZl4w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeRwq-00000001PeB-1Xc3;
+	id 1xeRwq-00000001Pfn-3Y9u;
 	Fri, 18 Dec 2026 07:00:12 +0000
 Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeRvq-00000001PIo-12v3
+	id 1xeRvj-00000001PIP-1biW
 	for ath12k@lists.infradead.org;
-	Fri, 18 Dec 2026 06:59:43 +0000
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI3ccf22107338
-	for <ath12k@lists.infradead.org>; Fri, 18 Dec 2026 06:59:09 GMT
+	Fri, 18 Dec 2026 06:59:44 +0000
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI3bPAk1483521
+	for <ath12k@lists.infradead.org>; Fri, 18 Dec 2026 06:59:02 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=6Te0Qf4IisJ
-	AdsxwYIhWfgdbjZ3UorfT7YP3nSKG/z0=; b=Yb2FFUa6YTvRIgMirewSuTmEwrI
-	HmOb+t46iVmJhUiH51FtEIdlVdJ1tQRqgbNaQ9rAfLQ4ZmbCj7l9/0wz5s2V1LDt
-	Fh+cq7WI0DMNLrM8gtLR8Nq7rEU9dO73Un2pwPToStEd775oBKJopzLHjSRwFkIp
-	hd+Azuan5kpMfxlsiZuuKPHpz5F6E20lxjskN0WD2Z3dFYZTEdpfgNyd18Pykc9v
-	3z3cedrvKt/m2WyfSG6iUgHfrD8qNb++EqQ3htuNK/JY0nSeSm7vwE/tusP3wa6N
-	kMJ2K1xnykXTfvnF2nITaGIvT6HVquUGHTRho8BV636FpdZkT6W+3NK52fw==
-Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmp882a57-1
+	:mime-version:references:subject:to; s=qcppdkim1; bh=vNFhBmeL2es
+	4MBVK5ZOKsqLfhDOOKGCay6+iH64iAok=; b=fgOk3PG9W0TqpWjWJSH+2sTMvs0
+	LAV5pG5aeJY8C7HrhmXgoiQFVIY4YFelcvhe5x/0sDPKpPKJSRYJWneAI3aRbA4/
+	TAO3xmQcMXlNe93xjmXfgWLrKQtRvTXLixUnz1pfrvg5Of6rkK/2wAhpiJWpB0d1
+	jL8ceIN6D1zKOQQK7sNwzcso3gNAYl0We9EOsPK100zsjBI2YNx7bt+vOSv0sfS5
+	A26qvi5HQGRYwxL6CCjI4/66zXUCETmUZmLScpoxkIFUlUSOngaO43uh6hYzoZxK
+	A2YRKr6TTpUmiLfN4GTNrdRk2BiX1txEYxYrTW5vTDc7qxtN2xuFg/lZcnA==
+Received: from mail-dl1-f71.google.com (mail-dl1-f71.google.com [74.125.82.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmp7aabms-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <ath12k@lists.infradead.org>; Fri, 18 Dec 2026 06:59:09 +0000 (GMT)
-Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-1383723dfddso2010078c88.0
-        for <ath12k@lists.infradead.org>; Thu, 17 Dec 2026 22:59:09 -0800 (PST)
+	for <ath12k@lists.infradead.org>; Fri, 18 Dec 2026 06:59:02 +0000 (GMT)
+Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1b5fdc87860so1950463c88.0
+        for <ath12k@lists.infradead.org>; Thu, 17 Dec 2026 22:59:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797577148; x=1798181948; darn=lists.infradead.org;
+        d=oss.qualcomm.com; s=google; t=1797577141; x=1798181941; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=6Te0Qf4IisJAdsxwYIhWfgdbjZ3UorfT7YP3nSKG/z0=;
-        b=aBuyp3vA83k9j/a4N3WeCC0nhqXvjpZDZbNbOTBtAcdgx/nIrHfmDhXllhA31OBtzf
-         iiFuhpaovpMTP80jd55nhymjWxQMsvRzwnkyHc8ojGwO8LpDWAmMIn4KhLVj1zaR8fxw
-         JV8JE2AaVTlaul343TjwrIayWDxkaE3ZVrcXuMlVUazy/1US0iLvtRpS86oH2hmDrsFj
-         5APIg9+SwczwU91KZx6VJpC5wvcPrcR+DeoL1UJoNEaHe+cA4UhUxO9QRS69bU/l6rHv
-         u4vavO3UEyjfdeSSMadcxZUrT29NUGH/m27kHav49D+3POpJRUR9zMU8oWwyNaIuYMFo
-         0Ldg==
+        bh=vNFhBmeL2es4MBVK5ZOKsqLfhDOOKGCay6+iH64iAok=;
+        b=hkkODZDzW1heH185o2ziFOLweMc8JIKglFdzQTU4Iac82d/Kvsq6e3XpTrVWdrqqUq
+         VQhUTze382CKUpW3wRs9qRFsYunjP61IF51LGfyc6MxrQtcXF25pDwpegMnPMX5WukKC
+         7jxw/EIRWPPOLMS537tjM2aJmuCLyr8kUUp/46xBefmx9D4mu2MjJB6Z0utcjdpuN1Bd
+         XCeRIQn20rWVZPfT6j4+/WUxiGEJU8IqIEmEtl7PAiqeUy4Hwl/xdm1kcA5m16xpqXyh
+         cA9JDrgvPFYutUcXF268QewmwooXBgBggKO3ONEn6utEa8quLxN6QPC5fRaEj4k+VtV0
+         9fwQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797577148; x=1798181948;
+        d=1e100.net; s=20260707; t=1797577141; x=1798181941;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6Te0Qf4IisJAdsxwYIhWfgdbjZ3UorfT7YP3nSKG/z0=;
-        b=N18Bo8LvmubYdLEc6y3ARJ/iURY+71vkP/vs0pXMr+KTkQgdj8uTjyLLnaP6VCv7zt
-         yqXLkY6goEHVSreYsQBYXUVD/+7JviBkhaUr7NTfbdlXiGe41Y7g/FqJljYIsQEIRAxS
-         GC42M6yf20Xicttc1dmxhiBsizkmWzxCsCoqA8G6Q9SQ4vRPxezVa8as9MuRVUiVxjVT
-         sTgJ1Ya0ICKWdAiN1vVWwFGVwNWIushtxF/KDz2pzN52Grd3krvKCnfS3PMmpl0zFUX2
-         BZPbHijFyriB9RGnRWnLhJack0AmMtyV/RdSHY+ZMzXDOsY+zc0gmXYE0I5PuW7SpfpF
-         96nQ==
-X-Gm-Message-State: AB4q+uFhgyKgrfnMBvaIwkCtUhOwKWik3hwCDkKKbzrIXRNDJt3Ak4Xg
-	A2Y/oEC93+r7i1qoEWA+10NOAGXkNDzre4taYYWocAhfUwMMldfJjGiQVXyja/dME/KK9jxnedA
-	YEZlDl5cuYSnBHj6VUMM6lXt1+1myymJQTXqDcgHzW5FeSMT2cNYTNhT/ZTwE7oVv7i4HnRA6
-X-Gm-Gg: AZFdTZdxtjut56Z11+sJjYQcTNARs4UVIWRAhr0+nqV/9dSfwTAWfvEchsB8BI9PBGD
-	Z6rL+z7MVWtThsTkf7WlWlWALvJjPMN4hK3vgux+M5QFuC7KkxGEm5s/WT9iPD1wbTlXavsbUNd
-	KZM0Ywash09YzfhEawKJq6O4iL8ks7SqSz8vfAT6lAe4IC1IB1qm6HlKsaauUZR6DeRvdnlL0/x
-	GiB9ZdEZ3Z/mQWMZROZT3VArSsoasmROGYCWG3h+JXLMu6ZL/LSj5PECGcXLw9qfs8MPwJ6BTaC
-	ThOug3hUOfo3oTWWQ68kt/a0Set18Y0S5g8+5YefKy201PKKVPQXGkrvc7ZgrVFUDQ4IzVCdZ/O
-	hsVWKLxnfXgM7T51s4mWapZh97v70Kep1+PohWyPtw5vHxgchSJZ0zN06RhbAopG2HuzyvOfUXN
-	hrbIfRIBJXOOTcSRQbQfVXGTTYgKNZ9lMZlhzYcKCX8pxwA/ZOMRsMbAebpeqe1rGTLfEyD68yp
-	WeA8A==
-X-Received: by 2002:a05:7023:e58:20b0:1b7:fa12:62b1 with SMTP id a92af1059eb24-1bc09e4636dmr3874548c88.6.1797577148112;
-        Thu, 17 Dec 2026 22:59:08 -0800 (PST)
-X-Received: by 2002:a05:7023:e58:20b0:1b7:fa12:62b1 with SMTP id a92af1059eb24-1bc09e4636dmr3874522c88.6.1797577147565;
-        Thu, 17 Dec 2026 22:59:07 -0800 (PST)
+        bh=vNFhBmeL2es4MBVK5ZOKsqLfhDOOKGCay6+iH64iAok=;
+        b=17F4PCQ3KEUKQmuPIDCAb6FBdmoCLJjrnbsVwDrhBnrSdX7UYQ6V8il7BphXw5f3oX
+         IhnnT2Dn3KrZri4jgcNwQbQryKMsDaakQENCHaIu5g4w8hfZEbCA2S+n9uTZzVEgSVfD
+         qkwcRl/xOpeJwrY/3BoIIkrDO8sLszxfBdGgf7XIQfJ3wBgdHR/cbzlCDnP5uV12f0Yp
+         lQ5Y5aGb8KR2VI3Tzh5QEolXg3b1q6ZUNoXimmbNRZ9AEAqhcw3kiayZIMiqAgl5YaC7
+         PDPSI6TQsee2MqxHKW9yScKsQRNR2JqCqw6rUqhWT8QJirtexo7psH54HJCZpho+oYl3
+         lQHA==
+X-Gm-Message-State: AB4q+uHnCRCa+kKcD7QJHcQDzjr8/E84N9eSBYEkkT5nDRLPck/uOuL+
+	XjA1P3MMTFlSGlSPL4UcyraWR7nA1G0YhiPe9Buk/8SiYsIjwq4pGlXX/wxGkl5EgK484mA99it
+	m5HnYLy+n+ceuyzGeUaikcB40TQjF579Mscs0R5HME1mWoNjX2eVJNWJsqGHznQQarIvN8u2d
+X-Gm-Gg: AZFdTZcttLO2go7k+UHwASMOral+JhwInQjelVEZjBB9jF0UWHiW9WFEJOrWH5UEjQT
+	1lO7rslbbssebbZc4u/TKB0BM5HgiOG3Fqm0KKjZBGDrdwf8m3xvhQfUe77+RIDprbROq3YT3Tv
+	0/PFr/4NCBYofjJVGLrUozclAglAxjB19qxIVyWK9nbf2EPRaiAlmmrLuKAvoFizTEwddJwHI1i
+	elgFgOYOK6QFAo9U+hquwXRM6gzKcxc7gnHCsMrdzE9BxDUEIpVl0+jUDG25CdXDDMbeYIPtAFg
+	PMqqvqdp0uwF6wt4QyzPpytKunfJbEr2SYYGB3K3FnNwCFYagsn+4UwTx90L5ojsSCyQK7By4pP
+	TwtFc2pPWLzYtCWtvnI34adx6t6bCPdHYHccgNDf5hf8x+Lz+tRsqlUlCXBlhNYQiFRch8cK/ge
+	yq6UzPcwqaoDbKz9SE3AQc+SrSChwIbD35kFz+jiDCyUJc4wnTryp06zLzAz6+zeeQ7Stho9Y3R
+	ITi2w==
+X-Received: by 2002:a05:701a:cb85:20b0:1b5:c472:7e83 with SMTP id a92af1059eb24-1be986b0bd0mr1097616c88.11.1797577140866;
+        Thu, 17 Dec 2026 22:59:00 -0800 (PST)
+X-Received: by 2002:a05:701a:cb85:20b0:1b5:c472:7e83 with SMTP id a92af1059eb24-1be986b0bd0mr1097593c88.11.1797577140160;
+        Thu, 17 Dec 2026 22:59:00 -0800 (PST)
 Received: from hu-ppranees-blr.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841d8409sm22627279c88.12.2026.12.17.22.59.05
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841d8409sm22627279c88.12.2026.12.17.22.58.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 22:59:06 -0800 (PST)
+        Thu, 17 Dec 2026 22:58:59 -0800 (PST)
 From: P Praneesh <praneesh.p@oss.qualcomm.com>
 To: ath12k@lists.infradead.org
 Cc: linux-wireless@vger.kernel.org, praneesh.p@oss.qualcomm.com
-Subject: [PATCH ath-next 9/9] wifi: ath12k: allocate DP hardware-group storage in common code
-Date: Fri, 18 Dec 2026 12:28:20 +0530
-Message-ID: <20261218065820.2192534-10-praneesh.p@oss.qualcomm.com>
+Subject: [PATCH ath-next 6/9] wifi: ath12k: move DP device setup and teardown to arch ops
+Date: Fri, 18 Dec 2026 12:28:17 +0530
+Message-ID: <20261218065820.2192534-7-praneesh.p@oss.qualcomm.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261218065820.2192534-1-praneesh.p@oss.qualcomm.com>
 References: <20261218065820.2192534-1-praneesh.p@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-ORIG-GUID: c6zkWDk3e54wA-I0zTC4aUQGL4thdhf6
-X-Authority-Analysis: v=2.4 cv=EuNHPicA c=1 sm=1 tr=0 ts=6b24d9bd cx=c_pps
- a=kVLUcbK0zfr7ocalXnG1qA==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+X-Authority-Analysis: v=2.4 cv=feo4WEQF c=1 sm=1 tr=0 ts=6b24d9b6 cx=c_pps
+ a=JYo30EpNSr/tUYqK9jHPoA==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22 a=EUspDBNiAAAA:8
- a=W9KJuuIsif3T41Ir3Z4A:9 a=vr4QvYf-bLy2KjpDp97w:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAyNyBTYWx0ZWRfX/XfBlPR9Nyqb
- cPhiv5CHWnSwPFe6vh95NZ9R2QpImIX6WQAjK7DH7iD92CVRik3zdKf+d2CAtkhsSqeuAya4Tgq
- Yu8ay1BBqf/4WpyS+15NqkjHa9Kul+6Il0AlU+negC2/1KZLAFo29rFY4CllO4i23gOudL2+cCq
- 5O2vLyNgndOx7nGqAna1SHup84MkD7N8MrjJc6gnughTjYIPLyiuAnyBN2vn/TUAsL5SgZHZ2qz
- 2uO8dhe57/Pu+qOtO6rUUDI74wfzayg1hOkz+QMmFRM9lSgFWjHbvaJVZd1vX3PjTeJ49IV9/B9
- AIvd4p9NwL/FJhmp1yE+8t0Tyit5oXKtl6wHHyOx+N3+BGxojJGwXmwI23LT2rFaVCQ24exVmU1
- ax/hPuWc4QTCE5BhrWKHE9J3NvTUxnz/Z3RCEup6x7TViRQ+pcxRzXUYnySOrqQFjNgfljlOe8A
- T5D1kjUZPk51bLhaA5Q==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAyNyBTYWx0ZWRfXzraDmptDz4kQ
- Ysr4EBwQFJMsSf1Fsu4hSncmVmveAQ4vrBflriUvujfoSoH9iLzqKivUJ131gU1IqlDihjpX+Kp
- oZTiGEbxO+cD4vONVV/M+Ou+fGiDHSA=
-X-Proofpoint-GUID: c6zkWDk3e54wA-I0zTC4aUQGL4thdhf6
+ a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22 a=EUspDBNiAAAA:8
+ a=UNwM_zI7qITL8LP3JG0A:9 a=Fk4IpSoW4aLDllm1B1p-:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAyNyBTYWx0ZWRfX4LIYkW1zDEQe
+ lqnN4rre3svX2SK1ZMmguYbhMWeNFFH0VReX/7z2FcEtGYG0FbdYmxfwpmyA6Gbe9TF69yHeLhu
+ RVFmSnmmHHHp7LJdumT3aqIKnfrDxBs=
+X-Proofpoint-GUID: 5M9RZFHcFKhrkpi2yHqnyQfL3uNCbsWF
+X-Proofpoint-ORIG-GUID: 5M9RZFHcFKhrkpi2yHqnyQfL3uNCbsWF
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAyNyBTYWx0ZWRfX4g5gLyXszpw3
+ KVKv9ztyWifAJ9PZJ1GJlvSR5fCf3T/qjqCfNKanp8AKOxB7lnLE3Jmu0ffXNYoqJpMmdRBlcmm
+ M35w3/YpDPKm7rK9i6ocCddq14rUEajHBA+wj25vNHijYRGsbGmkhel5t8YSjSXAqOopK+9GgfZ
+ +8fsZDtZ0fGPgT/rQEDCUslg+R/SVeGSFbcw4xItivspVn9oKJP+ZBJDCQ/aiQ8AEuvCdSm9Q0Z
+ Y6pIZ28LWieqn0UG4TnNfkD+Mqb2jw71a/1x3Zj/Z6yA4fYf+JHYCcVf+lWXENxSDWavvW6jOJg
+ 5+VhR22Wlc8nB9IOra9XTayO17W4V3Gi6ayHYPB3VE1W+qODMj98ajEJiS0mKBiD0zg+eh8Hkxe
+ QRFSoFp7Uiu5IX4yzkgwGP6xwmdZVoU0ZkE8/1aBUXuX+VxL+yMxOvgkNJK/O6DECJHLgFEb3sX
+ lEYMlYrDJ1/E/FbFCrw==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-18_01,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 spamscore=0 adultscore=0 phishscore=0 clxscore=1015
- lowpriorityscore=0 suspectscore=0 malwarescore=0 bulkscore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180027
+ suspectscore=0 clxscore=1015 spamscore=0 bulkscore=0 adultscore=0
+ lowpriorityscore=0 impostorscore=0 priorityscore=1501 malwarescore=0
+ phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612180027
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_225921_753269_1C944842 
-X-CRM114-Status: GOOD (  18.87  )
+X-CRM114-CacheID: sfid-20261217_225917_716988_9A016D3D 
+X-CRM114-Status: GOOD (  17.60  )
 X-Spam-Score: -2.8 (--)
 X-BeenThere: ath12k@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -150,213 +151,1088 @@ X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Embedding DP group state in the hardware group fixes its size for all
-generations. Wi-Fi 8 needs additional private state, which the embedded
-structure cannot accommodate.
+Common device setup and cleanup directly manage Wi-Fi 7 rings and
+tables. Other hardware generations need different resources and setup
+sequences.
 
-Let each architecture report its private DP hardware-group storage size
-through an optional callback. Allocate the common structure and private
-storage together in common code, and free the allocation through its
-hardware-group owner. Without the callback, allocate only the common
-storage, as required by Wi-Fi 7. Give DP instances a direct pointer to
-the shared group state and keep its lifetime tied to the hardware group.
+Move Wi-Fi 7 resource management behind architecture operations.
+Keep peer tracking and pending REO commands in common code, and release
+architecture resources before common state.
+Keep REO command-list initialization and cleanup in paired common helpers.
 
-Release referenced resources during architecture teardown before freeing
-the group allocation.
+Remove the stale export TODO now that the DP allocation helper and its
+caller are linked into the Wi-Fi 7 module.
+
+Keep RX ring setup and cleanup together in the Wi-Fi 7 device lifecycle.
+Preserve TX status allocation failure cleanup when moving these resources,
+and retain idle-ring release if link descriptor setup fails.
 
 Tested-on: QCN9274 hw2.0 PCI WLAN.WBE.1.6-01243-QCAHKSWPL_SILICONZ-1
 Tested-on: WCN7850 hw2.0 PCI WLAN.HMT.1.1.c7-00108-QCAHMTSWPL_V1.0_V2.0_SILICONZ_UPSTREAM-3
 
 Signed-off-by: P Praneesh <praneesh.p@oss.qualcomm.com>
 ---
- drivers/net/wireless/ath/ath12k/core.c        |  7 +++++
- drivers/net/wireless/ath/ath12k/core.h        |  5 +---
- drivers/net/wireless/ath/ath12k/dp.c          | 28 +++++++++++++++++--
- drivers/net/wireless/ath/ath12k/dp.h          |  7 +++++
- drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c |  8 +++---
- 5 files changed, 45 insertions(+), 10 deletions(-)
+ drivers/net/wireless/ath/ath12k/core.c     |  18 +-
+ drivers/net/wireless/ath/ath12k/dp.c       | 221 ++++------------
+ drivers/net/wireless/ath/ath12k/dp.h       |  15 ++
+ drivers/net/wireless/ath/ath12k/dp_rx.c    |  80 ++----
+ drivers/net/wireless/ath/ath12k/dp_rx.h    |   7 +-
+ drivers/net/wireless/ath/ath12k/hal.c      |   1 +
+ drivers/net/wireless/ath/ath12k/wifi7/dp.c | 290 ++++++++++++++++++++-
+ 7 files changed, 384 insertions(+), 248 deletions(-)
 
 diff --git a/drivers/net/wireless/ath/ath12k/core.c b/drivers/net/wireless/ath/ath12k/core.c
-index 7546d7de5b1a..c2efe535e44b 100644
+index 26ebbfb3f7ed..7196d0fae308 100644
 --- a/drivers/net/wireless/ath/ath12k/core.c
 +++ b/drivers/net/wireless/ath/ath12k/core.c
-@@ -1937,6 +1937,12 @@ static struct ath12k_hw_group *ath12k_core_hw_group_alloc(struct ath12k_base *ab
- 	if (!ag)
- 		return NULL;
+@@ -725,7 +725,6 @@ static void ath12k_core_stop(struct ath12k_base *ab)
  
-+	ag->dp_hw_grp = ath12k_dp_hw_group_alloc(ath12k_ab_to_dp(ab));
-+	if (!ag->dp_hw_grp) {
-+		kfree(ag);
-+		return NULL;
-+	}
-+
- 	ag->id = count;
- 	list_add(&ag->list, &ath12k_hw_group_list);
- 	mutex_init(&ag->mutex);
-@@ -1962,6 +1968,7 @@ static void ath12k_core_hw_group_free(struct ath12k_hw_group *ag)
+ 	ath12k_acpi_stop(ab);
  
- 	ath12k_core_free_wsi_info(ag);
- 	list_del(&ag->list);
-+	ath12k_dp_hw_group_free(ag->dp_hw_grp);
- 	kfree(ag);
+-	ath12k_dp_rx_pdev_reo_cleanup(ab);
+ 	ath12k_hif_stop(ab);
+ 	ath12k_wmi_detach(ab);
+ 	ath12k_dp_cmn_device_deinit(ath12k_ab_to_dp(ab));
+@@ -974,23 +973,17 @@ static int ath12k_core_start(struct ath12k_base *ab)
  
- 	mutex_unlock(&ath12k_hw_group_mutex);
-diff --git a/drivers/net/wireless/ath/ath12k/core.h b/drivers/net/wireless/ath/ath12k/core.h
-index 172a02dd24e1..df428954e4d6 100644
---- a/drivers/net/wireless/ath/ath12k/core.h
-+++ b/drivers/net/wireless/ath/ath12k/core.h
-@@ -925,10 +925,7 @@ struct ath12k_hw_link {
-  * wiphy, protected with struct ath12k_hw_group::mutex.
-  */
- struct ath12k_hw_group {
--	/* Keep dp_hw_grp as the first member to allow efficient
--	 * usage of cache lines for DP fields
--	 */
--	struct ath12k_dp_hw_group dp_hw_grp;
-+	struct ath12k_dp_hw_group *dp_hw_grp;
- 	struct ath12k_hw_link hw_links[ATH12K_GROUP_MAX_RADIO];
- 	struct list_head list;
- 	u8 id;
+ 	ath12k_hal_cc_config(ab);
+ 
+-	ret = ath12k_dp_rx_pdev_reo_setup(ab);
+-	if (ret) {
+-		ath12k_err(ab, "failed to initialize reo destination rings: %d\n", ret);
+-		goto err_hif_stop;
+-	}
+-
+ 	ret = ath12k_wmi_cmd_init(ab);
+ 	if (ret) {
+ 		ath12k_err(ab, "failed to send wmi init cmd: %d\n", ret);
+-		goto err_reo_cleanup;
++		goto err_hif_stop;
+ 	}
+ 
+ 	ret = ath12k_wmi_wait_for_unified_ready(ab);
+ 	if (ret) {
+ 		ath12k_err(ab, "failed to receive wmi unified ready event: %d\n",
+ 			   ret);
+-		goto err_reo_cleanup;
++		goto err_hif_stop;
+ 	}
+ 
+ 	/* put hardware to DBS mode */
+@@ -998,7 +991,7 @@ static int ath12k_core_start(struct ath12k_base *ab)
+ 		ret = ath12k_wmi_set_hw_mode(ab, WMI_HOST_HW_MODE_DBS);
+ 		if (ret) {
+ 			ath12k_err(ab, "failed to send dbs mode: %d\n", ret);
+-			goto err_reo_cleanup;
++			goto err_hif_stop;
+ 		}
+ 	}
+ 
+@@ -1006,7 +999,7 @@ static int ath12k_core_start(struct ath12k_base *ab)
+ 	if (ret) {
+ 		ath12k_err(ab, "failed to send htt version request message: %d\n",
+ 			   ret);
+-		goto err_reo_cleanup;
++		goto err_hif_stop;
+ 	}
+ 
+ 	ath12k_acpi_set_dsm_func(ab);
+@@ -1016,8 +1009,6 @@ static int ath12k_core_start(struct ath12k_base *ab)
+ 
+ 	return 0;
+ 
+-err_reo_cleanup:
+-	ath12k_dp_rx_pdev_reo_cleanup(ab);
+ err_hif_stop:
+ 	ath12k_hif_stop(ab);
+ err_wmi_detach:
+@@ -1498,7 +1489,6 @@ static int ath12k_core_reconfigure_on_crash(struct ath12k_base *ab)
+ 	ath12k_dp_pdev_free(ab);
+ 	ath12k_ce_cleanup_pipes(ab);
+ 	ath12k_wmi_detach(ab);
+-	ath12k_dp_rx_pdev_reo_cleanup(ab);
+ 	mutex_unlock(&ab->core_lock);
+ 
+ 	ath12k_dp_cmn_device_deinit(ath12k_ab_to_dp(ab));
 diff --git a/drivers/net/wireless/ath/ath12k/dp.c b/drivers/net/wireless/ath/ath12k/dp.c
-index 7d043366877b..9b7bfc8857c0 100644
+index 25f6362f06dd..c2b15e682e9a 100644
 --- a/drivers/net/wireless/ath/ath12k/dp.c
 +++ b/drivers/net/wireless/ath/ath12k/dp.c
-@@ -4,6 +4,7 @@
-  * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-  */
+@@ -17,6 +17,16 @@ enum ath12k_dp_desc_type {
+ 	ATH12K_DP_RX_DESC,
+ };
  
-+#include <linux/overflow.h>
- #include "core.h"
- #include "dp_tx.h"
- #include "hif.h"
-@@ -22,6 +23,27 @@ void ath12k_dp_arch_device_deinit(struct ath12k_dp *dp)
- 	dp->ops->device_deinit(dp);
- }
- 
-+size_t ath12k_dp_arch_get_hw_grp_priv_size(struct ath12k_dp *dp)
++int ath12k_dp_arch_device_init(struct ath12k_dp *dp)
 +{
-+	if (!dp->ops->get_hw_grp_priv_size)
-+		return 0;
-+
-+	return dp->ops->get_hw_grp_priv_size();
++	return dp->ops->device_init(dp);
 +}
 +
-+struct ath12k_dp_hw_group *ath12k_dp_hw_group_alloc(struct ath12k_dp *dp)
++void ath12k_dp_arch_device_deinit(struct ath12k_dp *dp)
 +{
-+	size_t priv_size = ath12k_dp_arch_get_hw_grp_priv_size(dp);
-+
-+	return kzalloc(size_add(sizeof(struct ath12k_dp_hw_group), priv_size),
-+		       GFP_KERNEL);
++	dp->ops->device_deinit(dp);
 +}
 +
-+void ath12k_dp_hw_group_free(struct ath12k_dp_hw_group *dp_hw_grp)
-+{
-+	kfree(dp_hw_grp);
-+}
+ void ath12k_dp_peer_cleanup(struct ath12k *ar, int vdev_id, const u8 *addr)
+ {
+ 	struct ath12k_base *ab = ar->ab;
+@@ -112,6 +122,7 @@ void ath12k_dp_srng_cleanup(struct ath12k_base *ab, struct dp_srng *ring)
+ 
+ 	ring->vaddr_unaligned = NULL;
+ }
++EXPORT_SYMBOL(ath12k_dp_srng_cleanup);
+ 
+ static int ath12k_dp_srng_find_ring_in_mask(int ring_num, const u8 *grp_mask)
+ {
+@@ -340,6 +351,7 @@ int ath12k_dp_srng_setup(struct ath12k_base *ab, struct dp_srng *ring,
+ 	ath12k_dp_srng_cleanup(ab, ring);
+ 	return ret;
+ }
++EXPORT_SYMBOL(ath12k_dp_srng_setup);
+ 
+ static int ath12k_dp_tx_get_bank_profile(struct ath12k_base *ab,
+ 					 struct ath12k_link_vif *arvif,
+@@ -400,15 +412,16 @@ void ath12k_dp_tx_put_bank_profile(struct ath12k_dp *dp, u8 bank_id)
+ 	spin_unlock_bh(&dp->tx_bank_lock);
+ }
+ 
+-static void ath12k_dp_deinit_bank_profiles(struct ath12k_base *ab)
++void ath12k_dp_deinit_bank_profiles(struct ath12k_base *ab)
+ {
+ 	struct ath12k_dp *dp = ath12k_ab_to_dp(ab);
+ 
+ 	kfree(dp->bank_profiles);
+ 	dp->bank_profiles = NULL;
+ }
++EXPORT_SYMBOL(ath12k_dp_deinit_bank_profiles);
+ 
+-static int ath12k_dp_init_bank_profiles(struct ath12k_base *ab)
++int ath12k_dp_init_bank_profiles(struct ath12k_base *ab)
+ {
+ 	struct ath12k_dp *dp = ath12k_ab_to_dp(ab);
+ 	u32 num_tcl_banks = ab->hw_params->num_tcl_banks;
+@@ -429,31 +442,25 @@ static int ath12k_dp_init_bank_profiles(struct ath12k_base *ab)
+ 
+ 	return 0;
+ }
++EXPORT_SYMBOL(ath12k_dp_init_bank_profiles);
+ 
+-static void ath12k_dp_srng_common_cleanup(struct ath12k_base *ab)
++void ath12k_dp_srng_common_cleanup(struct ath12k_base *ab)
+ {
+ 	struct ath12k_dp *dp = ath12k_ab_to_dp(ab);
+-	int i;
+ 
+ 	ath12k_dp_srng_cleanup(ab, &dp->reo_status_ring);
+ 	ath12k_dp_srng_cleanup(ab, &dp->reo_cmd_ring);
+ 	ath12k_dp_srng_cleanup(ab, &dp->reo_except_ring);
+-	ath12k_dp_srng_cleanup(ab, &dp->rx_rel_ring);
+ 	ath12k_dp_srng_cleanup(ab, &dp->reo_reinject_ring);
+-	for (i = 0; i < ab->hw_params->max_tx_ring; i++) {
+-		ath12k_dp_srng_cleanup(ab, &dp->tx_ring[i].tcl_comp_ring);
+-		ath12k_dp_srng_cleanup(ab, &dp->tx_ring[i].tcl_data_ring);
+-	}
+ 	ath12k_dp_srng_cleanup(ab, &dp->wbm_desc_rel_ring);
+ }
++EXPORT_SYMBOL(ath12k_dp_srng_common_cleanup);
+ 
+-static int ath12k_dp_srng_common_setup(struct ath12k_base *ab)
++int ath12k_dp_srng_common_setup(struct ath12k_base *ab)
+ {
+-	const struct ath12k_dp_profile_params *dp_params = &ab->profile_param->dp_params;
+-	const struct ath12k_hal_tcl_to_comp_rbm_map *map;
+ 	struct ath12k_dp *dp = ath12k_ab_to_dp(ab);
+ 	struct hal_srng *srng;
+-	int i, ret, tx_comp_ring_num;
++	int ret;
+ 
+ 	ret = ath12k_dp_srng_setup(ab, &dp->wbm_desc_rel_ring,
+ 				   HAL_SW2WBM_RELEASE, 0, 0,
+@@ -464,29 +471,6 @@ static int ath12k_dp_srng_common_setup(struct ath12k_base *ab)
+ 		goto err;
+ 	}
+ 
+-	for (i = 0; i < ab->hw_params->max_tx_ring; i++) {
+-		map = ab->hal.tcl_to_comp_rbm_map;
+-		tx_comp_ring_num = map[i].comp_ring_num;
+-
+-		ret = ath12k_dp_srng_setup(ab, &dp->tx_ring[i].tcl_data_ring,
+-					   HAL_TCL_DATA, i, 0,
+-					   DP_TCL_DATA_RING_SIZE);
+-		if (ret) {
+-			ath12k_warn(ab, "failed to set up tcl_data ring (%d) :%d\n",
+-				    i, ret);
+-			goto err;
+-		}
+-
+-		ret = ath12k_dp_srng_setup(ab, &dp->tx_ring[i].tcl_comp_ring,
+-					   HAL_WBM2SW_RELEASE, tx_comp_ring_num, 0,
+-					   ath12k_dp_tx_comp_ring_size(dp_params));
+-		if (ret) {
+-			ath12k_warn(ab, "failed to set up tcl_comp ring (%d) :%d\n",
+-				    tx_comp_ring_num, ret);
+-			goto err;
+-		}
+-	}
+-
+ 	ret = ath12k_dp_srng_setup(ab, &dp->reo_reinject_ring, HAL_REO_REINJECT,
+ 				   0, 0, DP_REO_REINJECT_RING_SIZE);
+ 	if (ret) {
+@@ -495,14 +479,6 @@ static int ath12k_dp_srng_common_setup(struct ath12k_base *ab)
+ 		goto err;
+ 	}
+ 
+-	ret = ath12k_dp_srng_setup(ab, &dp->rx_rel_ring, HAL_WBM2SW_RELEASE,
+-				   HAL_WBM2SW_REL_ERR_RING_NUM, 0,
+-				   ath12k_dp_rx_release_ring_size(dp_params));
+-	if (ret) {
+-		ath12k_warn(ab, "failed to set up rx_rel ring :%d\n", ret);
+-		goto err;
+-	}
+-
+ 	ret = ath12k_dp_srng_setup(ab, &dp->reo_except_ring, HAL_REO_EXCEPTION,
+ 				   0, 0, DP_REO_EXCEPTION_RING_SIZE);
+ 	if (ret) {
+@@ -537,6 +513,7 @@ static int ath12k_dp_srng_common_setup(struct ath12k_base *ab)
+ 
+ 	return ret;
+ }
++EXPORT_SYMBOL(ath12k_dp_srng_common_setup);
+ 
+ static void ath12k_dp_scatter_idle_link_desc_cleanup(struct ath12k_base *ab)
+ {
+@@ -695,15 +672,17 @@ void ath12k_dp_link_desc_cleanup(struct ath12k_base *ab,
+ 
+ 	ath12k_dp_scatter_idle_link_desc_cleanup(ab);
+ }
++EXPORT_SYMBOL(ath12k_dp_link_desc_cleanup);
+ 
+-static void ath12k_wbm_idle_ring_cleanup(struct ath12k_base *ab)
++void ath12k_wbm_idle_ring_cleanup(struct ath12k_base *ab)
+ {
+ 	struct ath12k_dp *dp = ath12k_ab_to_dp(ab);
+ 
+ 	ath12k_dp_srng_cleanup(ab, &dp->wbm_idle_ring);
+ }
++EXPORT_SYMBOL(ath12k_wbm_idle_ring_cleanup);
+ 
+-static int ath12k_wbm_idle_ring_setup(struct ath12k_base *ab, u32 *n_link_desc)
++int ath12k_wbm_idle_ring_setup(struct ath12k_base *ab, u32 *n_link_desc)
+ {
+ 	struct ath12k_dp *dp = ath12k_ab_to_dp(ab);
+ 	u32 n_mpdu_link_desc, n_mpdu_queue_desc;
+@@ -738,6 +717,7 @@ static int ath12k_wbm_idle_ring_setup(struct ath12k_base *ab, u32 *n_link_desc)
+ 	}
+ 	return ret;
+ }
++EXPORT_SYMBOL(ath12k_wbm_idle_ring_setup);
+ 
+ int ath12k_dp_link_desc_setup(struct ath12k_base *ab,
+ 			      struct dp_link_desc_bank *link_desc_banks,
+@@ -827,6 +807,7 @@ int ath12k_dp_link_desc_setup(struct ath12k_base *ab,
+ 
+ 	return ret;
+ }
++EXPORT_SYMBOL(ath12k_dp_link_desc_setup);
+ 
+ void ath12k_dp_pdev_free(struct ath12k_base *ab)
+ {
+@@ -976,7 +957,7 @@ void ath12k_dp_vdev_tx_attach(struct ath12k *ar, struct ath12k_link_vif *arvif)
+ 	}
+ }
+ 
+-static void ath12k_dp_cc_cleanup(struct ath12k_base *ab)
++void ath12k_dp_cc_cleanup(struct ath12k_base *ab)
+ {
+ 	const struct ath12k_dp_profile_params *dp_params = &ab->profile_param->dp_params;
+ 	u32 pool_id, tx_spt_page, tx_spt_pages_per_pool, num_rx_spt_pages;
+@@ -1105,8 +1086,9 @@ static void ath12k_dp_cc_cleanup(struct ath12k_base *ab)
+ 	kfree(dp->spt_info);
+ 	dp->spt_info = NULL;
+ }
++EXPORT_SYMBOL(ath12k_dp_cc_cleanup);
+ 
+-static void ath12k_dp_reoq_lut_cleanup(struct ath12k_base *ab)
++void ath12k_dp_reoq_lut_cleanup(struct ath12k_base *ab)
+ {
+ 	struct ath12k_dp *dp = ath12k_ab_to_dp(ab);
+ 
+@@ -1127,17 +1109,7 @@ static void ath12k_dp_reoq_lut_cleanup(struct ath12k_base *ab)
+ 		dp->ml_reoq_lut.vaddr_unaligned = NULL;
+ 	}
+ }
+-
+-static void ath12k_dp_tx_status_free(struct ath12k_dp *dp)
+-{
+-	struct ath12k_base *ab = dp->ab;
+-	int i;
+-
+-	for (i = 0; i < ab->hw_params->max_tx_ring; i++) {
+-		kfree(dp->tx_ring[i].tx_status);
+-		dp->tx_ring[i].tx_status = NULL;
+-	}
+-}
++EXPORT_SYMBOL(ath12k_dp_reoq_lut_cleanup);
+ 
+ static void ath12k_dp_cleanup(struct ath12k_base *ab)
+ {
+@@ -1148,20 +1120,7 @@ static void ath12k_dp_cleanup(struct ath12k_base *ab)
+ 	if (!dp->ab)
+ 		return;
+ 
+-	ath12k_dp_link_desc_cleanup(ab, dp->link_desc_banks);
+-	ath12k_wbm_idle_ring_cleanup(ab);
+-
+-	ath12k_dp_cc_cleanup(ab);
+-	ath12k_dp_reoq_lut_cleanup(ab);
+-	ath12k_dp_deinit_bank_profiles(ab);
+-	ath12k_dp_srng_common_cleanup(ab);
+-
+ 	ath12k_dp_rx_reo_cmd_list_cleanup(ab);
+-
+-	ath12k_dp_tx_status_free(dp);
+-
+-	ath12k_dp_rx_free(ab);
+-	/* Deinit any SOC level resource */
+ }
+ 
+ static u32 ath12k_dp_cc_cookie_gen(u16 ppt_idx, u16 spt_idx)
+@@ -1388,7 +1347,7 @@ static u32 ath12k_dp_get_num_spt_pages(struct ath12k_base *ab)
+ 	       ath12k_dp_num_tx_spt_pages(dp_params);
+ }
+ 
+-static int ath12k_dp_cc_init(struct ath12k_base *ab)
++int ath12k_dp_cc_init(struct ath12k_base *ab)
+ {
+ 	struct ath12k_dp *dp = ath12k_ab_to_dp(ab);
+ 	int i, ret = 0;
+@@ -1457,6 +1416,7 @@ static int ath12k_dp_cc_init(struct ath12k_base *ab)
+ 	ath12k_dp_cc_cleanup(ab);
+ 	return ret;
+ }
++EXPORT_SYMBOL(ath12k_dp_cc_init);
+ 
+ static int ath12k_dp_alloc_reoq_lut(struct ath12k_base *ab,
+ 				    struct ath12k_reo_q_addr_lut *lut)
+@@ -1474,7 +1434,7 @@ static int ath12k_dp_alloc_reoq_lut(struct ath12k_base *ab,
+ 	return 0;
+ }
+ 
+-static int ath12k_dp_reoq_lut_setup(struct ath12k_base *ab)
++int ath12k_dp_reoq_lut_setup(struct ath12k_base *ab)
+ {
+ 	struct ath12k_dp *dp = ath12k_ab_to_dp(ab);
+ 	int ret;
+@@ -1511,33 +1471,22 @@ static int ath12k_dp_reoq_lut_setup(struct ath12k_base *ab)
+ 
+ 	return 0;
+ }
++EXPORT_SYMBOL(ath12k_dp_reoq_lut_setup);
+ 
+ static int ath12k_dp_setup(struct ath12k_base *ab)
+ {
+-	const struct ath12k_dp_profile_params *dp_params;
+ 	struct ath12k_dp *dp;
+-	struct hal_srng *srng = NULL;
+-	size_t size = 0;
+-	u32 n_link_desc = 0;
+ 	int ret;
+-	int i;
+ 
+ 	dp = ath12k_ab_to_dp(ab);
+ 	dp->ab = ab;
+-	dp_params = &ab->profile_param->dp_params;
+-
+-	INIT_LIST_HEAD(&dp->reo_cmd_list);
+-	INIT_LIST_HEAD(&dp->reo_cmd_cache_flush_list);
+-	INIT_LIST_HEAD(&dp->reo_cmd_update_rx_queue_list);
+-	spin_lock_init(&dp->reo_cmd_lock);
+-	spin_lock_init(&dp->reo_rxq_flush_lock);
+ 
+ 	spin_lock_init(&dp->dp_lock);
+ 	INIT_LIST_HEAD(&dp->peers);
+ 
+-	mutex_init(&dp->link_peer_rhash_tbl_lock);
++	ath12k_dp_rx_reo_cmd_list_setup(ab);
+ 
+-	dp->reo_cmd_cache_flush_count = 0;
++	mutex_init(&dp->link_peer_rhash_tbl_lock);
+ 
+ 	ret = ath12k_dp_link_peer_rhash_tbl_init(dp);
+ 	if (ret) {
+@@ -1545,99 +1494,12 @@ static int ath12k_dp_setup(struct ath12k_base *ab)
+ 		return ret;
+ 	}
+ 
+-	ret = ath12k_wbm_idle_ring_setup(ab, &n_link_desc);
+-	if (ret) {
+-		ath12k_warn(ab, "failed to setup wbm_idle_ring: %d\n", ret);
+-		goto rhash_destroy;
+-	}
+-
+-	srng = &ab->hal.srng_list[dp->wbm_idle_ring.ring_id];
+-
+-	ret = ath12k_dp_link_desc_setup(ab, dp->link_desc_banks,
+-					srng, n_link_desc);
+-	if (ret) {
+-		ath12k_warn(ab, "failed to setup link desc: %d\n", ret);
+-		goto fail_wbm_idle_ring_cleanup;
+-	}
+-
+-	ret = ath12k_dp_cc_init(ab);
+-
+-	if (ret) {
+-		ath12k_warn(ab, "failed to setup cookie converter %d\n", ret);
+-		goto fail_link_desc_cleanup;
+-	}
+-	ret = ath12k_dp_init_bank_profiles(ab);
+-	if (ret) {
+-		ath12k_warn(ab, "failed to setup bank profiles %d\n", ret);
+-		goto fail_hw_cc_cleanup;
+-	}
+-
+-	ret = ath12k_dp_srng_common_setup(ab);
+-	if (ret)
+-		goto fail_dp_bank_profiles_cleanup;
+-
+-	size = ab->hal.hal_wbm_release_ring_tx_size *
+-	       ath12k_dp_tx_comp_ring_size(dp_params);
+-
+-	ret = ath12k_dp_reoq_lut_setup(ab);
+-	if (ret) {
+-		ath12k_warn(ab, "failed to setup reoq table %d\n", ret);
+-		goto fail_cmn_srng_cleanup;
+-	}
+-
+-	for (i = 0; i < ab->hw_params->max_tx_ring; i++) {
+-		dp->tx_ring[i].tcl_data_ring_id = i;
+-
+-		dp->tx_ring[i].tx_status_head = 0;
+-		dp->tx_ring[i].tx_status_tail =
+-			ath12k_dp_tx_comp_ring_size(dp_params) - 1;
+-		dp->tx_ring[i].tx_status = kmalloc(size, GFP_KERNEL);
+-		if (!dp->tx_ring[i].tx_status) {
+-			ret = -ENOMEM;
+-			goto fail_tx_status_free;
+-		}
+-	}
+-
+-	for (i = 0; i < ab->hal.hal_params->dscp_tid_map_tbl_max_entries; i++)
+-		ath12k_hal_tx_set_dscp_tid_map(ab, i);
+-
+-	ret = ath12k_dp_rx_alloc(ab);
+-	if (ret)
+-		goto fail_dp_rx_free;
+-
+-	/* Init any SOC level resource for DP */
+-
+-	return 0;
+-
+-fail_dp_rx_free:
+-	ath12k_dp_rx_free(ab);
+-
+-fail_tx_status_free:
+-	ath12k_dp_tx_status_free(dp);
+-	ath12k_dp_reoq_lut_addr_reset(dp);
+-	ath12k_dp_reoq_lut_cleanup(ab);
+-
+-fail_cmn_srng_cleanup:
+-	ath12k_dp_srng_common_cleanup(ab);
+-
+-fail_dp_bank_profiles_cleanup:
+-	ath12k_dp_deinit_bank_profiles(ab);
+-
+-fail_hw_cc_cleanup:
+-	ath12k_dp_cc_cleanup(ab);
+-
+-fail_link_desc_cleanup:
+-	ath12k_dp_link_desc_cleanup(ab, dp->link_desc_banks);
+-fail_wbm_idle_ring_cleanup:
+-	ath12k_wbm_idle_ring_cleanup(ab);
+-rhash_destroy:
+-	ath12k_dp_link_peer_rhash_tbl_destroy(dp);
+-
+ 	return ret;
+ }
+ 
+ void ath12k_dp_cmn_device_deinit(struct ath12k_dp *dp)
+ {
++	ath12k_dp_arch_device_deinit(dp);
+ 	ath12k_dp_cleanup(dp->ab);
+ }
+ 
+@@ -1649,6 +1511,12 @@ int ath12k_dp_cmn_device_init(struct ath12k_dp *dp)
+ 	if (ret)
+ 		return ret;
+ 
++	ret = ath12k_dp_arch_device_init(dp);
++	if (ret) {
++		ath12k_dp_cleanup(dp->ab);
++		return ret;
++	}
 +
- int ath12k_dp_arch_rx_htt_setup(struct ath12k_dp *dp)
- {
- 	return dp->ops->rx_htt_setup(dp);
-@@ -1510,13 +1532,14 @@ int ath12k_dp_cmn_device_init(struct ath12k_dp *dp)
- void ath12k_dp_cmn_hw_group_unassign(struct ath12k_dp *dp,
- 				     struct ath12k_hw_group *ag)
- {
--	struct ath12k_dp_hw_group *dp_hw_grp = &ag->dp_hw_grp;
-+	struct ath12k_dp_hw_group *dp_hw_grp = ag->dp_hw_grp;
- 
- 	lockdep_assert_held(&ag->mutex);
- 
- 	dp_hw_grp->dp[dp->device_id] = NULL;
- 
- 	dp->ag = NULL;
-+	dp->dp_hw_grp = NULL;
- 	dp->device_id = ATH12K_INVALID_DEVICE_ID;
+ 	return 0;
  }
  
-@@ -1524,11 +1547,12 @@ void ath12k_dp_cmn_hw_group_assign(struct ath12k_dp *dp,
- 				   struct ath12k_hw_group *ag)
- {
- 	struct ath12k_base *ab = dp->ab;
--	struct ath12k_dp_hw_group *dp_hw_grp = &ag->dp_hw_grp;
-+	struct ath12k_dp_hw_group *dp_hw_grp = ag->dp_hw_grp;
- 
- 	dp->ag = ag;
- 	dp->device_id = ab->device_id;
- 	dp_hw_grp->dp[dp->device_id] = dp;
-+	dp->dp_hw_grp = dp_hw_grp;
+@@ -1686,3 +1554,4 @@ void ath12k_dp_reoq_lut_addr_reset(struct ath12k_dp *dp)
+ 	if (dp->ml_reoq_lut.vaddr_unaligned)
+ 		ath12k_hal_write_ml_reoq_lut_addr(ab, 0);
  }
- 
- void ath12k_dp_reoq_lut_addr_reset(struct ath12k_dp *dp)
++EXPORT_SYMBOL(ath12k_dp_reoq_lut_addr_reset);
 diff --git a/drivers/net/wireless/ath/ath12k/dp.h b/drivers/net/wireless/ath/ath12k/dp.h
-index 54a426010292..9066e8f63d9e 100644
+index 7a16aa74d624..884f01af844a 100644
 --- a/drivers/net/wireless/ath/ath12k/dp.h
 +++ b/drivers/net/wireless/ath/ath12k/dp.h
-@@ -434,6 +434,7 @@ struct ath12k_dp_arch_ops {
+@@ -427,6 +427,8 @@ struct ath12k_dp_arch_ops {
+ 	int (*get_peer_holq)(struct ath12k_dp *dp, struct ath12k_dp_hw *dp_hw,
+ 			     u8 *addr,
  			     struct ath12k_wmi_peer_assoc_holq_arg *holq_args);
- 	int (*device_init)(struct ath12k_dp *dp);
- 	void (*device_deinit)(struct ath12k_dp *dp);
-+	size_t (*get_hw_grp_priv_size)(void);
- 	int (*rx_htt_setup)(struct ath12k_dp *dp);
- 	int (*mlo_init)(struct ath12k_dp *dp);
++	int (*device_init)(struct ath12k_dp *dp);
++	void (*device_deinit)(struct ath12k_dp *dp);
  };
-@@ -475,6 +476,7 @@ struct ath12k_device_dp_stats {
  
- struct ath12k_dp {
- 	struct ath12k_base *ab;
-+	struct ath12k_dp_hw_group *dp_hw_grp;
- 	u32 mon_dest_ring_stuck_cnt;
- 	u8 num_bank_profiles;
- 	/* protects the access and update of bank_profiles */
-@@ -676,6 +678,11 @@ int ath12k_dp_arch_rx_tid_delete_handler(struct ath12k_dp *dp,
- int ath12k_dp_arch_device_init(struct ath12k_dp *dp);
- void ath12k_dp_arch_device_deinit(struct ath12k_dp *dp);
+ struct ath12k_device_dp_tx_err_stats {
+@@ -664,6 +666,9 @@ int ath12k_dp_arch_rx_tid_delete_handler(struct ath12k_dp *dp,
+ 	return dp->ops->rx_tid_delete_handler(dp->ab, rx_tid);
+ }
  
-+size_t ath12k_dp_arch_get_hw_grp_priv_size(struct ath12k_dp *dp);
++int ath12k_dp_arch_device_init(struct ath12k_dp *dp);
++void ath12k_dp_arch_device_deinit(struct ath12k_dp *dp);
 +
-+struct ath12k_dp_hw_group *ath12k_dp_hw_group_alloc(struct ath12k_dp *dp);
-+void ath12k_dp_hw_group_free(struct ath12k_dp_hw_group *dp_hw_grp);
-+
- int ath12k_dp_arch_rx_htt_setup(struct ath12k_dp *dp);
- 
- int ath12k_dp_arch_mlo_init(struct ath12k_dp *dp);
-diff --git a/drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c b/drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c
-index 1735273cc3da..82fd868245a6 100644
---- a/drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c
-+++ b/drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c
-@@ -618,7 +618,7 @@ ath12k_wifi7_dp_rx_process_received_packets(struct ath12k_dp *dp,
- 					    int ring_id)
+ static inline void ath12k_dp_get_mac_addr(u32 addr_l32, u16 addr_h16, u8 *addr)
  {
- 	struct ath12k_hw_group *ag = dp->ag;
--	struct ath12k_dp_hw_group *dp_hw_grp = &ag->dp_hw_grp;
-+	struct ath12k_dp_hw_group *dp_hw_grp = dp->dp_hw_grp;
- 	struct ieee80211_rx_status rx_status = {};
- 	struct ath12k_skb_rxcb *rxcb;
- 	struct sk_buff *msdu;
-@@ -687,7 +687,7 @@ int ath12k_wifi7_dp_rx_process(struct ath12k_dp *dp, int ring_id,
- 	struct ath12k_hw_group *ag = dp->ag;
- 	struct ath12k_base *ab = dp->ab;
- 	struct ath12k_hal *hal = dp->hal;
--	struct ath12k_dp_hw_group *dp_hw_grp = &ag->dp_hw_grp;
-+	struct ath12k_dp_hw_group *dp_hw_grp = dp->dp_hw_grp;
- 	struct list_head rx_desc_used_list[ATH12K_MAX_DEVICES];
- 	int num_buffs_reaped[ATH12K_MAX_DEVICES] = {};
- 	struct ath12k_rx_desc_info *desc_info;
-@@ -1457,7 +1457,7 @@ int ath12k_wifi7_dp_rx_process_err(struct ath12k_dp *dp, struct napi_struct *nap
- 	struct ath12k_base *ab = dp->ab;
- 	struct ath12k_hal *hal = dp->hal;
- 	struct ath12k_hw_group *ag = dp->ag;
--	struct ath12k_dp_hw_group *dp_hw_grp = &ag->dp_hw_grp;
-+	struct ath12k_dp_hw_group *dp_hw_grp = dp->dp_hw_grp;
- 	struct ath12k_dp *partner_dp;
- 	struct list_head rx_desc_used_list[ATH12K_MAX_DEVICES];
- 	u32 msdu_cookies[HAL_NUM_RX_MSDUS_PER_LINK_DESC];
-@@ -2029,7 +2029,7 @@ int ath12k_wifi7_dp_rx_process_wbm_err(struct ath12k_dp *dp,
- 	struct ath12k *ar;
- 	struct ath12k_pdev_dp *dp_pdev;
- 	struct ath12k_hw_group *ag = dp->ag;
--	struct ath12k_dp_hw_group *dp_hw_grp = &ag->dp_hw_grp;
-+	struct ath12k_dp_hw_group *dp_hw_grp = dp->dp_hw_grp;
- 	struct ath12k_dp *partner_dp;
- 	struct dp_rxdma_ring *rx_ring;
- 	struct hal_rx_wbm_rel_info err_info;
+ 	memcpy(addr, &addr_l32, 4);
+@@ -849,4 +854,14 @@ struct ath12k_rx_desc_info *ath12k_dp_get_rx_desc(struct ath12k_dp *dp,
+ struct ath12k_tx_desc_info *ath12k_dp_get_tx_desc(struct ath12k_dp *dp,
+ 						  u32 desc_id);
+ void ath12k_dp_reoq_lut_addr_reset(struct ath12k_dp *dp);
++void ath12k_dp_deinit_bank_profiles(struct ath12k_base *ab);
++int ath12k_dp_init_bank_profiles(struct ath12k_base *ab);
++void ath12k_dp_srng_common_cleanup(struct ath12k_base *ab);
++int ath12k_dp_srng_common_setup(struct ath12k_base *ab);
++void ath12k_dp_reoq_lut_cleanup(struct ath12k_base *ab);
++void ath12k_dp_cc_cleanup(struct ath12k_base *ab);
++int ath12k_dp_cc_init(struct ath12k_base *ab);
++int ath12k_dp_reoq_lut_setup(struct ath12k_base *ab);
++int ath12k_wbm_idle_ring_setup(struct ath12k_base *ab, u32 *n_link_desc);
++void ath12k_wbm_idle_ring_cleanup(struct ath12k_base *ab);
+ #endif
+diff --git a/drivers/net/wireless/ath/ath12k/dp_rx.c b/drivers/net/wireless/ath/ath12k/dp_rx.c
+index ba1f10e24557..f9554daa3e4b 100644
+--- a/drivers/net/wireless/ath/ath12k/dp_rx.c
++++ b/drivers/net/wireless/ath/ath12k/dp_rx.c
+@@ -231,8 +231,7 @@ static int ath12k_dp_rxdma_mon_ring_buf_setup(struct ath12k_base *ab,
+ 	return 0;
+ }
+ 
+-static int ath12k_dp_rxdma_ring_buf_setup(struct ath12k_base *ab,
+-					  struct dp_rxdma_ring *rx_ring)
++int ath12k_dp_rxdma_ring_buf_setup(struct ath12k_base *ab, struct dp_rxdma_ring *rx_ring)
+ {
+ 	LIST_HEAD(list);
+ 	int num_bufs;
+@@ -247,20 +246,14 @@ static int ath12k_dp_rxdma_ring_buf_setup(struct ath12k_base *ab,
+ 
+ 	return 0;
+ }
++EXPORT_SYMBOL(ath12k_dp_rxdma_ring_buf_setup);
+ 
+-static int ath12k_dp_rxdma_buf_setup(struct ath12k_base *ab)
++static int ath12k_dp_mon_buf_setup(struct ath12k_base *ab)
+ {
+ 	struct ath12k_dp *dp = ath12k_ab_to_dp(ab);
+ 	struct dp_rxdma_mon_ring *mon_ring;
+ 	int ret, i;
+ 
+-	ret = ath12k_dp_rxdma_ring_buf_setup(ab, &dp->rx_refill_buf_ring);
+-	if (ret) {
+-		ath12k_warn(ab,
+-			    "failed to setup HAL_RXDMA_BUF\n");
+-		return ret;
+-	}
+-
+ 	if (ab->hw_params->rxdma1_enable) {
+ 		ret = ath12k_dp_rxdma_mon_ring_buf_setup(ab,
+ 							 &dp->rxdma_mon_buf_ring,
+@@ -303,6 +296,7 @@ void ath12k_dp_rx_pdev_reo_cleanup(struct ath12k_base *ab)
+ 	for (i = 0; i < DP_REO_DST_RING_MAX; i++)
+ 		ath12k_dp_srng_cleanup(ab, &dp->reo_dst_ring[i]);
+ }
++EXPORT_SYMBOL(ath12k_dp_rx_pdev_reo_cleanup);
+ 
+ int ath12k_dp_rx_pdev_reo_setup(struct ath12k_base *ab)
+ {
+@@ -327,6 +321,7 @@ int ath12k_dp_rx_pdev_reo_setup(struct ath12k_base *ab)
+ 
+ 	return ret;
+ }
++EXPORT_SYMBOL(ath12k_dp_rx_pdev_reo_setup);
+ 
+ static int ath12k_dp_rx_pdev_srng_alloc(struct ath12k *ar)
+ {
+@@ -377,6 +372,19 @@ static void ath12k_dp_rx_tid_cleanup(struct ath12k_base *ab,
+ 	}
+ }
+ 
++void ath12k_dp_rx_reo_cmd_list_setup(struct ath12k_base *ab)
++{
++	struct ath12k_dp *dp = ath12k_ab_to_dp(ab);
++
++	INIT_LIST_HEAD(&dp->reo_cmd_list);
++	INIT_LIST_HEAD(&dp->reo_cmd_cache_flush_list);
++	INIT_LIST_HEAD(&dp->reo_cmd_update_rx_queue_list);
++	spin_lock_init(&dp->reo_cmd_lock);
++	spin_lock_init(&dp->reo_rxq_flush_lock);
++
++	dp->reo_cmd_cache_flush_count = 0;
++}
++
+ void ath12k_dp_rx_reo_cmd_list_cleanup(struct ath12k_base *ab)
+ {
+ 	struct ath12k_dp *dp = ath12k_ab_to_dp(ab);
+@@ -1579,30 +1587,24 @@ u64 ath12k_dp_rx_h_get_pn(struct ath12k_dp *dp, struct sk_buff *skb)
+ }
+ EXPORT_SYMBOL(ath12k_dp_rx_h_get_pn);
+ 
+-void ath12k_dp_rx_free(struct ath12k_base *ab)
++void ath12k_dp_mon_rx_free(struct ath12k_base *ab)
+ {
+ 	struct ath12k_dp *dp = ath12k_ab_to_dp(ab);
+ 	struct dp_srng *srng;
+ 	int i;
+ 
+-	ath12k_dp_srng_cleanup(ab, &dp->rx_refill_buf_ring.refill_buf_ring);
+-
+-	for (i = 0; i < ab->hw_params->num_rxdma_per_pdev; i++) {
+-		if (ab->hw_params->rx_mac_buf_ring)
+-			ath12k_dp_srng_cleanup(ab, &dp->rx_mac_buf_ring[i]);
+-		if (!ab->hw_params->rxdma1_enable) {
++	if (!ab->hw_params->rxdma1_enable) {
++		for (i = 0; i < ab->hw_params->num_rxdma_per_pdev; i++) {
+ 			srng = &dp->rx_mon_status_refill_ring[i].refill_buf_ring;
+ 			ath12k_dp_srng_cleanup(ab, srng);
+ 		}
+ 	}
+ 
+-	for (i = 0; i < ab->hw_params->num_rxdma_dst_ring; i++)
+-		ath12k_dp_srng_cleanup(ab, &dp->rxdma_err_dst_ring[i]);
+-
+ 	ath12k_dp_srng_cleanup(ab, &dp->rxdma_mon_buf_ring.refill_buf_ring);
+ 
+ 	ath12k_dp_rxdma_buf_free(ab);
+ }
++EXPORT_SYMBOL(ath12k_dp_mon_rx_free);
+ 
+ void ath12k_dp_rx_pdev_free(struct ath12k_base *ab, int mac_id)
+ {
+@@ -1683,7 +1685,7 @@ int ath12k_dp_rx_htt_setup(struct ath12k_base *ab)
+ 	return 0;
+ }
+ 
+-int ath12k_dp_rx_alloc(struct ath12k_base *ab)
++int ath12k_dp_mon_rx_alloc(struct ath12k_base *ab)
+ {
+ 	const struct ath12k_dp_profile_params *dp_params = &ab->profile_param->dp_params;
+ 	u32 monitor_buf_ring_size = ath12k_dp_rxdma_monitor_buf_ring_size(dp_params);
+@@ -1694,39 +1696,6 @@ int ath12k_dp_rx_alloc(struct ath12k_base *ab)
+ 	idr_init(&dp->rxdma_mon_buf_ring.bufs_idr);
+ 	spin_lock_init(&dp->rxdma_mon_buf_ring.idr_lock);
+ 
+-	ret = ath12k_dp_srng_setup(ab,
+-				   &dp->rx_refill_buf_ring.refill_buf_ring,
+-				   HAL_RXDMA_BUF, 0, 0,
+-				   ath12k_dp_rxdma_buf_ring_size(dp_params));
+-	if (ret) {
+-		ath12k_warn(ab, "failed to setup rx_refill_buf_ring\n");
+-		return ret;
+-	}
+-
+-	if (ab->hw_params->rx_mac_buf_ring) {
+-		for (i = 0; i < ab->hw_params->num_rxdma_per_pdev; i++) {
+-			ret = ath12k_dp_srng_setup(ab,
+-						   &dp->rx_mac_buf_ring[i],
+-						   HAL_RXDMA_BUF, 1,
+-						   i, DP_RX_MAC_BUF_RING_SIZE);
+-			if (ret) {
+-				ath12k_warn(ab, "failed to setup rx_mac_buf_ring %d\n",
+-					    i);
+-				return ret;
+-			}
+-		}
+-	}
+-
+-	for (i = 0; i < ab->hw_params->num_rxdma_dst_ring; i++) {
+-		ret = ath12k_dp_srng_setup(ab, &dp->rxdma_err_dst_ring[i],
+-					   HAL_RXDMA_DST, 0, i,
+-					   DP_RXDMA_ERR_DST_RING_SIZE);
+-		if (ret) {
+-			ath12k_warn(ab, "failed to setup rxdma_err_dst_ring %d\n", i);
+-			return ret;
+-		}
+-	}
+-
+ 	if (ab->hw_params->rxdma1_enable) {
+ 		ret = ath12k_dp_srng_setup(ab,
+ 					   &dp->rxdma_mon_buf_ring.refill_buf_ring,
+@@ -1755,7 +1724,7 @@ int ath12k_dp_rx_alloc(struct ath12k_base *ab)
+ 		}
+ 	}
+ 
+-	ret = ath12k_dp_rxdma_buf_setup(ab);
++	ret = ath12k_dp_mon_buf_setup(ab);
+ 	if (ret) {
+ 		ath12k_warn(ab, "failed to setup rxdma ring\n");
+ 		return ret;
+@@ -1763,6 +1732,7 @@ int ath12k_dp_rx_alloc(struct ath12k_base *ab)
+ 
+ 	return 0;
+ }
++EXPORT_SYMBOL(ath12k_dp_mon_rx_alloc);
+ 
+ int ath12k_dp_rx_pdev_alloc(struct ath12k_base *ab, int mac_id)
+ {
+diff --git a/drivers/net/wireless/ath/ath12k/dp_rx.h b/drivers/net/wireless/ath/ath12k/dp_rx.h
+index a78efa1d9569..011d61b8d447 100644
+--- a/drivers/net/wireless/ath/ath12k/dp_rx.h
++++ b/drivers/net/wireless/ath/ath12k/dp_rx.h
+@@ -230,13 +230,16 @@ void ath12k_dp_rx_peer_tid_delete(struct ath12k *ar,
+ int ath12k_dp_rx_peer_tid_setup(struct ath12k *ar, const u8 *peer_mac, int vdev_id,
+ 				u8 tid, u32 ba_win_sz, u16 ssn,
+ 				enum hal_pn_type pn_type);
++int ath12k_dp_rxdma_ring_buf_setup(struct ath12k_base *ab,
++				   struct dp_rxdma_ring *rx_ring);
+ int ath12k_dp_rx_pdev_reo_setup(struct ath12k_base *ab);
+ void ath12k_dp_rx_pdev_reo_cleanup(struct ath12k_base *ab);
+ int ath12k_dp_rx_htt_setup(struct ath12k_base *ab);
+-int ath12k_dp_rx_alloc(struct ath12k_base *ab);
+-void ath12k_dp_rx_free(struct ath12k_base *ab);
++int ath12k_dp_mon_rx_alloc(struct ath12k_base *ab);
++void ath12k_dp_mon_rx_free(struct ath12k_base *ab);
+ int ath12k_dp_rx_pdev_alloc(struct ath12k_base *ab, int pdev_idx);
+ void ath12k_dp_rx_pdev_free(struct ath12k_base *ab, int pdev_idx);
++void ath12k_dp_rx_reo_cmd_list_setup(struct ath12k_base *ab);
+ void ath12k_dp_rx_reo_cmd_list_cleanup(struct ath12k_base *ab);
+ int ath12k_dp_rx_bufs_replenish(struct ath12k_dp *dp,
+ 				struct dp_rxdma_ring *rx_ring,
+diff --git a/drivers/net/wireless/ath/ath12k/hal.c b/drivers/net/wireless/ath/ath12k/hal.c
+index 2a97fe4c05ed..9b9936f6cf0d 100644
+--- a/drivers/net/wireless/ath/ath12k/hal.c
++++ b/drivers/net/wireless/ath/ath12k/hal.c
+@@ -55,6 +55,7 @@ void ath12k_hal_tx_set_dscp_tid_map(struct ath12k_base *ab, int id)
+ {
+ 	ab->hal.ops->tx_set_dscp_tid_map(ab, id);
+ }
++EXPORT_SYMBOL(ath12k_hal_tx_set_dscp_tid_map);
+ 
+ void ath12k_hal_tx_configure_bank_register(struct ath12k_base *ab,
+ 					   u32 bank_config, u8 bank_id)
+diff --git a/drivers/net/wireless/ath/ath12k/wifi7/dp.c b/drivers/net/wireless/ath/ath12k/wifi7/dp.c
+index fbdcb5bf05ab..6cc98fe96959 100644
+--- a/drivers/net/wireless/ath/ath12k/wifi7/dp.c
++++ b/drivers/net/wireless/ath/ath12k/wifi7/dp.c
+@@ -140,6 +140,293 @@ static int ath12k_wifi7_dp_service_srng(struct ath12k_dp *dp,
+ 	return tot_work_done;
+ }
+ 
++static int ath12k_wifi7_dp_rx_ring_setup(struct ath12k_dp *dp)
++{
++	const struct ath12k_dp_profile_params *dp_params;
++	struct ath12k_base *ab = dp->ab;
++	int i, ret;
++
++	dp_params = &ab->profile_param->dp_params;
++
++	ret = ath12k_dp_rx_pdev_reo_setup(ab);
++	if (ret) {
++		ath12k_err(ab,
++			   "failed to initialize reo destination rings: %d\n",
++			   ret);
++		return ret;
++	}
++
++	ret = ath12k_dp_srng_setup(ab, &dp->rx_rel_ring, HAL_WBM2SW_RELEASE,
++				   HAL_WBM2SW_REL_ERR_RING_NUM, 0,
++				   ath12k_dp_rx_release_ring_size(dp_params));
++	if (ret) {
++		ath12k_warn(ab, "failed to set up rx_rel ring :%d\n", ret);
++		goto err_reo_cleanup;
++	}
++
++	ret = ath12k_dp_srng_setup(ab,
++				   &dp->rx_refill_buf_ring.refill_buf_ring,
++				   HAL_RXDMA_BUF, 0, 0,
++				   ath12k_dp_rxdma_buf_ring_size(dp_params));
++	if (ret) {
++		ath12k_warn(ab, "failed to setup rx_refill_buf_ring\n");
++		goto err_rx_rel_ring_cleanup;
++	}
++
++	if (ab->hw_params->rx_mac_buf_ring) {
++		for (i = 0; i < ab->hw_params->num_rxdma_per_pdev; i++) {
++			ret = ath12k_dp_srng_setup(ab,
++						   &dp->rx_mac_buf_ring[i],
++						   HAL_RXDMA_BUF, 1,
++						   i, DP_RX_MAC_BUF_RING_SIZE);
++			if (ret) {
++				ath12k_warn(ab,
++					    "failed to setup rx_mac_buf_ring %d\n",
++					    i);
++				goto err_mac_buf_ring_cleanup;
++			}
++		}
++	}
++
++	for (i = 0; i < ab->hw_params->num_rxdma_dst_ring; i++) {
++		ret = ath12k_dp_srng_setup(ab, &dp->rxdma_err_dst_ring[i],
++					   HAL_RXDMA_DST, 0, i,
++					   DP_RXDMA_ERR_DST_RING_SIZE);
++		if (ret) {
++			ath12k_warn(ab,
++				    "failed to setup rxdma_err_dst_ring %d\n",
++				    i);
++			goto err_rxdma_dst_ring_cleanup;
++		}
++	}
++
++	ret = ath12k_dp_rxdma_ring_buf_setup(ab, &dp->rx_refill_buf_ring);
++	if (ret) {
++		ath12k_warn(ab, "failed to setup HAL_RXDMA_BUF\n");
++		goto err_rxdma_dst_ring_cleanup;
++	}
++
++	return 0;
++
++err_rxdma_dst_ring_cleanup:
++	for (i = 0; i < ab->hw_params->num_rxdma_dst_ring; i++)
++		ath12k_dp_srng_cleanup(ab, &dp->rxdma_err_dst_ring[i]);
++err_mac_buf_ring_cleanup:
++	if (ab->hw_params->rx_mac_buf_ring) {
++		for (i = 0; i < ab->hw_params->num_rxdma_per_pdev; i++)
++			ath12k_dp_srng_cleanup(ab, &dp->rx_mac_buf_ring[i]);
++	}
++	ath12k_dp_srng_cleanup(ab, &dp->rx_refill_buf_ring.refill_buf_ring);
++err_rx_rel_ring_cleanup:
++	ath12k_dp_srng_cleanup(ab, &dp->rx_rel_ring);
++err_reo_cleanup:
++	ath12k_dp_rx_pdev_reo_cleanup(ab);
++	return ret;
++}
++
++static void ath12k_wifi7_dp_rx_ring_cleanup(struct ath12k_dp *dp)
++{
++	struct ath12k_base *ab = dp->ab;
++	int i;
++
++	for (i = 0; i < ab->hw_params->num_rxdma_dst_ring; i++)
++		ath12k_dp_srng_cleanup(ab, &dp->rxdma_err_dst_ring[i]);
++
++	if (ab->hw_params->rx_mac_buf_ring) {
++		for (i = 0; i < ab->hw_params->num_rxdma_per_pdev; i++)
++			ath12k_dp_srng_cleanup(ab, &dp->rx_mac_buf_ring[i]);
++	}
++
++	ath12k_dp_srng_cleanup(ab, &dp->rx_refill_buf_ring.refill_buf_ring);
++	ath12k_dp_srng_cleanup(ab, &dp->rx_rel_ring);
++	ath12k_dp_rx_pdev_reo_cleanup(ab);
++}
++
++static void ath12k_wifi7_dp_tx_ring_cleanup(struct ath12k_dp *dp)
++{
++	struct ath12k_base *ab = dp->ab;
++	int i;
++
++	for (i = 0; i < ab->hw_params->max_tx_ring; i++) {
++		ath12k_dp_srng_cleanup(ab, &dp->tx_ring[i].tcl_comp_ring);
++		ath12k_dp_srng_cleanup(ab, &dp->tx_ring[i].tcl_data_ring);
++	}
++}
++
++static int ath12k_wifi7_dp_tx_ring_setup(struct ath12k_dp *dp)
++{
++	const struct ath12k_hal_tcl_to_comp_rbm_map *map;
++	const struct ath12k_dp_profile_params *dp_params;
++	struct ath12k_base *ab = dp->ab;
++	int i, ret, tx_comp_ring_num;
++
++	dp_params = &ab->profile_param->dp_params;
++	map = ab->hal.tcl_to_comp_rbm_map;
++
++	for (i = 0; i < ab->hw_params->max_tx_ring; i++) {
++		tx_comp_ring_num = map[i].comp_ring_num;
++
++		ret = ath12k_dp_srng_setup(ab, &dp->tx_ring[i].tcl_data_ring,
++					   HAL_TCL_DATA, i, 0,
++					   DP_TCL_DATA_RING_SIZE);
++		if (ret) {
++			ath12k_warn(ab, "failed to set up tcl_data ring (%d) :%d\n",
++				    i, ret);
++			goto err;
++		}
++
++		ret = ath12k_dp_srng_setup(ab, &dp->tx_ring[i].tcl_comp_ring,
++					   HAL_WBM2SW_RELEASE, tx_comp_ring_num, 0,
++					   ath12k_dp_tx_comp_ring_size(dp_params));
++		if (ret) {
++			ath12k_warn(ab, "failed to set up tcl_comp ring (%d) :%d\n",
++				    tx_comp_ring_num, ret);
++			goto err;
++		}
++	}
++
++	return 0;
++err:
++	ath12k_wifi7_dp_tx_ring_cleanup(dp);
++	return ret;
++}
++
++static void ath12k_wifi7_dp_tx_status_free(struct ath12k_dp *dp)
++{
++	struct ath12k_base *ab = dp->ab;
++	int i;
++
++	for (i = 0; i < ab->hw_params->max_tx_ring; i++) {
++		kfree(dp->tx_ring[i].tx_status);
++		dp->tx_ring[i].tx_status = NULL;
++	}
++}
++
++static void ath12k_wifi7_dp_device_deinit(struct ath12k_dp *dp)
++{
++	struct ath12k_base *ab = dp->ab;
++
++	ath12k_dp_mon_rx_free(ab);
++	ath12k_wifi7_dp_tx_status_free(dp);
++	ath12k_dp_reoq_lut_cleanup(ab);
++	ath12k_wifi7_dp_rx_ring_cleanup(dp);
++	ath12k_wifi7_dp_tx_ring_cleanup(dp);
++	ath12k_dp_srng_common_cleanup(ab);
++	ath12k_dp_deinit_bank_profiles(ab);
++	ath12k_dp_cc_cleanup(ab);
++	ath12k_dp_link_desc_cleanup(ab, dp->link_desc_banks);
++	ath12k_wbm_idle_ring_cleanup(ab);
++}
++
++static int ath12k_wifi7_dp_device_init(struct ath12k_dp *dp)
++{
++	const struct ath12k_dp_profile_params *dp_params;
++	struct ath12k_base *ab = dp->ab;
++	struct hal_srng *srng;
++	u32 n_link_desc;
++	size_t size;
++	int ret;
++	int i;
++
++	dp_params = &ab->profile_param->dp_params;
++
++	ret = ath12k_wbm_idle_ring_setup(ab, &n_link_desc);
++	if (ret) {
++		ath12k_warn(ab, "failed to setup wbm_idle_ring: %d\n", ret);
++		return ret;
++	}
++
++	srng = &ab->hal.srng_list[dp->wbm_idle_ring.ring_id];
++
++	ret = ath12k_dp_link_desc_setup(ab, dp->link_desc_banks,
++					srng, n_link_desc);
++	if (ret) {
++		ath12k_warn(ab, "failed to setup link desc: %d\n", ret);
++		goto fail_wbm_idle_ring_cleanup;
++	}
++
++	ret = ath12k_dp_cc_init(ab);
++	if (ret) {
++		ath12k_warn(ab, "failed to setup cookie converter %d\n", ret);
++		goto fail_link_desc_cleanup;
++	}
++
++	ret = ath12k_dp_init_bank_profiles(ab);
++	if (ret) {
++		ath12k_warn(ab, "failed to setup bank profiles %d\n", ret);
++		goto fail_hw_cc_cleanup;
++	}
++
++	ret = ath12k_dp_srng_common_setup(ab);
++	if (ret)
++		goto fail_dp_bank_profiles_cleanup;
++
++	ret = ath12k_wifi7_dp_tx_ring_setup(dp);
++	if (ret) {
++		ath12k_warn(ab, "failed to set up tx rings: %d\n", ret);
++		goto fail_cmn_srng_cleanup;
++	}
++
++	ret = ath12k_wifi7_dp_rx_ring_setup(dp);
++	if (ret) {
++		ath12k_warn(ab, "failed to set up rx rings: %d\n", ret);
++		goto fail_tx_ring_cleanup;
++	}
++
++	ret = ath12k_dp_reoq_lut_setup(ab);
++	if (ret) {
++		ath12k_warn(ab, "failed to setup reoq table %d\n", ret);
++		goto fail_rx_ring_cleanup;
++	}
++
++	size = ab->hal.hal_wbm_release_ring_tx_size *
++	       ath12k_dp_tx_comp_ring_size(dp_params);
++
++	for (i = 0; i < ab->hw_params->max_tx_ring; i++) {
++		dp->tx_ring[i].tcl_data_ring_id = i;
++
++		dp->tx_ring[i].tx_status_head = 0;
++		dp->tx_ring[i].tx_status_tail =
++			ath12k_dp_tx_comp_ring_size(dp_params) - 1;
++		dp->tx_ring[i].tx_status = kmalloc(size, GFP_KERNEL);
++		if (!dp->tx_ring[i].tx_status) {
++			ret = -ENOMEM;
++			goto fail_tx_status_free;
++		}
++	}
++
++	for (i = 0; i < ab->hal.hal_params->dscp_tid_map_tbl_max_entries; i++)
++		ath12k_hal_tx_set_dscp_tid_map(ab, i);
++
++	ret = ath12k_dp_mon_rx_alloc(ab);
++	if (ret)
++		goto fail_dp_rx_free;
++
++	return 0;
++
++fail_dp_rx_free:
++	ath12k_dp_mon_rx_free(ab);
++fail_tx_status_free:
++	ath12k_wifi7_dp_tx_status_free(dp);
++	ath12k_dp_reoq_lut_addr_reset(dp);
++	ath12k_dp_reoq_lut_cleanup(ab);
++fail_rx_ring_cleanup:
++	ath12k_wifi7_dp_rx_ring_cleanup(dp);
++fail_tx_ring_cleanup:
++	ath12k_wifi7_dp_tx_ring_cleanup(dp);
++fail_cmn_srng_cleanup:
++	ath12k_dp_srng_common_cleanup(ab);
++fail_dp_bank_profiles_cleanup:
++	ath12k_dp_deinit_bank_profiles(ab);
++fail_hw_cc_cleanup:
++	ath12k_dp_cc_cleanup(ab);
++fail_link_desc_cleanup:
++	ath12k_dp_link_desc_cleanup(ab, dp->link_desc_banks);
++fail_wbm_idle_ring_cleanup:
++	ath12k_wbm_idle_ring_cleanup(ab);
++	return ret;
++}
++
+ static const struct ath12k_dp_arch_ops ath12k_wifi7_dp_arch_ops = {
+ 	.service_srng = ath12k_wifi7_dp_service_srng,
+ 	.tx_get_vdev_bank_config = ath12k_wifi7_dp_tx_get_vdev_bank_config,
+@@ -156,9 +443,10 @@ static const struct ath12k_dp_arch_ops ath12k_wifi7_dp_arch_ops = {
+ 	.rx_tid_delete_handler = ath12k_wifi7_dp_rx_tid_delete_handler,
+ 	.peer_create = ath12k_wifi7_dp_peer_create,
+ 	.peer_delete = ath12k_wifi7_dp_peer_delete,
++	.device_init = ath12k_wifi7_dp_device_init,
++	.device_deinit = ath12k_wifi7_dp_device_deinit,
+ };
+ 
+-/* TODO: remove export once this file is built with wifi7 ko */
+ struct ath12k_dp *ath12k_wifi7_dp_device_alloc(struct ath12k_base *ab)
+ {
+ 	struct ath12k_dp *dp;
 
