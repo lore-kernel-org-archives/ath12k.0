@@ -2,135 +2,135 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF659606A32E
-	for <ath12k@archiver.kernel.org>; Fri, 18 Dec 2026 11:40:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72FA7606A331
+	for <ath12k@archiver.kernel.org>; Fri, 18 Dec 2026 11:40:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=L8kwj0gF;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LsP2hGsN;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hERKhCaH
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=matoDrU3;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=biEv0Job;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=JsWeY6kS
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=O906jKDnGtCn9VtKKvbCu4tmUCAbVWT+hYCOAfzhtFY=; b=L8kwj0gFMrRBui
-	Iq3XwUg1sRVz1bpYccjrvLbHfBgfMptLJocJw/qR5RbBUwQFR82k44nlhg8XmEfLy/podxEx96b0R
-	VYP3op3JOCLkBvO77mdiJFZMBrOmE53vjQyF3Aqt6vFX94Y3byF+38kt7uRnxuTR2VEkxveTBvpBA
-	xnuFIjIphEoIw/wiKekWXWNUUUCVULt1FdjXXux/ELm9FCbnD6sLmdtQytmV6rX13SBIcyxN18ev6
-	27VrXmu50hJNOI7ng/BbTxH0xvaNEdXydGVDpWf4zu6SB2AWz80nTiYkadhOZM1j/zHc69PHZgRz0
-	58t9r7qe/O3F4iwOiejQ==;
+	List-Owner; bh=rgk60qGIUfWhlk6LT90iRHzNzkeOQZq1Ffn7bLmN8M0=; b=matoDrU3K6Tr46
+	nKbqa/Ta34uNyp6AeZSkM2GS7fYGYgleO3MCn6T73eIcqoji3vFtgzRB/Q/6zxDDC1sZyij7aqs5K
+	4N4J5j9i6uMDxXklz8+swCqRSVFIvUVNgKxpjgMHh8hGsaMsvIWZ+TUjkc3k6W5ceRThWROznWbDw
+	qqCP8iSNhbg45M9Qnu+FfcQpFD0/qAy91JqyGpdxZHoInFF9cpuaBg5X0kooLEi+/goK8BFaoO+6y
+	H1afKBndW3Vy1O/u/eeEWpaTtBb12YjAVpmwUo/+HjAqVDwOxZRitNRYYLkt+iiuKk4+YED1GuLgR
+	YcNfzeytdHxKKuMMv/Jw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeWJg-00000002CYA-2ayj;
-	Fri, 18 Dec 2026 11:40:04 +0000
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+	id 1xeWJh-00000002CYa-0KQs;
+	Fri, 18 Dec 2026 11:40:05 +0000
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeWJC-00000002CQH-0p5U
+	id 1xeWJ5-00000002CPS-3X7s
 	for ath12k@lists.infradead.org;
-	Fri, 18 Dec 2026 11:39:46 +0000
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7Q766479558
-	for <ath12k@lists.infradead.org>; Fri, 18 Dec 2026 11:39:33 GMT
+	Fri, 18 Dec 2026 11:39:40 +0000
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7QBBQ1837335
+	for <ath12k@lists.infradead.org>; Fri, 18 Dec 2026 11:39:27 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=O906jKDnGtC
-	n9VtKKvbCu4tmUCAbVWT+hYCOAfzhtFY=; b=LsP2hGsNEEHfSJ8j/fY3YHP0LAX
-	MQ1n/XCAkrOtuaEA+6pWV1GLSYIGd2YOzp0bynHaAkA6KTjO1CMt/OIUuKgiodrl
-	ZdMjdFqVzcnICuw2eVihgkq91En2xuZdy9CcatSBpkjEqdHpxNdvY6yHD5XrnGX5
-	J07A61fUFTbIHR1S7tjjInRFc29yZKQj5GbtN+/kVLT9hfWWzTQThAfG/hZdJgjj
-	kDaz1SNKb98lKJ9XzkGQlS4Z1apeaoZMjIP1PYhwpQm+mRID0wJU8tgSR3sT4Oe3
-	gBeDwXNM+/Ny2bPGxhZlPyMWdg2RDu5o132ukz1yJPDUZKAOYtKpN4CGq1g==
+	:mime-version:references:subject:to; s=qcppdkim1; bh=rgk60qGIUfW
+	hlk6LT90iRHzNzkeOQZq1Ffn7bLmN8M0=; b=biEv0JobQyOowUK7nGsUg9WatZB
+	BpXsWORZsmkUtyWt6xSxZQTludQdZgzrpU+Ig8uSGqqWZWJQo1Qx9wAlPb6Ayr5o
+	BP9qCnKuyQSWIKQzjQIkWR3pKDru47YjMlBR4pL9UFogF+nzZhxpJ8WsBlTgqnHA
+	yWDSeFJU48+gNy5xZKNNbwM3/2gT0cXBH6eDdBwZlnHPZz85WxNaZ1CASqnQJNY9
+	CYEBLlWAVLYVtxlHDrbwy2Ts5fOvZNhPXJlfBh8ZFuH81QgyBrzYYGreU3amThoy
+	BGDsaUn56FDZZMtuCzeuwEFzpreN2JyHsV5VxZv85Wyh1b/HuJOnJx9w4vQ==
 Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmp7hbfbs-1
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmt4a2cha-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <ath12k@lists.infradead.org>; Fri, 18 Dec 2026 11:39:33 +0000 (GMT)
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-38a3ad5fcb9so1797071eec.1
-        for <ath12k@lists.infradead.org>; Fri, 18 Dec 2026 03:39:32 -0800 (PST)
+	for <ath12k@lists.infradead.org>; Fri, 18 Dec 2026 11:39:27 +0000 (GMT)
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-38a7d1cfb4eso436055eec.1
+        for <ath12k@lists.infradead.org>; Fri, 18 Dec 2026 03:39:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797593972; x=1798198772; darn=lists.infradead.org;
+        d=oss.qualcomm.com; s=google; t=1797593967; x=1798198767; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=O906jKDnGtCn9VtKKvbCu4tmUCAbVWT+hYCOAfzhtFY=;
-        b=hERKhCaHBCNoRjSW+MZYAeNcJanPqsj62N5GwejiQZkFE4i+lfXE7P+A/CaGNW1FC2
-         cWNLDOyRTv2CPJWwlSbRkWeABYD6H8zStUTboxGdG4GzzodJtI9pPcjCsvC26UIoawKA
-         q3WUzRo/jsd+z9spGbltJ618Cy06QtJzsYYp756pm9C/uj/eHgoQpTkFoU7xY2RxRNC9
-         UcC4eOXKDR40MiIuPne3voozgbXSDZDQ1mGxlJ9OYT4Mf2cb8AjaQorowQATv05dr1Sy
-         wwabXw5elrjnsg/HeYRZC/UJqom4p1EgoueIzDN8Ub65wpHh/hOpl/wDvvgykCG38XS6
-         EBCQ==
+        bh=rgk60qGIUfWhlk6LT90iRHzNzkeOQZq1Ffn7bLmN8M0=;
+        b=JsWeY6kSwCetQiO8Jxzp7FyZVjdvHLAOVyd6KNsZEBxda1KAVhrl1/fvgF9ilgqX7h
+         yPqK4D8r4oha0iw5F83EASWuMh1BlXpZxJp23pOLJiNPT+NlAzyh6sbtR/CvnVhGWQL7
+         jhz5ymdcHhtNkhlewEcVGSLjY9wZUpjWZ/E19NXxE8/ygSXiZDO9FBeoyleSsGWOJhk2
+         e89/A4Zrm8daPbeUhFoSpmLq0WJNtS8qnpv5Sdhj57q7zs08FFVUbtsHkazhKJ/mcPqz
+         ssxWVEnB+qOnWGajRwROhrBw0bfy+aAL94OJvLp9EA87Yxdx6VFFZnlsWRo9K7BaL008
+         RWPQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797593972; x=1798198772;
+        d=1e100.net; s=20260707; t=1797593967; x=1798198767;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=O906jKDnGtCn9VtKKvbCu4tmUCAbVWT+hYCOAfzhtFY=;
-        b=i9sV1NEPYes40r7JJHOy4y1n1x65ill21P4jWicySDFGZLQNT+nTnUn8AG8FKaejdB
-         SnDQJw1Lm5yP6MFbyznEoyGiXDQLxQJsF+ZBFKRWyq8B6RW+xy9BpT0hMGN4+OcNh/5a
-         nq+oJRSDUZHHG447pRSf6RVYIlT2XBsI1gW9RuRkL5VOVZzsRi2hVQiC/J8RMxs+Jeog
-         kLqgRb0RPzWXBBjw76dJn7NB3aaaHHVq6ib4o7dD9iYX92mooYBPah27bEmOIMe27bjZ
-         csiRjUfHH5B9TqQxlKW/jzN0WgzD9g56zWrQOrJMme18t1A60NSs1sgnnennAL4axYE4
-         +Wuw==
-X-Gm-Message-State: AB4q+uGlYOHMwLfu/Z91UZenfNTQQsWIx3yyHagfUpnxyE1wW0v21rw3
-	CBcBU9tGb9T0vkUJjKTrHcK+klbUeQL0dRQp70PICDGcYdAdt8+qZCNlm/sOQTkgqmJ5bnhlrQK
-	Kt48jTOev4lks2nqaTpgpYUAJ5CMY1WijLZk/ehCP0kGtf1eQBCPzDUVI0keUexxqc83IqMsJ
-X-Gm-Gg: AZFdTZfQcgNkdiSYCeptRdIks1LyyIyk+Bep+0I53zodm+KSfwX8J+ydRkCpFNDl717
-	BKM3Tb9lWFff7qZW74iNIAKUbgym4ih+e1XtAHlIC6jRtUeI4rAR++0fF0VUsvIWJphKiZLlxHC
-	oEZmNWmxhieSW5eP4LHr0p9/j74X4jog6qE4j3GNc3GJsQzSxxWA7mA2A8sgcrAyBCXStPkn1q0
-	rYuc/xBpV7TdT67n2T/GTQzx7Yut+9/72Hqn/wvRnLPXRf87+MpOLOYNXBLMq3WNTQ7j0+RGca+
-	80mBRukGOJFCcJn7NyLc+V98GoIUWr6U22zm+RHvUsLZ7EwcyRX0Y9NeotIjMWdIuI24iJ1Gna6
-	qmEyjgyWzqiS+YX5cxLn/uDT6QniMfvWf3cktbhMZtFPihHBUHmsbstFD3LjUzn2IfCKYDuWe0a
-	krAN4IHtwawKe8ICzNtgK/+aP7LVACc/7UVmKV/eEYASOY8jkcT/kltshLq5JdH5jcltHpUm0ph
-	pyX
-X-Received: by 2002:a05:7300:8b94:b0:383:f646:9feb with SMTP id 5a478bee46e88-38a721ed648mr6026126eec.2.1797593971779;
-        Fri, 18 Dec 2026 03:39:31 -0800 (PST)
-X-Received: by 2002:a05:7300:8b94:b0:383:f646:9feb with SMTP id 5a478bee46e88-38a721ed648mr6026096eec.2.1797593970972;
-        Fri, 18 Dec 2026 03:39:30 -0800 (PST)
+        bh=rgk60qGIUfWhlk6LT90iRHzNzkeOQZq1Ffn7bLmN8M0=;
+        b=Yf8YRjC2e+l1iiqGzNc2xiwGEZ9VEM5+VY45zTx8NUbWiJ50/OaxalxlqxD6o4sCDe
+         KABPB7D+DL09LMBvk9eXs3TFsISVILGP1PoDKGr/Obtsx7SsA9sT80XeCJOuCmEKgXoj
+         pXGXCLValRZtdl84bO/S9/UKOXv4dWul7L7BT0CE1BRrLM2Xj/ZkVq/IDjMpg58TTLqk
+         SSn/rUV081/GGqCU1Z+++S0HpVnG6UUjYBxxY6MY1PvWimoN6H8xMRSVuZDlJxfE3xfz
+         F42ktk6Fs/JhBRIqp+mtA6/XWfSc8Q98/oX0jLeGbioNeVnaJuswo83U1FOu8QjbCZ8b
+         Re6A==
+X-Gm-Message-State: AB4q+uHFTEacWCRF09Gg0Qfyk6k8tZ3i6mKiHr1VdtmIV5KuOl7DS2uL
+	/2L4zJZ3gIMtoA+LQkrgBZGVsIf2vGzga9nkbDdNpXKpwCQOPmVVHMR2ST/Yth6oHYK8DCYitvD
+	PP1QrEX9k+rdZezBaGrIK9GiHDpkv1NzvFjWSblCJXFaL2BbjHFBgu9Eetx/jvWGGY0GZ1WHW
+X-Gm-Gg: AZFdTZeO7ZL/HWTUi+fEuYAJIBPoIGbiXhT4qj/ZBNSg9Oy8JyJDXePx9jrUPFXXdK/
+	EB4ZAyG0yCEfS1y5O284tOq92nbx7HAmki/6JZLcSgc6Rq+BlRCY52YuzpXPL8f8NvDOjuCpPQQ
+	uqA1q+STfQimEKUhlFFsNLGPov+NyRKCYLjMex97SYz9xbWhsKAqf93hlJNOVt+NxqY95aP2gSr
+	L0qxxxcU/izNXcb03amhV9ug+jSdhmbDShfbfDAgulH0LhiU2SA3/TLIQ0AXckJG3QbuI1ibMZZ
+	pN3h2O5IMyYMyGQQDDXqNCV8hY9aWrQWaWGB9hFWuCvOFKVdzo7itIjatfTF+j1m49gX0OmSWBf
+	n7KAcEZh1i2/ECMPY5f6JHbH6f4jQS0s3/gYxQvJvHoHqJQMXGEHTWArXlZhxa9bqnkp/QJquYh
+	hhmEiZf8EVpiouUINVvjmd2DnB6965VZbIEbt9v/mLjg2quK/Jku7RiUxZkYLrUEKtizHQw3wOa
+	SVk
+X-Received: by 2002:a05:7300:1485:b0:38a:2582:f241 with SMTP id 5a478bee46e88-38a658dff0emr9535029eec.8.1797593966469;
+        Fri, 18 Dec 2026 03:39:26 -0800 (PST)
+X-Received: by 2002:a05:7300:1485:b0:38a:2582:f241 with SMTP id 5a478bee46e88-38a658dff0emr9535001eec.8.1797593965746;
+        Fri, 18 Dec 2026 03:39:25 -0800 (PST)
 Received: from hu-ppranees-blr.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a8e6f0767sm699567eec.11.2026.12.18.03.39.28
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a8e6f0767sm699567eec.11.2026.12.18.03.39.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 03:39:30 -0800 (PST)
+        Fri, 18 Dec 2026 03:39:25 -0800 (PST)
 From: P Praneesh <praneesh.p@oss.qualcomm.com>
 To: ath12k@lists.infradead.org
 Cc: linux-wireless@vger.kernel.org, praneesh.p@oss.qualcomm.com
-Subject: [PATCH ath-next 04/15] wifi: ath12k: share DSCP-to-TID table programming
-Date: Fri, 18 Dec 2026 17:08:56 +0530
-Message-ID: <20261218113907.2492733-5-praneesh.p@oss.qualcomm.com>
+Subject: [PATCH ath-next 02/15] wifi: ath12k: move register-table accessors to common HAL
+Date: Fri, 18 Dec 2026 17:08:54 +0530
+Message-ID: <20261218113907.2492733-3-praneesh.p@oss.qualcomm.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261218113907.2492733-1-praneesh.p@oss.qualcomm.com>
 References: <20261218113907.2492733-1-praneesh.p@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA0NiBTYWx0ZWRfX90BnHEDp+mp3
- iHPmot1m1VaXxArevCkx9y/dDetkaONHh4WSRak+RyVhTvQcMiY3g3/rr3V+A+7PQ3tp+lJYn3M
- ORMS2itfojq/MPBGDPEwKef17GjI8KI1gPJ0WyIO7rC/y/N1pPhaS27oAM0mIPyJeuassyrShlf
- hKwZF51JRuO6CAQlDe8DJMDRKEguE4lpNAFOU5C9zC7Uyj0cqRZqQYq8gC1+AtmyrMHiCzd1882
- dbXsNoezr8i0gkWx4D5lkJ/t4xDQNYdDjrnCTCNlzWZkcyyHrYoRshTLDjIae+mGyLZZP3NoXCe
- xCFGW/9kpODGp+Y0OauPH9BIfTCCECIyq4VuKbftLCw2fxQ63qcKaLvuIgUx1evmClMtR8t5ANn
- Ib7BbPF2ZCpUK0EFETMV4dfg0UHNlDaOBAHMKSypyX0+j9uTidYye5bCotczWcQ+6KFKpR8ToyE
- a+cihogTKzQ13jFEtYg==
-X-Proofpoint-ORIG-GUID: 9kmbMxsEqmitWDBi2bvPubMsf-xWP9Ps
-X-Authority-Analysis: v=2.4 cv=VOVIDNPX c=1 sm=1 tr=0 ts=6b251b75 cx=c_pps
+X-Authority-Analysis: v=2.4 cv=Kf9HIgYD c=1 sm=1 tr=0 ts=6b251b6f cx=c_pps
  a=cFYjgdjTJScbgFmBucgdfQ==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22 a=EUspDBNiAAAA:8
- a=XQQycZO109Q7AlTT-q0A:9 a=scEy_gLbYbu1JhEsrz4S:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA0NiBTYWx0ZWRfX0P5+P6qv2fM/
- rjByiQXYtTjn+6fL7m6tcJe32yQcVFDdQ4+e6Tyb+kD22gZdM4z8TgAhlbaZVZg5uUApojAe91w
- K3J/VdT1mb6S2E21JKX421A3OEYNtlQ=
-X-Proofpoint-GUID: 9kmbMxsEqmitWDBi2bvPubMsf-xWP9Ps
+ a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22 a=EUspDBNiAAAA:8
+ a=mHTJEncLIhPrJFQOezYA:9 a=7MSmUm1ia6U5tcmn:21 a=scEy_gLbYbu1JhEsrz4S:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA0NiBTYWx0ZWRfX6y8xjMJoaEWJ
+ O8XcI1YvcAueW5rORVeRtjPBYUKJQEdqh0lZk0No9TOLS/3a3859K1dipZcl2HWcG11wCrIU6D2
+ Vhxd5sQISHAvFw+J2Z/FworOKHHYFbukxK6JdgCjx97HHRpMwUd1EYeYjrNcmlG01T1USqG5/z+
+ C0X8kbo4l5jgReAuBcz2H1lL/mElqyy78N8Z+83BKInHYrWSeVgJIw38eO1UrXl3wL16nh53pre
+ lljH7dRAL3J3wJJWMOEGppwU1Yevc73rKFEYGO5gY7CP+ZwH+h4yHP2pPF++wfXD1t5FvE3cywN
+ BsPe7jp4QmH17lm7vb3r/+GsDiN3oRgeEkT11cSuUHtyKNW4fkioGhDZTf5wfYOmoU5iqqhoMXk
+ LMjrsK5HGsOsij2rHgNVMK/sNm/90MDPWtP8zTbTP0DAFy1s5hlManx0ZbDFO60ZXqCzM0H2nLu
+ EQEAD4PrewkzIcxWm9g==
+X-Proofpoint-ORIG-GUID: -weElNsANy4nOc39vw1xHuuBDGNTQr6A
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA0NiBTYWx0ZWRfXw9+6RSOFAaje
+ uQ3lqDMJ+PnJEcR/SBemFF+KFhBwSmwN0wU48hP8k2lI0NnzxbyPQwTLEjdV1lq4CuNXtfzRS7R
+ ROe7PFq7c5IMFfQAtRZKZD+e+OtENVE=
+X-Proofpoint-GUID: -weElNsANy4nOc39vw1xHuuBDGNTQr6A
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 bulkscore=0 suspectscore=0 adultscore=0 priorityscore=1501
- malwarescore=0 lowpriorityscore=0 clxscore=1015 phishscore=0 impostorscore=0
+ suspectscore=0 malwarescore=0 bulkscore=0 priorityscore=1501 impostorscore=0
+ adultscore=0 lowpriorityscore=0 phishscore=0 spamscore=0 clxscore=1015
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180046
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_033934_569332_CA33821D 
-X-CRM114-Status: GOOD (  18.76  )
+X-CRM114-CacheID: sfid-20261218_033929_985213_CA1EC19D 
+X-CRM114-Status: GOOD (  12.17  )
 X-Spam-Score: -2.8 (--)
 X-BeenThere: ath12k@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -150,531 +150,426 @@ X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Wi-Fi 7 and QCN9575 use the same default DSCP-to-TID mapping and table
-programming sequence, but their TCL register addresses and programming
-enable bits differ.
+Wi-Fi 7 and Wi-Fi 8 define accessors for the same hardware
+register table in separate headers. This duplicates the runtime
+selection already provided by ath12k_hw_regs.
 
-Move the Wi-Fi 7 implementation into ath12k_hal_tx_set_dscp_tid_map()
-and obtain the hardware-specific register values from the chipset
-table. Remove the generation-specific callback and populate the
-register values for both hardware generations. This preserves the
-Wi-Fi 7 mapping and prepares the shared programming path for QCN9575.
-
-Remove the unused HAL_TCL1_RING_FIELD_DSCP_TID_MAP and
-DSCP_TID_MAP_TBL_ENTRY_SIZE macros from the Wi-Fi 7 HAL while moving
-the DSCP-to-TID programming into common code.
+Move all register-table accessors from the generation headers to
+the common HAL header, including the existing Wi-Fi 7 accessors.
+Move the identical TCL offset helpers that depend only on these
+accessors as well. Preserve their expressions and argument
+evaluation. Register-table values and callers are unchanged.
 
 Tested-on: QCN9274 hw2.0 PCI WLAN.WBE.1.6-01243-QCAHKSWPL_SILICONZ-1
 Tested-on: WCN7850 hw2.0 PCI WLAN.HMT.1.1.c7-00108-QCAHMTSWPL_V1.0_V2.0_SILICONZ_UPSTREAM-3
 
 Signed-off-by: P Praneesh <praneesh.p@oss.qualcomm.com>
 ---
- drivers/net/wireless/ath/ath12k/hal.c         | 66 +++++++++++++-
- drivers/net/wireless/ath/ath12k/hal.h         | 38 +++++++-
- drivers/net/wireless/ath/ath12k/wifi7/hal.h   | 15 ---
- .../wireless/ath/ath12k/wifi7/hal_qcc2072.c   |  5 +-
- .../wireless/ath/ath12k/wifi7/hal_qcn9274.c   | 38 ++++++--
- .../net/wireless/ath/ath12k/wifi7/hal_tx.c    | 91 -------------------
- .../net/wireless/ath/ath12k/wifi7/hal_tx.h    |  1 -
- .../wireless/ath/ath12k/wifi7/hal_wcn7850.c   | 18 ++--
- .../wireless/ath/ath12k/wifi8/hal_qcn9575.c   |  4 +
- 9 files changed, 150 insertions(+), 126 deletions(-)
+ drivers/net/wireless/ath/ath12k/hal.h       |  99 ++++++++++++++
+ drivers/net/wireless/ath/ath12k/wifi7/hal.h | 139 --------------------
+ drivers/net/wireless/ath/ath12k/wifi8/hal.h |  67 ----------
+ 3 files changed, 99 insertions(+), 206 deletions(-)
 
-diff --git a/drivers/net/wireless/ath/ath12k/hal.c b/drivers/net/wireless/ath/ath12k/hal.c
-index 780007dca1c6..9d6c84f9ce15 100644
---- a/drivers/net/wireless/ath/ath12k/hal.c
-+++ b/drivers/net/wireless/ath/ath12k/hal.c
-@@ -53,7 +53,71 @@ u32 ath12k_hal_ce_get_desc_size(struct ath12k_hal *hal, enum hal_ce_desc type)
- 
- void ath12k_hal_tx_set_dscp_tid_map(struct ath12k_base *ab, int id)
- {
--	ab->hal.ops->tx_set_dscp_tid_map(ab, id);
-+	u8 hw_map_val[HAL_DSCP_TID_TBL_SIZE], dscp, tid;
-+	struct ath12k_hal *hal = &ab->hal;
-+	u32 ctrl_reg_val;
-+	u32 value;
-+	u32 addr;
-+	int i;
-+
-+	ctrl_reg_val = ath12k_hif_read32(ab, HAL_SEQ_WCSS_UMAC_TCL_REG(hal) +
-+					 HAL_TCL1_RING_CMN_CTRL_REG(hal));
-+	/* Enable read/write access */
-+	ctrl_reg_val |= HAL_TCL1_RING_CMN_CTRL_DSCP_TID_MAP_PROG_EN(hal);
-+	ath12k_hif_write32(ab, HAL_SEQ_WCSS_UMAC_TCL_REG(hal) +
-+			   HAL_TCL1_RING_CMN_CTRL_REG(hal), ctrl_reg_val);
-+
-+	addr = HAL_SEQ_WCSS_UMAC_TCL_REG(hal) + HAL_TCL1_RING_DSCP_TID_MAP(hal) +
-+	       (4 * id * (HAL_DSCP_TID_TBL_SIZE / 4));
-+
-+	/* Pack eight 3-bit DSCP-to-TID mappings into three bytes per iteration. */
-+	for (i = 0, dscp = 0; i < HAL_DSCP_TID_TBL_SIZE; i += 3) {
-+		tid = dscp2tid(dscp);
-+		value = u32_encode_bits(tid, HAL_TCL1_RING_FIELD_DSCP_TID_MAP0);
-+		dscp++;
-+
-+		tid = dscp2tid(dscp);
-+		value |= u32_encode_bits(tid, HAL_TCL1_RING_FIELD_DSCP_TID_MAP1);
-+		dscp++;
-+
-+		tid = dscp2tid(dscp);
-+		value |= u32_encode_bits(tid, HAL_TCL1_RING_FIELD_DSCP_TID_MAP2);
-+		dscp++;
-+
-+		tid = dscp2tid(dscp);
-+		value |= u32_encode_bits(tid, HAL_TCL1_RING_FIELD_DSCP_TID_MAP3);
-+		dscp++;
-+
-+		tid = dscp2tid(dscp);
-+		value |= u32_encode_bits(tid, HAL_TCL1_RING_FIELD_DSCP_TID_MAP4);
-+		dscp++;
-+
-+		tid = dscp2tid(dscp);
-+		value |= u32_encode_bits(tid, HAL_TCL1_RING_FIELD_DSCP_TID_MAP5);
-+		dscp++;
-+
-+		tid = dscp2tid(dscp);
-+		value |= u32_encode_bits(tid, HAL_TCL1_RING_FIELD_DSCP_TID_MAP6);
-+		dscp++;
-+
-+		tid = dscp2tid(dscp);
-+		value |= u32_encode_bits(tid, HAL_TCL1_RING_FIELD_DSCP_TID_MAP7);
-+		dscp++;
-+
-+		memcpy(&hw_map_val[i], &value, 3);
-+	}
-+
-+	for (i = 0; i < HAL_DSCP_TID_TBL_SIZE; i += 4) {
-+		ath12k_hif_write32(ab, addr, *(u32 *)&hw_map_val[i]);
-+		addr += 4;
-+	}
-+
-+	/* Disable read/write access */
-+	ctrl_reg_val = ath12k_hif_read32(ab, HAL_SEQ_WCSS_UMAC_TCL_REG(hal) +
-+					 HAL_TCL1_RING_CMN_CTRL_REG(hal));
-+	ctrl_reg_val &= ~HAL_TCL1_RING_CMN_CTRL_DSCP_TID_MAP_PROG_EN(hal);
-+	ath12k_hif_write32(ab, HAL_SEQ_WCSS_UMAC_TCL_REG(hal) +
-+			   HAL_TCL1_RING_CMN_CTRL_REG(hal), ctrl_reg_val);
- }
- EXPORT_SYMBOL(ath12k_hal_tx_set_dscp_tid_map);
- 
 diff --git a/drivers/net/wireless/ath/ath12k/hal.h b/drivers/net/wireless/ath/ath12k/hal.h
-index 4bd023dcfa00..ef6dacced731 100644
+index 63d662153b66..3434093ca4ab 100644
 --- a/drivers/net/wireless/ath/ath12k/hal.h
 +++ b/drivers/net/wireless/ath/ath12k/hal.h
-@@ -36,6 +36,15 @@ struct ath12k_base;
+@@ -1188,6 +1188,105 @@ struct ath12k_hw_regs {
+ 	u32 unified_fw_board_id_reg;
+ };
  
- #define HAL_DSCP_TID_TBL_SIZE			24
- 
-+#define HAL_TCL1_RING_FIELD_DSCP_TID_MAP0	GENMASK(2, 0)
-+#define HAL_TCL1_RING_FIELD_DSCP_TID_MAP1	GENMASK(5, 3)
-+#define HAL_TCL1_RING_FIELD_DSCP_TID_MAP2	GENMASK(8, 6)
-+#define HAL_TCL1_RING_FIELD_DSCP_TID_MAP3	GENMASK(11, 9)
-+#define HAL_TCL1_RING_FIELD_DSCP_TID_MAP4	GENMASK(14, 12)
-+#define HAL_TCL1_RING_FIELD_DSCP_TID_MAP5	GENMASK(17, 15)
-+#define HAL_TCL1_RING_FIELD_DSCP_TID_MAP6	GENMASK(20, 18)
-+#define HAL_TCL1_RING_FIELD_DSCP_TID_MAP7	GENMASK(23, 21)
++/* Accessors for the hardware register table. */
 +
- #define EHT_MAX_USER_INFO	4
- #define HAL_RX_MON_MAX_AGGR_SIZE	128
- #define HAL_MAX_UL_MU_USERS	37
-@@ -1186,6 +1195,10 @@ struct ath12k_hw_regs {
- 	u32 sw2reo_ring_base;
- 	u32 sw2reo1_ring_base;
- 
-+	u32 tcl_seq_wcss_umac_reg;
-+	u32 tcl1_ring_cmn_ctrl_reg;
-+	u32 tcl1_ring_cmn_ctrl_dscp_tid_map_prog_en;
-+	u32 tcl1_ring_dscp_tid_map;
- 	u32 reo_cmd_ring_base;
- 
- 	u32 reo_status_ring_base;
-@@ -1205,6 +1218,11 @@ struct ath12k_hw_regs {
- #define HAL_SEQ_WCSS_UMAC_CE1_DST_REG(hal)	((hal)->regs->umac_ce1_dest_reg_base)
- 
- /* TCL registers */
-+#define HAL_SEQ_WCSS_UMAC_TCL_REG(hal)	((hal)->regs->tcl_seq_wcss_umac_reg)
-+#define HAL_TCL1_RING_CMN_CTRL_REG(hal)	((hal)->regs->tcl1_ring_cmn_ctrl_reg)
-+#define HAL_TCL1_RING_CMN_CTRL_DSCP_TID_MAP_PROG_EN(hal) \
-+	((hal)->regs->tcl1_ring_cmn_ctrl_dscp_tid_map_prog_en)
-+#define HAL_TCL1_RING_DSCP_TID_MAP(hal)	((hal)->regs->tcl1_ring_dscp_tid_map)
- #define HAL_TCL1_RING_BASE_LSB(hal)		((hal)->regs->tcl1_ring_base_lsb)
- #define HAL_TCL1_RING_BASE_MSB(hal)		((hal)->regs->tcl1_ring_base_msb)
- #define HAL_TCL1_RING_ID(hal)			((hal)->regs->tcl1_ring_id)
-@@ -1441,6 +1459,25 @@ enum nl80211_he_ru_alloc ath12k_he_ru_tones_to_nl80211_he_ru_alloc(u16 ru_tones)
- 	return ret;
- }
- 
-+/*
-+ * dscp_tid_map - Default DSCP-TID mapping
-+ * =================
-+ * DSCP        TID
-+ * =================
-+ * 000xxx      0
-+ * 001xxx      1
-+ * 010xxx      2
-+ * 011xxx      3
-+ * 100xxx      4
-+ * 101xxx      5
-+ * 110xxx      6
-+ * 111xxx      7
-+ */
-+static inline u8 dscp2tid(u8 dscp)
-+{
-+	return dscp >> 3;
-+}
++/* CE registers */
++#define HAL_SEQ_WCSS_UMAC_CE0_SRC_REG(hal)	((hal)->regs->umac_ce0_src_reg_base)
++#define HAL_SEQ_WCSS_UMAC_CE0_DST_REG(hal)	((hal)->regs->umac_ce0_dest_reg_base)
++#define HAL_SEQ_WCSS_UMAC_CE1_SRC_REG(hal)	((hal)->regs->umac_ce1_src_reg_base)
++#define HAL_SEQ_WCSS_UMAC_CE1_DST_REG(hal)	((hal)->regs->umac_ce1_dest_reg_base)
 +
- struct ath12k_hw_version_map {
- 	const struct hal_ops *hal_ops;
- 	u32 hal_desc_sz;
-@@ -1492,7 +1529,6 @@ struct hal_ops {
- 	void (*set_link_desc_addr)(struct ath12k_hal *hal,
- 				   struct hal_wbm_link_desc *desc, u32 cookie,
- 				   dma_addr_t paddr);
--	void (*tx_set_dscp_tid_map)(struct ath12k_base *ab, int id);
- 	void (*tx_configure_bank_register)(struct ath12k_base *ab,
- 					   u32 bank_config, u8 bank_id);
- 	void (*reoq_lut_addr_read_enable)(struct ath12k_base *ab);
++/* TCL registers */
++#define HAL_TCL1_RING_BASE_LSB(hal)		((hal)->regs->tcl1_ring_base_lsb)
++#define HAL_TCL1_RING_BASE_MSB(hal)		((hal)->regs->tcl1_ring_base_msb)
++#define HAL_TCL1_RING_ID(hal)			((hal)->regs->tcl1_ring_id)
++#define HAL_TCL1_RING_MISC(hal)			((hal)->regs->tcl1_ring_misc)
++#define HAL_TCL1_RING_TP_ADDR_LSB(hal)		((hal)->regs->tcl1_ring_tp_addr_lsb)
++#define HAL_TCL1_RING_TP_ADDR_MSB(hal)		((hal)->regs->tcl1_ring_tp_addr_msb)
++#define HAL_TCL1_RING_CONSUMER_INT_SETUP_IX0(hal) \
++	((hal)->regs->tcl1_ring_consumer_int_setup_ix0)
++#define HAL_TCL1_RING_CONSUMER_INT_SETUP_IX1(hal) \
++	((hal)->regs->tcl1_ring_consumer_int_setup_ix1)
++#define HAL_TCL1_RING_MSI1_BASE_LSB(hal)	((hal)->regs->tcl1_ring_msi1_base_lsb)
++#define HAL_TCL1_RING_MSI1_BASE_MSB(hal)	((hal)->regs->tcl1_ring_msi1_base_msb)
++#define HAL_TCL1_RING_MSI1_DATA(hal)		((hal)->regs->tcl1_ring_msi1_data)
++#define HAL_TCL2_RING_BASE_LSB(hal)		((hal)->regs->tcl2_ring_base_lsb)
++#define HAL_TCL_RING_BASE_LSB(hal)		((hal)->regs->tcl_ring_base_lsb)
++#define HAL_TCL1_RING_MSI1_BASE_LSB_OFFSET(hal) ({ typeof(hal) _hal = (hal); \
++	(HAL_TCL1_RING_MSI1_BASE_LSB(_hal) - HAL_TCL1_RING_BASE_LSB(_hal)); })
++#define HAL_TCL1_RING_MSI1_BASE_MSB_OFFSET(hal) ({ typeof(hal) _hal = (hal); \
++	(HAL_TCL1_RING_MSI1_BASE_MSB(_hal) - HAL_TCL1_RING_BASE_LSB(_hal)); })
++#define HAL_TCL1_RING_MSI1_DATA_OFFSET(hal) ({ typeof(hal) _hal = (hal); \
++	(HAL_TCL1_RING_MSI1_DATA(_hal) - HAL_TCL1_RING_BASE_LSB(_hal)); })
++#define HAL_TCL1_RING_BASE_MSB_OFFSET(hal) ({ typeof(hal) _hal = (hal); \
++	(HAL_TCL1_RING_BASE_MSB(_hal) - HAL_TCL1_RING_BASE_LSB(_hal)); })
++#define HAL_TCL1_RING_ID_OFFSET(hal) ({ typeof(hal) _hal = (hal); \
++	(HAL_TCL1_RING_ID(_hal) - HAL_TCL1_RING_BASE_LSB(_hal)); })
++#define HAL_TCL1_RING_CONSR_INT_SETUP_IX0_OFFSET(hal) ({ typeof(hal) _hal = (hal); \
++	(HAL_TCL1_RING_CONSUMER_INT_SETUP_IX0(_hal) - HAL_TCL1_RING_BASE_LSB(_hal)); })
++#define HAL_TCL1_RING_CONSR_INT_SETUP_IX1_OFFSET(hal) ({ typeof(hal) _hal = (hal); \
++	(HAL_TCL1_RING_CONSUMER_INT_SETUP_IX1(_hal) - HAL_TCL1_RING_BASE_LSB(_hal)); })
++#define HAL_TCL1_RING_TP_ADDR_LSB_OFFSET(hal) ({ typeof(hal) _hal = (hal); \
++	(HAL_TCL1_RING_TP_ADDR_LSB(_hal) - HAL_TCL1_RING_BASE_LSB(_hal)); })
++#define HAL_TCL1_RING_TP_ADDR_MSB_OFFSET(hal) ({ typeof(hal) _hal = (hal); \
++	(HAL_TCL1_RING_TP_ADDR_MSB(_hal) - HAL_TCL1_RING_BASE_LSB(_hal)); })
++#define HAL_TCL1_RING_MISC_OFFSET(hal) ({ typeof(hal) _hal = (hal); \
++	(HAL_TCL1_RING_MISC(_hal) - HAL_TCL1_RING_BASE_LSB(_hal)); })
++#define HAL_TCL_STATUS_RING_BASE_LSB(hal)	((hal)->regs->tcl_status_ring_base_lsb)
++
++/* REO registers */
++#define HAL_REO1_MISC_CTRL_ADDR(hal)		((hal)->regs->reo1_misc_ctrl_addr)
++#define HAL_REO1_QDESC_ADDR(hal)		((hal)->regs->reo1_qdesc_addr)
++#define HAL_REO1_QDESC_MAX_PEERID(hal)		((hal)->regs->reo1_qdesc_max_peerid)
++#define HAL_REO1_SW_COOKIE_CFG0(hal)		((hal)->regs->reo1_sw_cookie_cfg0)
++#define HAL_REO1_SW_COOKIE_CFG1(hal)		((hal)->regs->reo1_sw_cookie_cfg1)
++#define HAL_REO1_QDESC_LUT_BASE0(hal)		((hal)->regs->reo1_qdesc_lut_base0)
++#define HAL_REO1_QDESC_LUT_BASE1(hal)		((hal)->regs->reo1_qdesc_lut_base1)
++#define HAL_REO1_RING_BASE_LSB(hal)		((hal)->regs->reo1_ring_base_lsb)
++#define HAL_REO1_RING_BASE_MSB(hal)		((hal)->regs->reo1_ring_base_msb)
++#define HAL_REO1_RING_ID(hal)			((hal)->regs->reo1_ring_id)
++#define HAL_REO1_RING_MISC(hal)			((hal)->regs->reo1_ring_misc)
++#define HAL_REO1_RING_HP_ADDR_LSB(hal)		((hal)->regs->reo1_ring_hp_addr_lsb)
++#define HAL_REO1_RING_HP_ADDR_MSB(hal)		((hal)->regs->reo1_ring_hp_addr_msb)
++#define HAL_REO1_RING_PRODUCER_INT_SETUP(hal) ((hal)->regs->reo1_ring_producer_int_setup)
++#define HAL_REO1_RING_MSI1_BASE_LSB(hal)	((hal)->regs->reo1_ring_msi1_base_lsb)
++#define HAL_REO1_RING_MSI1_BASE_MSB(hal)	((hal)->regs->reo1_ring_msi1_base_msb)
++#define HAL_REO1_RING_MSI1_DATA(hal)		((hal)->regs->reo1_ring_msi1_data)
++#define HAL_REO2_RING_BASE_LSB(hal)		((hal)->regs->reo2_ring_base)
++#define HAL_REO1_AGING_THRESH_IX_0(hal)		((hal)->regs->reo1_aging_thres_ix0)
++#define HAL_REO1_AGING_THRESH_IX_1(hal)		((hal)->regs->reo1_aging_thres_ix1)
++#define HAL_REO1_AGING_THRESH_IX_2(hal)		((hal)->regs->reo1_aging_thres_ix2)
++#define HAL_REO1_AGING_THRESH_IX_3(hal)		((hal)->regs->reo1_aging_thres_ix3)
++#define HAL_REO_SW0_RING_BASE_LSB(hal)		((hal)->regs->reo2_sw0_ring_base)
++#define HAL_REO_CMD_RING_BASE_LSB(hal)		((hal)->regs->reo_cmd_ring_base)
++#define HAL_SW2REO_RING_BASE_LSB(hal)		((hal)->regs->sw2reo_ring_base)
++#define HAL_SW2REO1_RING_BASE_LSB(hal)		((hal)->regs->sw2reo1_ring_base)
++#define HAL_REO_STATUS_RING_BASE_LSB(hal)	((hal)->regs->reo_status_ring_base)
++
++/* WBM registers */
++#define HAL_WBM_PPE_RELEASE_RING_BASE_LSB(hal)	((hal)->regs->ppe_rel_ring_base)
++#define HAL_WBM_IDLE_LINK_RING_BASE_LSB(hal)	((hal)->regs->wbm_idle_ring_base_lsb)
++#define HAL_WBM_IDLE_LINK_RING_MISC_ADDR(hal)	((hal)->regs->wbm_idle_ring_misc_addr)
++#define HAL_WBM_R0_IDLE_LIST_CONTROL_ADDR(hal)	((hal)->regs->wbm_r0_idle_list_cntl_addr)
++#define HAL_WBM_R0_IDLE_LIST_SIZE_ADDR(hal)	((hal)->regs->wbm_r0_idle_list_size_addr)
++#define HAL_WBM_SCATTERED_RING_BASE_LSB(hal)	((hal)->regs->wbm_scattered_ring_base_lsb)
++#define HAL_WBM_SCATTERED_RING_BASE_MSB(hal)	((hal)->regs->wbm_scattered_ring_base_msb)
++#define HAL_WBM_SCATTERED_DESC_PTR_HEAD_INFO_IX0(hal) \
++	((hal)->regs->wbm_scattered_desc_head_info_ix0)
++#define HAL_WBM_SCATTERED_DESC_PTR_HEAD_INFO_IX1(hal) \
++	((hal)->regs->wbm_scattered_desc_head_info_ix1)
++#define HAL_WBM_SCATTERED_DESC_PTR_TAIL_INFO_IX0(hal) \
++	((hal)->regs->wbm_scattered_desc_tail_info_ix0)
++#define HAL_WBM_SCATTERED_DESC_PTR_TAIL_INFO_IX1(hal) \
++	((hal)->regs->wbm_scattered_desc_tail_info_ix1)
++#define HAL_WBM_SCATTERED_DESC_PTR_HP_ADDR(hal) \
++	((hal)->regs->wbm_scattered_desc_ptr_hp_addr)
++#define HAL_WBM_SW_RELEASE_RING_BASE_LSB(hal) ((hal)->regs->wbm_sw_release_ring_base_lsb)
++#define HAL_WBM_SW1_RELEASE_RING_BASE_LSB(hal) \
++	((hal)->regs->wbm_sw1_release_ring_base_lsb)
++#define HAL_WBM0_RELEASE_RING_BASE_LSB(hal)	((hal)->regs->wbm0_release_ring_base_lsb)
++#define HAL_WBM1_RELEASE_RING_BASE_LSB(hal)	((hal)->regs->wbm1_release_ring_base_lsb)
++
+ /* HAL context to be used to access SRNG APIs (currently used by data path
+  * and transport (CE) modules)
+  */
 diff --git a/drivers/net/wireless/ath/ath12k/wifi7/hal.h b/drivers/net/wireless/ath/ath12k/wifi7/hal.h
-index 73112e30704c..93583967b269 100644
+index eb0755ad3a73..4764fb4144d6 100644
 --- a/drivers/net/wireless/ath/ath12k/wifi7/hal.h
 +++ b/drivers/net/wireless/ath/ath12k/wifi7/hal.h
-@@ -25,15 +25,10 @@
- /* WCSS Relative address */
- #define HAL_SEQ_WCSS_CMEM_OFFSET		0x00100000
+@@ -27,14 +27,6 @@
  #define HAL_SEQ_WCSS_UMAC_OFFSET		0x00a00000
--#define HAL_SEQ_WCSS_UMAC_TCL_REG		0x00a44000
+ #define HAL_SEQ_WCSS_UMAC_REO_REG		0x00a38000
+ #define HAL_SEQ_WCSS_UMAC_TCL_REG		0x00a44000
+-#define HAL_SEQ_WCSS_UMAC_CE0_SRC_REG(hal) \
+-	((hal)->regs->umac_ce0_src_reg_base)
+-#define HAL_SEQ_WCSS_UMAC_CE0_DST_REG(hal) \
+-	((hal)->regs->umac_ce0_dest_reg_base)
+-#define HAL_SEQ_WCSS_UMAC_CE1_SRC_REG(hal) \
+-	((hal)->regs->umac_ce1_src_reg_base)
+-#define HAL_SEQ_WCSS_UMAC_CE1_DST_REG(hal) \
+-	((hal)->regs->umac_ce1_dest_reg_base)
  #define HAL_SEQ_WCSS_UMAC_WBM_REG		0x00a34000
  
  #define HAL_TCL_SW_CONFIG_BANK_ADDR		0x00a4408c
+@@ -43,53 +35,6 @@
+ #define HAL_TCL1_RING_CMN_CTRL_REG		0x00000020
+ #define HAL_TCL1_RING_DSCP_TID_MAP		0x00000240
  
--/* SW2TCL(x) R0 ring configuration address */
--#define HAL_TCL1_RING_CMN_CTRL_REG		0x00000020
--#define HAL_TCL1_RING_DSCP_TID_MAP		0x00000240
+-#define HAL_TCL1_RING_BASE_LSB(hal) \
+-	((hal)->regs->tcl1_ring_base_lsb)
+-#define HAL_TCL1_RING_BASE_MSB(hal) \
+-	((hal)->regs->tcl1_ring_base_msb)
+-#define HAL_TCL1_RING_ID(hal)		((hal)->regs->tcl1_ring_id)
+-#define HAL_TCL1_RING_MISC(hal) \
+-	((hal)->regs->tcl1_ring_misc)
+-#define HAL_TCL1_RING_TP_ADDR_LSB(hal) \
+-	((hal)->regs->tcl1_ring_tp_addr_lsb)
+-#define HAL_TCL1_RING_TP_ADDR_MSB(hal) \
+-	((hal)->regs->tcl1_ring_tp_addr_msb)
+-#define HAL_TCL1_RING_CONSUMER_INT_SETUP_IX0(hal) \
+-	((hal)->regs->tcl1_ring_consumer_int_setup_ix0)
+-#define HAL_TCL1_RING_CONSUMER_INT_SETUP_IX1(hal) \
+-	((hal)->regs->tcl1_ring_consumer_int_setup_ix1)
+-#define HAL_TCL1_RING_MSI1_BASE_LSB(hal) \
+-	((hal)->regs->tcl1_ring_msi1_base_lsb)
+-#define HAL_TCL1_RING_MSI1_BASE_MSB(hal) \
+-	((hal)->regs->tcl1_ring_msi1_base_msb)
+-#define HAL_TCL1_RING_MSI1_DATA(hal) \
+-	((hal)->regs->tcl1_ring_msi1_data)
+-#define HAL_TCL2_RING_BASE_LSB(hal) \
+-	((hal)->regs->tcl2_ring_base_lsb)
+-#define HAL_TCL_RING_BASE_LSB(hal) \
+-	((hal)->regs->tcl_ring_base_lsb)
+-
+-#define HAL_TCL1_RING_MSI1_BASE_LSB_OFFSET(hal) ({ typeof(hal) _hal = (hal); \
+-	(HAL_TCL1_RING_MSI1_BASE_LSB(_hal) - HAL_TCL1_RING_BASE_LSB(_hal)); })
+-#define HAL_TCL1_RING_MSI1_BASE_MSB_OFFSET(hal)	({ typeof(hal) _hal = (hal); \
+-	(HAL_TCL1_RING_MSI1_BASE_MSB(_hal) - HAL_TCL1_RING_BASE_LSB(_hal)); })
+-#define HAL_TCL1_RING_MSI1_DATA_OFFSET(hal) ({ typeof(hal) _hal = (hal); \
+-	(HAL_TCL1_RING_MSI1_DATA(_hal) - HAL_TCL1_RING_BASE_LSB(_hal)); })
+-#define HAL_TCL1_RING_BASE_MSB_OFFSET(hal) ({ typeof(hal) _hal = (hal); \
+-	(HAL_TCL1_RING_BASE_MSB(_hal) - HAL_TCL1_RING_BASE_LSB(_hal)); })
+-#define HAL_TCL1_RING_ID_OFFSET(hal) ({ typeof(hal) _hal = (hal); \
+-	(HAL_TCL1_RING_ID(_hal) - HAL_TCL1_RING_BASE_LSB(_hal)); })
+-#define HAL_TCL1_RING_CONSR_INT_SETUP_IX0_OFFSET(hal) ({ typeof(hal) _hal = (hal); \
+-	(HAL_TCL1_RING_CONSUMER_INT_SETUP_IX0(_hal) - HAL_TCL1_RING_BASE_LSB(_hal)); })
+-#define HAL_TCL1_RING_CONSR_INT_SETUP_IX1_OFFSET(hal) ({ typeof(hal) _hal = (hal); \
+-	(HAL_TCL1_RING_CONSUMER_INT_SETUP_IX1(_hal) - HAL_TCL1_RING_BASE_LSB(_hal)); })
+-#define HAL_TCL1_RING_TP_ADDR_LSB_OFFSET(hal) ({ typeof(hal) _hal = (hal); \
+-	(HAL_TCL1_RING_TP_ADDR_LSB(_hal) - HAL_TCL1_RING_BASE_LSB(_hal)); })
+-#define HAL_TCL1_RING_TP_ADDR_MSB_OFFSET(hal) ({ typeof(hal) _hal = (hal); \
+-	(HAL_TCL1_RING_TP_ADDR_MSB(_hal) - HAL_TCL1_RING_BASE_LSB(_hal)); })
+-#define HAL_TCL1_RING_MISC_OFFSET(hal) ({ typeof(hal) _hal = (hal); \
+-	(HAL_TCL1_RING_MISC(_hal) - HAL_TCL1_RING_BASE_LSB(_hal)); })
 -
  /* SW2TCL(x) R2 ring pointers (head/tail) address */
  #define HAL_TCL1_RING_HP			0x00002000
  #define HAL_TCL1_RING_TP			0x00002004
-@@ -136,16 +131,6 @@
- #define HAL_TCL1_RING_CONSR_INT_SETUP_IX1_LOW_THOLD	GENMASK(15, 0)
- #define HAL_TCL1_RING_MSI1_BASE_MSB_MSI1_ENABLE		BIT(8)
- #define HAL_TCL1_RING_MSI1_BASE_MSB_ADDR		GENMASK(7, 0)
--#define HAL_TCL1_RING_CMN_CTRL_DSCP_TID_MAP_PROG_EN	BIT(23)
--#define HAL_TCL1_RING_FIELD_DSCP_TID_MAP		GENMASK(31, 0)
--#define HAL_TCL1_RING_FIELD_DSCP_TID_MAP0		GENMASK(2, 0)
--#define HAL_TCL1_RING_FIELD_DSCP_TID_MAP1		GENMASK(5, 3)
--#define HAL_TCL1_RING_FIELD_DSCP_TID_MAP2		GENMASK(8, 6)
--#define HAL_TCL1_RING_FIELD_DSCP_TID_MAP3		GENMASK(11, 9)
--#define HAL_TCL1_RING_FIELD_DSCP_TID_MAP4		GENMASK(14, 12)
--#define HAL_TCL1_RING_FIELD_DSCP_TID_MAP5		GENMASK(17, 15)
--#define HAL_TCL1_RING_FIELD_DSCP_TID_MAP6		GENMASK(20, 18)
--#define HAL_TCL1_RING_FIELD_DSCP_TID_MAP7		GENMASK(23, 21)
+@@ -100,8 +45,6 @@
+ 		(HAL_TCL1_RING_TP - HAL_TCL1_RING_HP)
  
- /* REO ring field mask and offset */
- #define HAL_REO1_RING_BASE_MSB_RING_SIZE		GENMASK(27, 8)
-diff --git a/drivers/net/wireless/ath/ath12k/wifi7/hal_qcc2072.c b/drivers/net/wireless/ath/ath12k/wifi7/hal_qcc2072.c
-index 2f6f50f1a72b..872488c6cfe1 100644
---- a/drivers/net/wireless/ath/ath12k/wifi7/hal_qcc2072.c
-+++ b/drivers/net/wireless/ath/ath12k/wifi7/hal_qcc2072.c
-@@ -95,6 +95,10 @@ const struct ath12k_hw_regs qcc2072_regs = {
+ /* TCL STATUS ring address */
+-#define HAL_TCL_STATUS_RING_BASE_LSB(hal) \
+-	((hal)->regs->tcl_status_ring_base_lsb)
+ #define HAL_TCL_STATUS_RING_HP			0x00002048
  
- 	.qrtr_node_id = 0x1e03300,
- 	.reo_seq_wcss_umac_reg = 0x00a38000,
-+	.tcl_seq_wcss_umac_reg = 0x00a44000,
-+	.tcl1_ring_cmn_ctrl_reg = 0x00000020,
-+	.tcl1_ring_cmn_ctrl_dscp_tid_map_prog_en = BIT(23),
-+	.tcl1_ring_dscp_tid_map = 0x00000240,
- };
+ /* PPE2TCL1 Ring address */
+@@ -109,43 +52,14 @@
+ #define HAL_TCL_PPE2TCL1_RING_HP		0x00002038
  
- static void ath12k_hal_rx_desc_set_msdu_len_qcc2072(struct hal_rx_desc *desc, u16 len)
-@@ -485,7 +489,6 @@ const struct hal_ops hal_qcc2072_ops = {
- 	.ce_dst_set_desc = ath12k_wifi7_hal_ce_dst_set_desc,
- 	.ce_dst_status_get_length = ath12k_wifi7_hal_ce_dst_status_get_length,
- 	.set_link_desc_addr = ath12k_wifi7_hal_set_link_desc_addr,
--	.tx_set_dscp_tid_map = ath12k_wifi7_hal_tx_set_dscp_tid_map,
- 	.tx_configure_bank_register =
- 				ath12k_wifi7_hal_tx_configure_bank_register,
- 	.reoq_lut_addr_read_enable = ath12k_wifi7_hal_reoq_lut_addr_read_enable,
-diff --git a/drivers/net/wireless/ath/ath12k/wifi7/hal_qcn9274.c b/drivers/net/wireless/ath/ath12k/wifi7/hal_qcn9274.c
-index d2885a0f815b..f7c3f3719d19 100644
---- a/drivers/net/wireless/ath/ath12k/wifi7/hal_qcn9274.c
-+++ b/drivers/net/wireless/ath/ath12k/wifi7/hal_qcn9274.c
-@@ -300,6 +300,10 @@ const struct ath12k_hw_regs qcn9274_v1_regs = {
+ /* WBM PPE Release Ring address */
+-#define HAL_WBM_PPE_RELEASE_RING_BASE_LSB(hal) \
+-	((hal)->regs->ppe_rel_ring_base)
+ #define HAL_WBM_PPE_RELEASE_RING_HP		0x00003020
  
- 	.qrtr_node_id = 0x1e03164,
- 	.reo_seq_wcss_umac_reg = 0x00a38000,
-+	.tcl_seq_wcss_umac_reg = 0x00a44000,
-+	.tcl1_ring_cmn_ctrl_reg = 0x00000020,
-+	.tcl1_ring_cmn_ctrl_dscp_tid_map_prog_en = BIT(23),
-+	.tcl1_ring_dscp_tid_map = 0x00000240,
- };
- 
- const struct ath12k_hw_regs qcn9274_v2_regs = {
-@@ -396,6 +400,10 @@ const struct ath12k_hw_regs qcn9274_v2_regs = {
- 
- 	.qrtr_node_id = 0x1e03164,
- 	.reo_seq_wcss_umac_reg = 0x00a38000,
-+	.tcl_seq_wcss_umac_reg = 0x00a44000,
-+	.tcl1_ring_cmn_ctrl_reg = 0x00000020,
-+	.tcl1_ring_cmn_ctrl_dscp_tid_map_prog_en = BIT(23),
-+	.tcl1_ring_dscp_tid_map = 0x00000240,
- };
- 
- const struct ath12k_hw_regs ipq5332_regs = {
-@@ -485,10 +493,18 @@ const struct ath12k_hw_regs ipq5332_regs = {
- 	.umac_ce1_dest_reg_base = 0x00743000 -
- 		HAL_IPQ5332_CE_WFSS_REG_BASE,
- 	.reo_seq_wcss_umac_reg = 0x00a38000,
-+	.tcl_seq_wcss_umac_reg = 0x00a44000,
-+	.tcl1_ring_cmn_ctrl_reg = 0x00000020,
-+	.tcl1_ring_cmn_ctrl_dscp_tid_map_prog_en = BIT(23),
-+	.tcl1_ring_dscp_tid_map = 0x00000240,
- };
- 
- const struct ath12k_hw_regs ipq5424_regs = {
- 	/* SW2TCL(x) R0 ring configuration address */
-+	.tcl_seq_wcss_umac_reg = 0x00a44000,
-+	.tcl1_ring_cmn_ctrl_reg = 0x00000020,
-+	.tcl1_ring_cmn_ctrl_dscp_tid_map_prog_en = BIT(23),
-+	.tcl1_ring_dscp_tid_map = 0x00000240,
- 	.tcl1_ring_id = 0x00000918,
- 	.tcl1_ring_misc = 0x00000920,
- 	.tcl1_ring_tp_addr_lsb = 0x0000092c,
-@@ -578,6 +594,10 @@ const struct ath12k_hw_regs ipq5424_regs = {
- 
- const struct ath12k_hw_regs qcn6432_regs = {
- 	/* SW2TCL(x) R0 ring configuration address */
-+	.tcl_seq_wcss_umac_reg = 0x00a44000,
-+	.tcl1_ring_cmn_ctrl_reg = 0x00000020,
-+	.tcl1_ring_cmn_ctrl_dscp_tid_map_prog_en = BIT(23),
-+	.tcl1_ring_dscp_tid_map = 0x00000240,
- 	.tcl1_ring_id = 0x00000918,
- 	.tcl1_ring_misc = 0x00000920,
- 	.tcl1_ring_tp_addr_lsb = 0x0000092c,
-@@ -1126,18 +1146,19 @@ static int ath12k_hal_srng_create_config_qcn9274(struct ath12k_hal *hal)
- 	s->reg_start[1] = HAL_SEQ_WCSS_UMAC_REO_REG(hal) + HAL_REO_STATUS_HP;
- 
- 	s = &hal->srng_config[HAL_TCL_DATA];
--	s->reg_start[0] = HAL_SEQ_WCSS_UMAC_TCL_REG + HAL_TCL1_RING_BASE_LSB(hal);
--	s->reg_start[1] = HAL_SEQ_WCSS_UMAC_TCL_REG + HAL_TCL1_RING_HP;
-+	s->reg_start[0] = HAL_SEQ_WCSS_UMAC_TCL_REG(hal) + HAL_TCL1_RING_BASE_LSB(hal);
-+	s->reg_start[1] = HAL_SEQ_WCSS_UMAC_TCL_REG(hal) + HAL_TCL1_RING_HP;
- 	s->reg_size[0] = HAL_TCL2_RING_BASE_LSB(hal) - HAL_TCL1_RING_BASE_LSB(hal);
- 	s->reg_size[1] = HAL_TCL2_RING_HP - HAL_TCL1_RING_HP;
- 
- 	s = &hal->srng_config[HAL_TCL_CMD];
--	s->reg_start[0] = HAL_SEQ_WCSS_UMAC_TCL_REG + HAL_TCL_RING_BASE_LSB(hal);
--	s->reg_start[1] = HAL_SEQ_WCSS_UMAC_TCL_REG + HAL_TCL_RING_HP;
-+	s->reg_start[0] = HAL_SEQ_WCSS_UMAC_TCL_REG(hal) + HAL_TCL_RING_BASE_LSB(hal);
-+	s->reg_start[1] = HAL_SEQ_WCSS_UMAC_TCL_REG(hal) + HAL_TCL_RING_HP;
- 
- 	s = &hal->srng_config[HAL_TCL_STATUS];
--	s->reg_start[0] = HAL_SEQ_WCSS_UMAC_TCL_REG + HAL_TCL_STATUS_RING_BASE_LSB(hal);
--	s->reg_start[1] = HAL_SEQ_WCSS_UMAC_TCL_REG + HAL_TCL_STATUS_RING_HP;
-+	s->reg_start[0] = HAL_SEQ_WCSS_UMAC_TCL_REG(hal) +
-+			  HAL_TCL_STATUS_RING_BASE_LSB(hal);
-+	s->reg_start[1] = HAL_SEQ_WCSS_UMAC_TCL_REG(hal) + HAL_TCL_STATUS_RING_HP;
- 
- 	s = &hal->srng_config[HAL_CE_SRC];
- 	s->reg_start[0] = HAL_SEQ_WCSS_UMAC_CE0_SRC_REG(hal) + HAL_CE_DST_RING_BASE_LSB;
-@@ -1190,8 +1211,8 @@ static int ath12k_hal_srng_create_config_qcn9274(struct ath12k_hal *hal)
- 	 * RXDMA_RX_MONITOR_BUF, TX_MONITOR_BUF, TX_MONITOR_DST, SW2RXDMA
- 	 */
- 	s = &hal->srng_config[HAL_PPE2TCL];
--	s->reg_start[0] = HAL_SEQ_WCSS_UMAC_TCL_REG + HAL_TCL_PPE2TCL1_RING_BASE_LSB;
--	s->reg_start[1] = HAL_SEQ_WCSS_UMAC_TCL_REG + HAL_TCL_PPE2TCL1_RING_HP;
-+	s->reg_start[0] = HAL_SEQ_WCSS_UMAC_TCL_REG(hal) + HAL_TCL_PPE2TCL1_RING_BASE_LSB;
-+	s->reg_start[1] = HAL_SEQ_WCSS_UMAC_TCL_REG(hal) + HAL_TCL_PPE2TCL1_RING_HP;
- 
- 	s = &hal->srng_config[HAL_PPE_RELEASE];
- 	s->reg_start[0] = HAL_SEQ_WCSS_UMAC_WBM_REG +
-@@ -1244,7 +1265,6 @@ const struct hal_ops hal_qcn9274_ops = {
- 	.ce_dst_set_desc = ath12k_wifi7_hal_ce_dst_set_desc,
- 	.ce_dst_status_get_length = ath12k_wifi7_hal_ce_dst_status_get_length,
- 	.set_link_desc_addr = ath12k_wifi7_hal_set_link_desc_addr,
--	.tx_set_dscp_tid_map = ath12k_wifi7_hal_tx_set_dscp_tid_map,
- 	.tx_configure_bank_register =
- 				ath12k_wifi7_hal_tx_configure_bank_register,
- 	.reoq_lut_addr_read_enable = ath12k_wifi7_hal_reoq_lut_addr_read_enable,
-diff --git a/drivers/net/wireless/ath/ath12k/wifi7/hal_tx.c b/drivers/net/wireless/ath/ath12k/wifi7/hal_tx.c
-index def540529872..5bf37c5e10c5 100644
---- a/drivers/net/wireless/ath/ath12k/wifi7/hal_tx.c
-+++ b/drivers/net/wireless/ath/ath12k/wifi7/hal_tx.c
-@@ -9,26 +9,6 @@
- #include "../hif.h"
- #include "hal.h"
- 
--#define DSCP_TID_MAP_TBL_ENTRY_SIZE 64
+ /* REO2SW(x) R0 ring configuration address */
+ #define HAL_REO1_GEN_ENABLE			0x00000000
+-#define HAL_REO1_MISC_CTRL_ADDR(hal) \
+-	((hal)->regs->reo1_misc_ctrl_addr)
+ #define HAL_REO1_DEST_RING_CTRL_IX_0		0x00000004
+ #define HAL_REO1_DEST_RING_CTRL_IX_1		0x00000008
+ #define HAL_REO1_DEST_RING_CTRL_IX_2		0x0000000c
+ #define HAL_REO1_DEST_RING_CTRL_IX_3		0x00000010
+-#define HAL_REO1_QDESC_ADDR(hal)		((hal)->regs->reo1_qdesc_addr)
+-#define HAL_REO1_QDESC_MAX_PEERID(hal)	((hal)->regs->reo1_qdesc_max_peerid)
+-#define HAL_REO1_SW_COOKIE_CFG0(hal)	((hal)->regs->reo1_sw_cookie_cfg0)
+-#define HAL_REO1_SW_COOKIE_CFG1(hal)	((hal)->regs->reo1_sw_cookie_cfg1)
+-#define HAL_REO1_QDESC_LUT_BASE0(hal)	((hal)->regs->reo1_qdesc_lut_base0)
+-#define HAL_REO1_QDESC_LUT_BASE1(hal)	((hal)->regs->reo1_qdesc_lut_base1)
+-#define HAL_REO1_RING_BASE_LSB(hal)	((hal)->regs->reo1_ring_base_lsb)
+-#define HAL_REO1_RING_BASE_MSB(hal)	((hal)->regs->reo1_ring_base_msb)
+-#define HAL_REO1_RING_ID(hal)		((hal)->regs->reo1_ring_id)
+-#define HAL_REO1_RING_MISC(hal)		((hal)->regs->reo1_ring_misc)
+-#define HAL_REO1_RING_HP_ADDR_LSB(hal)	((hal)->regs->reo1_ring_hp_addr_lsb)
+-#define HAL_REO1_RING_HP_ADDR_MSB(hal)	((hal)->regs->reo1_ring_hp_addr_msb)
+-#define HAL_REO1_RING_PRODUCER_INT_SETUP(hal) \
+-	((hal)->regs->reo1_ring_producer_int_setup)
+-#define HAL_REO1_RING_MSI1_BASE_LSB(hal)	\
+-	((hal)->regs->reo1_ring_msi1_base_lsb)
+-#define HAL_REO1_RING_MSI1_BASE_MSB(hal)	\
+-	((hal)->regs->reo1_ring_msi1_base_msb)
+-#define HAL_REO1_RING_MSI1_DATA(hal)	((hal)->regs->reo1_ring_msi1_data)
+-#define HAL_REO2_RING_BASE_LSB(hal)	((hal)->regs->reo2_ring_base)
+-#define HAL_REO1_AGING_THRESH_IX_0(hal)	((hal)->regs->reo1_aging_thres_ix0)
+-#define HAL_REO1_AGING_THRESH_IX_1(hal)	((hal)->regs->reo1_aging_thres_ix1)
+-#define HAL_REO1_AGING_THRESH_IX_2(hal)	((hal)->regs->reo1_aging_thres_ix2)
+-#define HAL_REO1_AGING_THRESH_IX_3(hal)	((hal)->regs->reo1_aging_thres_ix3)
 -
--/* dscp_tid_map - Default DSCP-TID mapping
-- *=================
-- * DSCP        TID
-- *=================
-- * 000xxx      0
-- * 001xxx      1
-- * 010xxx      2
-- * 011xxx      3
-- * 100xxx      4
-- * 101xxx      5
-- * 110xxx      6
-- * 111xxx      7
-- */
--static inline u8 dscp2tid(u8 dscp)
--{
--	return dscp >> 3;
--}
--
- void ath12k_wifi7_hal_tx_cmd_desc_setup(struct ath12k_base *ab,
- 					struct hal_tcl_data_cmd *tcl_cmd,
- 					struct hal_tx_info *ti)
-@@ -67,74 +47,3 @@ void ath12k_wifi7_hal_tx_cmd_desc_setup(struct ath12k_base *ab,
- 					  HAL_TCL_DATA_CMD_INFO4_CACHE_SET_NUM);
- 	tcl_cmd->info5 = 0;
- }
--
--void ath12k_wifi7_hal_tx_set_dscp_tid_map(struct ath12k_base *ab, int id)
--{
--	u32 ctrl_reg_val;
--	u32 addr;
--	u8 hw_map_val[HAL_DSCP_TID_TBL_SIZE], dscp, tid;
--	int i;
--	u32 value;
--
--	ctrl_reg_val = ath12k_hif_read32(ab, HAL_SEQ_WCSS_UMAC_TCL_REG +
--					 HAL_TCL1_RING_CMN_CTRL_REG);
--	/* Enable read/write access */
--	ctrl_reg_val |= HAL_TCL1_RING_CMN_CTRL_DSCP_TID_MAP_PROG_EN;
--	ath12k_hif_write32(ab, HAL_SEQ_WCSS_UMAC_TCL_REG +
--			   HAL_TCL1_RING_CMN_CTRL_REG, ctrl_reg_val);
--
--	addr = HAL_SEQ_WCSS_UMAC_TCL_REG + HAL_TCL1_RING_DSCP_TID_MAP +
--	       (4 * id * (HAL_DSCP_TID_TBL_SIZE / 4));
--
--	/* Configure each DSCP-TID mapping in three bits there by configure
--	 * three bytes in an iteration.
--	 */
--	for (i = 0, dscp = 0; i < HAL_DSCP_TID_TBL_SIZE; i += 3) {
--		tid = dscp2tid(dscp);
--		value = u32_encode_bits(tid, HAL_TCL1_RING_FIELD_DSCP_TID_MAP0);
--		dscp++;
--
--		tid = dscp2tid(dscp);
--		value |= u32_encode_bits(tid, HAL_TCL1_RING_FIELD_DSCP_TID_MAP1);
--		dscp++;
--
--		tid = dscp2tid(dscp);
--		value |= u32_encode_bits(tid, HAL_TCL1_RING_FIELD_DSCP_TID_MAP2);
--		dscp++;
--
--		tid = dscp2tid(dscp);
--		value |= u32_encode_bits(tid, HAL_TCL1_RING_FIELD_DSCP_TID_MAP3);
--		dscp++;
--
--		tid = dscp2tid(dscp);
--		value |= u32_encode_bits(tid, HAL_TCL1_RING_FIELD_DSCP_TID_MAP4);
--		dscp++;
--
--		tid = dscp2tid(dscp);
--		value |= u32_encode_bits(tid, HAL_TCL1_RING_FIELD_DSCP_TID_MAP5);
--		dscp++;
--
--		tid = dscp2tid(dscp);
--		value |= u32_encode_bits(tid, HAL_TCL1_RING_FIELD_DSCP_TID_MAP6);
--		dscp++;
--
--		tid = dscp2tid(dscp);
--		value |= u32_encode_bits(tid, HAL_TCL1_RING_FIELD_DSCP_TID_MAP7);
--		dscp++;
--
--		memcpy(&hw_map_val[i], &value, 3);
--	}
--
--	for (i = 0; i < HAL_DSCP_TID_TBL_SIZE; i += 4) {
--		ath12k_hif_write32(ab, addr, *(u32 *)&hw_map_val[i]);
--		addr += 4;
--	}
--
--	/* Disable read/write access */
--	ctrl_reg_val = ath12k_hif_read32(ab, HAL_SEQ_WCSS_UMAC_TCL_REG +
--					 HAL_TCL1_RING_CMN_CTRL_REG);
--	ctrl_reg_val &= ~HAL_TCL1_RING_CMN_CTRL_DSCP_TID_MAP_PROG_EN;
--	ath12k_hif_write32(ab, HAL_SEQ_WCSS_UMAC_TCL_REG +
--			   HAL_TCL1_RING_CMN_CTRL_REG,
--			   ctrl_reg_val);
--}
-diff --git a/drivers/net/wireless/ath/ath12k/wifi7/hal_tx.h b/drivers/net/wireless/ath/ath12k/wifi7/hal_tx.h
-index c548a0fbf1bb..872ea80b0f45 100644
---- a/drivers/net/wireless/ath/ath12k/wifi7/hal_tx.h
-+++ b/drivers/net/wireless/ath/ath12k/wifi7/hal_tx.h
-@@ -182,7 +182,6 @@ struct hal_tx_fes_status_end {
- /* STA mode will have MCAST_PKT_CTRL instead of DSCP_TID_MAP bitfield */
- #define HAL_TX_BANK_CONFIG_DSCP_TIP_MAP_ID	GENMASK(22, 17)
+ /* REO2SW(x) R2 ring pointers (head/tail) address */
+ #define HAL_REO1_RING_HP			0x00003048
+ #define HAL_REO1_RING_TP			0x0000304c
+@@ -153,26 +67,12 @@
  
--void ath12k_wifi7_hal_tx_set_dscp_tid_map(struct ath12k_base *ab, int id);
- void ath12k_wifi7_hal_tx_cmd_desc_setup(struct ath12k_base *ab,
- 					struct hal_tcl_data_cmd *tcl_cmd,
- 					struct hal_tx_info *ti);
-diff --git a/drivers/net/wireless/ath/ath12k/wifi7/hal_wcn7850.c b/drivers/net/wireless/ath/ath12k/wifi7/hal_wcn7850.c
-index d20bce5c5f21..4e24e30ab45a 100644
---- a/drivers/net/wireless/ath/ath12k/wifi7/hal_wcn7850.c
-+++ b/drivers/net/wireless/ath/ath12k/wifi7/hal_wcn7850.c
-@@ -260,6 +260,10 @@ const struct ath12k_hw_regs wcn7850_regs = {
+ #define HAL_REO1_RING_TP_OFFSET			(HAL_REO1_RING_TP - HAL_REO1_RING_HP)
  
- 	.qrtr_node_id = 0x1e03164,
- 	.reo_seq_wcss_umac_reg = 0x00a38000,
-+	.tcl_seq_wcss_umac_reg = 0x00a44000,
-+	.tcl1_ring_cmn_ctrl_reg = 0x00000020,
-+	.tcl1_ring_cmn_ctrl_dscp_tid_map_prog_en = BIT(23),
-+	.tcl1_ring_dscp_tid_map = 0x00000240,
- };
+-/* REO2SW0 ring configuration address */
+-#define HAL_REO_SW0_RING_BASE_LSB(hal) \
+-	((hal)->regs->reo2_sw0_ring_base)
+-
+ /* REO2SW0 R2 ring pointer (head/tail) address */
+ #define HAL_REO_SW0_RING_HP			0x00003088
  
- static inline
-@@ -679,18 +683,19 @@ int ath12k_hal_srng_create_config_wcn7850(struct ath12k_hal *hal)
+-/* REO CMD R0 address */
+-#define HAL_REO_CMD_RING_BASE_LSB(hal) \
+-	((hal)->regs->reo_cmd_ring_base)
+-
+ /* REO CMD R2 address */
+ #define HAL_REO_CMD_HP				0x00003020
  
- 	s = &hal->srng_config[HAL_TCL_DATA];
- 	s->max_rings = 5;
--	s->reg_start[0] = HAL_SEQ_WCSS_UMAC_TCL_REG + HAL_TCL1_RING_BASE_LSB(hal);
--	s->reg_start[1] = HAL_SEQ_WCSS_UMAC_TCL_REG + HAL_TCL1_RING_HP;
-+	s->reg_start[0] = HAL_SEQ_WCSS_UMAC_TCL_REG(hal) + HAL_TCL1_RING_BASE_LSB(hal);
-+	s->reg_start[1] = HAL_SEQ_WCSS_UMAC_TCL_REG(hal) + HAL_TCL1_RING_HP;
- 	s->reg_size[0] = HAL_TCL2_RING_BASE_LSB(hal) - HAL_TCL1_RING_BASE_LSB(hal);
- 	s->reg_size[1] = HAL_TCL2_RING_HP - HAL_TCL1_RING_HP;
+-/* SW2REO R0 address */
+-#define	HAL_SW2REO_RING_BASE_LSB(hal) \
+-	((hal)->regs->sw2reo_ring_base)
+-#define HAL_SW2REO1_RING_BASE_LSB(hal) \
+-	((hal)->regs->sw2reo1_ring_base)
+-
+ /* SW2REO R2 address */
+ #define HAL_SW2REO_RING_HP			0x00003028
+ #define HAL_SW2REO1_RING_HP			0x00003030
+@@ -188,54 +88,15 @@
+ #define HAL_CE_DST_STATUS_RING_HP		0x00000408
  
- 	s = &hal->srng_config[HAL_TCL_CMD];
--	s->reg_start[0] = HAL_SEQ_WCSS_UMAC_TCL_REG + HAL_TCL_RING_BASE_LSB(hal);
--	s->reg_start[1] = HAL_SEQ_WCSS_UMAC_TCL_REG + HAL_TCL_RING_HP;
-+	s->reg_start[0] = HAL_SEQ_WCSS_UMAC_TCL_REG(hal) + HAL_TCL_RING_BASE_LSB(hal);
-+	s->reg_start[1] = HAL_SEQ_WCSS_UMAC_TCL_REG(hal) + HAL_TCL_RING_HP;
+ /* REO status address */
+-#define HAL_REO_STATUS_RING_BASE_LSB(hal) \
+-	((hal)->regs->reo_status_ring_base)
+ #define HAL_REO_STATUS_HP			0x000030a8
  
- 	s = &hal->srng_config[HAL_TCL_STATUS];
--	s->reg_start[0] = HAL_SEQ_WCSS_UMAC_TCL_REG + HAL_TCL_STATUS_RING_BASE_LSB(hal);
--	s->reg_start[1] = HAL_SEQ_WCSS_UMAC_TCL_REG + HAL_TCL_STATUS_RING_HP;
-+	s->reg_start[0] = HAL_SEQ_WCSS_UMAC_TCL_REG(hal) +
-+			  HAL_TCL_STATUS_RING_BASE_LSB(hal);
-+	s->reg_start[1] = HAL_SEQ_WCSS_UMAC_TCL_REG(hal) + HAL_TCL_STATUS_RING_HP;
+-/* WBM Idle R0 address */
+-#define HAL_WBM_IDLE_LINK_RING_BASE_LSB(hal) \
+-	((hal)->regs->wbm_idle_ring_base_lsb)
+-#define HAL_WBM_IDLE_LINK_RING_MISC_ADDR(hal) \
+-	((hal)->regs->wbm_idle_ring_misc_addr)
+-#define HAL_WBM_R0_IDLE_LIST_CONTROL_ADDR(hal) \
+-	((hal)->regs->wbm_r0_idle_list_cntl_addr)
+-#define HAL_WBM_R0_IDLE_LIST_SIZE_ADDR(hal) \
+-	((hal)->regs->wbm_r0_idle_list_size_addr)
+-#define HAL_WBM_SCATTERED_RING_BASE_LSB(hal) \
+-	((hal)->regs->wbm_scattered_ring_base_lsb)
+-#define HAL_WBM_SCATTERED_RING_BASE_MSB(hal) \
+-	((hal)->regs->wbm_scattered_ring_base_msb)
+-#define HAL_WBM_SCATTERED_DESC_PTR_HEAD_INFO_IX0(hal) \
+-	((hal)->regs->wbm_scattered_desc_head_info_ix0)
+-#define HAL_WBM_SCATTERED_DESC_PTR_HEAD_INFO_IX1(hal) \
+-	((hal)->regs->wbm_scattered_desc_head_info_ix1)
+-#define HAL_WBM_SCATTERED_DESC_PTR_TAIL_INFO_IX0(hal) \
+-	((hal)->regs->wbm_scattered_desc_tail_info_ix0)
+-#define HAL_WBM_SCATTERED_DESC_PTR_TAIL_INFO_IX1(hal) \
+-	((hal)->regs->wbm_scattered_desc_tail_info_ix1)
+-#define HAL_WBM_SCATTERED_DESC_PTR_HP_ADDR(hal) \
+-	((hal)->regs->wbm_scattered_desc_ptr_hp_addr)
+-
+ /* WBM Idle R2 address */
+ #define HAL_WBM_IDLE_LINK_RING_HP		0x000030b8
  
- 	s = &hal->srng_config[HAL_CE_SRC];
- 	s->max_rings = 12;
-@@ -831,7 +836,6 @@ const struct hal_ops hal_wcn7850_ops = {
- 	.ce_dst_set_desc = ath12k_wifi7_hal_ce_dst_set_desc,
- 	.ce_dst_status_get_length = ath12k_wifi7_hal_ce_dst_status_get_length,
- 	.set_link_desc_addr = ath12k_wifi7_hal_set_link_desc_addr,
--	.tx_set_dscp_tid_map = ath12k_wifi7_hal_tx_set_dscp_tid_map,
- 	.tx_configure_bank_register =
- 		ath12k_wifi7_hal_tx_configure_bank_register,
- 	.reoq_lut_addr_read_enable = ath12k_wifi7_hal_reoq_lut_addr_read_enable,
-diff --git a/drivers/net/wireless/ath/ath12k/wifi8/hal_qcn9575.c b/drivers/net/wireless/ath/ath12k/wifi8/hal_qcn9575.c
-index fb6c9f757486..303e5b810511 100644
---- a/drivers/net/wireless/ath/ath12k/wifi8/hal_qcn9575.c
-+++ b/drivers/net/wireless/ath/ath12k/wifi8/hal_qcn9575.c
-@@ -69,6 +69,10 @@ const struct ath12k_hw_regs qcn9575_regs = {
+-/* SW2WBM R0 release address */
+-#define HAL_WBM_SW_RELEASE_RING_BASE_LSB(hal) \
+-	((hal)->regs->wbm_sw_release_ring_base_lsb)
+-#define HAL_WBM_SW1_RELEASE_RING_BASE_LSB(hal) \
+-	((hal)->regs->wbm_sw1_release_ring_base_lsb)
+-
+ /* SW2WBM R2 release address */
+ #define HAL_WBM_SW_RELEASE_RING_HP		0x00003010
+ #define HAL_WBM_SW1_RELEASE_RING_HP		0x00003018
  
- 	.qrtr_node_id = 0x01e03300,
- 	.reo_seq_wcss_umac_reg = 0x00f22000,
-+	.tcl_seq_wcss_umac_reg = 0x00f13000,
-+	.tcl1_ring_cmn_ctrl_reg = 0x00000030,
-+	.tcl1_ring_cmn_ctrl_dscp_tid_map_prog_en = BIT(19),
-+	.tcl1_ring_dscp_tid_map = 0x0000077c,
- 	.unified_fw_board_id_reg = 0x1e03304,
- };
+-/* WBM2SW R0 release address */
+-#define HAL_WBM0_RELEASE_RING_BASE_LSB(hal) \
+-	((hal)->regs->wbm0_release_ring_base_lsb)
+-
+-#define HAL_WBM1_RELEASE_RING_BASE_LSB(hal) \
+-	((hal)->regs->wbm1_release_ring_base_lsb)
+-
+ /* WBM2SW R2 release address */
+ #define HAL_WBM0_RELEASE_RING_HP		0x000030c8
+ #define HAL_WBM1_RELEASE_RING_HP		0x000030d0
+diff --git a/drivers/net/wireless/ath/ath12k/wifi8/hal.h b/drivers/net/wireless/ath/ath12k/wifi8/hal.h
+index 89fa9a7f3fd9..c51c014c0fd4 100644
+--- a/drivers/net/wireless/ath/ath12k/wifi8/hal.h
++++ b/drivers/net/wireless/ath/ath12k/wifi8/hal.h
+@@ -12,79 +12,12 @@
  
+ /* WCSS Relative address */
+ #define HAL_SEQ_WCSS_UMAC_OFFSET		0xf00000
+-#define HAL_SEQ_WCSS_UMAC_CE0_SRC_REG(hal) \
+-	((hal)->regs->umac_ce0_src_reg_base)
+-#define HAL_SEQ_WCSS_UMAC_CE0_DST_REG(hal) \
+-	((hal)->regs->umac_ce0_dest_reg_base)
+-#define HAL_SEQ_WCSS_UMAC_CE1_SRC_REG(hal) \
+-	((hal)->regs->umac_ce1_src_reg_base)
+-#define HAL_SEQ_WCSS_UMAC_CE1_DST_REG(hal) \
+-	((hal)->regs->umac_ce1_dest_reg_base)
+-
+-#define HAL_TCL1_RING_BASE_LSB(hal) \
+-	((hal)->regs->tcl1_ring_base_lsb)
+-#define HAL_TCL1_RING_BASE_MSB(hal) \
+-	((hal)->regs->tcl1_ring_base_msb)
+-#define HAL_TCL1_RING_ID(hal)		((hal)->regs->tcl1_ring_id)
+-#define HAL_TCL1_RING_MISC(hal) \
+-	((hal)->regs->tcl1_ring_misc)
+-#define HAL_TCL1_RING_TP_ADDR_LSB(hal) \
+-	((hal)->regs->tcl1_ring_tp_addr_lsb)
+-#define HAL_TCL1_RING_TP_ADDR_MSB(hal) \
+-	((hal)->regs->tcl1_ring_tp_addr_msb)
+-#define HAL_TCL1_RING_CONSUMER_INT_SETUP_IX0(hal) \
+-	((hal)->regs->tcl1_ring_consumer_int_setup_ix0)
+-#define HAL_TCL1_RING_CONSUMER_INT_SETUP_IX1(hal) \
+-	((hal)->regs->tcl1_ring_consumer_int_setup_ix1)
+-#define HAL_TCL1_RING_MSI1_BASE_LSB(hal) \
+-	((hal)->regs->tcl1_ring_msi1_base_lsb)
+-#define HAL_TCL1_RING_MSI1_BASE_MSB(hal) \
+-	((hal)->regs->tcl1_ring_msi1_base_msb)
+-#define HAL_TCL1_RING_MSI1_DATA(hal) \
+-	((hal)->regs->tcl1_ring_msi1_data)
+-
+-#define HAL_TCL1_RING_MSI1_BASE_LSB_OFFSET(hal) ({ typeof(hal) _hal = (hal); \
+-	(HAL_TCL1_RING_MSI1_BASE_LSB(_hal) - HAL_TCL1_RING_BASE_LSB(_hal)); })
+-#define HAL_TCL1_RING_MSI1_BASE_MSB_OFFSET(hal)	({ typeof(hal) _hal = (hal); \
+-	(HAL_TCL1_RING_MSI1_BASE_MSB(_hal) - HAL_TCL1_RING_BASE_LSB(_hal)); })
+-#define HAL_TCL1_RING_MSI1_DATA_OFFSET(hal) ({ typeof(hal) _hal = (hal); \
+-	(HAL_TCL1_RING_MSI1_DATA(_hal) - HAL_TCL1_RING_BASE_LSB(_hal)); })
+-#define HAL_TCL1_RING_BASE_MSB_OFFSET(hal) ({ typeof(hal) _hal = (hal); \
+-	(HAL_TCL1_RING_BASE_MSB(_hal) - HAL_TCL1_RING_BASE_LSB(_hal)); })
+-#define HAL_TCL1_RING_ID_OFFSET(hal) ({ typeof(hal) _hal = (hal); \
+-	(HAL_TCL1_RING_ID(_hal) - HAL_TCL1_RING_BASE_LSB(_hal)); })
+-#define HAL_TCL1_RING_CONSR_INT_SETUP_IX0_OFFSET(hal) ({ typeof(hal) _hal = (hal); \
+-	(HAL_TCL1_RING_CONSUMER_INT_SETUP_IX0(_hal) - HAL_TCL1_RING_BASE_LSB(_hal)); })
+-#define HAL_TCL1_RING_CONSR_INT_SETUP_IX1_OFFSET(hal) ({ typeof(hal) _hal = (hal); \
+-	(HAL_TCL1_RING_CONSUMER_INT_SETUP_IX1(_hal) - HAL_TCL1_RING_BASE_LSB(_hal)); })
+-#define HAL_TCL1_RING_TP_ADDR_LSB_OFFSET(hal) ({ typeof(hal) _hal = (hal); \
+-	(HAL_TCL1_RING_TP_ADDR_LSB(_hal) - HAL_TCL1_RING_BASE_LSB(_hal)); })
+-#define HAL_TCL1_RING_TP_ADDR_MSB_OFFSET(hal) ({ typeof(hal) _hal = (hal); \
+-	(HAL_TCL1_RING_TP_ADDR_MSB(_hal) - HAL_TCL1_RING_BASE_LSB(_hal)); })
+-#define HAL_TCL1_RING_MISC_OFFSET(hal) ({ typeof(hal) _hal = (hal); \
+-	(HAL_TCL1_RING_MISC(_hal) - HAL_TCL1_RING_BASE_LSB(_hal)); })
+-
+ /* SW2TCL(x) R2 ring pointers (head/tail) address */
+ #define HAL_TCL1_RING_HP			0x00004000
+ #define HAL_TCL1_RING_TP			0x00004004
+ 
+ #define HAL_TCL1_RING_TP_OFFSET (HAL_TCL1_RING_TP - HAL_TCL1_RING_HP)
+ 
+-/* REO2SW(x) R0 ring configuration address */
+-#define HAL_REO1_RING_BASE_LSB(hal)	((hal)->regs->reo1_ring_base_lsb)
+-#define HAL_REO1_RING_BASE_MSB(hal)	((hal)->regs->reo1_ring_base_msb)
+-#define HAL_REO1_RING_ID(hal)		((hal)->regs->reo1_ring_id)
+-#define HAL_REO1_RING_MISC(hal)		((hal)->regs->reo1_ring_misc)
+-#define HAL_REO1_RING_HP_ADDR_LSB(hal)	((hal)->regs->reo1_ring_hp_addr_lsb)
+-#define HAL_REO1_RING_HP_ADDR_MSB(hal)	((hal)->regs->reo1_ring_hp_addr_msb)
+-#define HAL_REO1_RING_PRODUCER_INT_SETUP(hal) \
+-	((hal)->regs->reo1_ring_producer_int_setup)
+-#define HAL_REO1_RING_MSI1_BASE_LSB(hal)	\
+-	((hal)->regs->reo1_ring_msi1_base_lsb)
+-#define HAL_REO1_RING_MSI1_BASE_MSB(hal)	\
+-	((hal)->regs->reo1_ring_msi1_base_msb)
+-#define HAL_REO1_RING_MSI1_DATA(hal)	((hal)->regs->reo1_ring_msi1_data)
+-
+ /* REO2SW(x) R2 ring pointers (head/tail) address */
+ #define HAL_REO1_RING_HP			0x00003078
+ #define HAL_REO1_RING_TP			0x0000307c
 
