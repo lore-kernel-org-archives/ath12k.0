@@ -2,133 +2,135 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 313B0606A33C
-	for <ath12k@archiver.kernel.org>; Fri, 18 Dec 2026 11:39:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9892B606A332
+	for <ath12k@archiver.kernel.org>; Fri, 18 Dec 2026 11:40:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=enmotEn4;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ppC/I4Nr;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MRNIFUPW
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TP67AFJ/;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Ljyswf4r;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ALZ6SQSs
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=XwROyLlPAOFhVdtgroaYSHZJ+PDMG3mvafgfqojPBuM=; b=enmotEn4TlAIpfXCJUbYMDeGIP
-	nnb80uVHhNZGGcpCWMbqwBKoaWII2JVw1biQURVRS7x+iALibA5jJS/K0VxhA2YI4fPekAxOQdT7B
-	Y1bQfFtUFBDS10/wW7lDJtT5uoDKV0MPcDbjzsYOCP7TDdj3HPJDc16x3DOxb6IzqMBzThMsrwqYm
-	4f6UzC351dqwlMVYTdrapCj6Pp4IQz+YD8ZKk6k9QTGYCOcVRX8+EwQEVYWiejhITfknMkJ0XQD8z
-	FiqnpJz6S4HeHOFqcyD6CvIMITpSbyydkf9jCaD6kXqlSSC2cWiFPRRh15Y5c6bbZUM0PNPj7CNCQ
-	db0U28Vg==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=2UfR5SoVynxbL0OOmNeUOlH2/pttHCDOEQ21mO4SCE0=; b=TP67AFJ/nQJwXx
+	jTbfz5WvUs4BcD3BoDjgDS1NeNzZZm1SXhmZl0G5/yGQEcnku5vGxoAkM4d6mgIB9kYRLyXdWP1MS
+	CFDbnZy1ck2rWUOmRiVhmZFoH/8d5w5EYpbNcHH6Z26a+X18ClhYTt72IBUfpG9zy4z6DEe9zd1ux
+	MDZvdvqnm97+JKHSktQnafG1NzJuQlDQhkFiSRF4eEsBqAMhSWoSeIbbhw2c5Sz9D2qp1xTXw/Lp2
+	9pcUe6kSMr8ILZoCHBrVsx3i9OWGAeV5xtu8Nok23mjv/MQRYVnKmL/k7tlTC2SIZ5hMqpQWNIJO/
+	0YQdPE61OFwpXBUd+uaA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeWJC-00000002CQE-29po;
-	Fri, 18 Dec 2026 11:39:34 +0000
+	id 1xeWJf-00000002CXJ-1M6n;
+	Fri, 18 Dec 2026 11:40:03 +0000
 Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeWJ0-00000002CNU-28Rb
+	id 1xeWJ3-00000002CPH-0nrA
 	for ath12k@lists.infradead.org;
-	Fri, 18 Dec 2026 11:39:24 +0000
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7QBes1837334
-	for <ath12k@lists.infradead.org>; Fri, 18 Dec 2026 11:39:22 GMT
+	Fri, 18 Dec 2026 11:39:40 +0000
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7Q0JT923039
+	for <ath12k@lists.infradead.org>; Fri, 18 Dec 2026 11:39:24 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=XwROyLlPAOFhVdtgroaYSHZJ+PDMG3mvafg
-	fqojPBuM=; b=ppC/I4NrWwn5kWKqy4jDlbhMeGyrOnlQi7Qy1Mn5cnV8DBWlD/c
-	cox+uzB1GiJ5MvhZcSFOg/491HKfc3InNVp9nwrkcN8QnfvnOb16f3UIYf3hHkQU
-	t/sBMzGUb0xlnZkaucIVIHOrCx7OE+1RVPUCtVHQvVYujYe/nRtb5uLoy7Rlh8x6
-	RTXIvxDOMnRYIOxxlXCZOhPG1Qxjfux/QVHy/ZUay8NJb00lyODwuVPuDo0j5Wey
-	3pqX773kKkLTt1avEhnrx79QI0RRcoSJBSdOaKGWmHc23zhGu4sspTPU0gC+GUrr
-	rbeqoqXgb3hnmV4s9MwyeyPMv/GTBJQ9oDQ==
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmt4a2cgx-1
+	cc:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=qcppdkim1; bh=2UfR5SoVynx
+	bL0OOmNeUOlH2/pttHCDOEQ21mO4SCE0=; b=Ljyswf4rZBUnHrGrGwikVSuDDWB
+	tr1zOie92CmLqyg+syT9MI5kHSmzCiFMf3D81RUkROQW37MSrCnoo94+COwk0UMh
+	IbGglQYee8tdZBfEwr3Nck9HDIelVPXJftnlRbwmzqWQQHTLj7CsWNT+kNcbgea2
+	GJyRbj6LkjKOwQG040HULZ0nDvP5ZmMp8qqdqnp1AX7pG43zP95kmkhp5ZHwu1X4
+	Oo3JyilDHKujEFBAaVd9dTffRFRQtUu1O0BTFMQpnx5ExMbTIiD2XRRFGQNaiY32
+	PAYyPn9Tl4uwTaMf9n37cENt6HCMoqPhrM5D7gCUSlpkbEEERCFGDyDF/5Q==
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmp5hudc5-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <ath12k@lists.infradead.org>; Fri, 18 Dec 2026 11:39:21 +0000 (GMT)
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-386a65fca25so2242568eec.0
-        for <ath12k@lists.infradead.org>; Fri, 18 Dec 2026 03:39:21 -0800 (PST)
+	for <ath12k@lists.infradead.org>; Fri, 18 Dec 2026 11:39:24 +0000 (GMT)
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-33c35f5ca6cso2147028eec.1
+        for <ath12k@lists.infradead.org>; Fri, 18 Dec 2026 03:39:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797593961; x=1798198761; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XwROyLlPAOFhVdtgroaYSHZJ+PDMG3mvafgfqojPBuM=;
-        b=MRNIFUPW2waHMcqopXUEHb/Z8CwHHQcSYBv582YaDfGM+BzgMbRK/EDudQcxNAKYvc
-         rcKzFXjSkMqfh4M1TD04DNgJRqp35IhPk1kvaTnfWGevJyyGHtZ3SBD+zDpbMQFkzax3
-         J9cMrSkAghSHugsNhr1dNVHP+WpCf0pjetjNmWx/PLjN3kFoWpNZtCbkga87dxtcXejq
-         Z8+rDF4FSxK5SJj7YpahUIOEg4t/xCgZBM10Dyes5xpi1QzBcCs1ilXpP4HdI9o5sFna
-         dQ1qqAMVnUZ//LFOqGr5wyCFOdtxYWD+kTaPrx6fJNNUxii4U1cLYmZwdWMJUknK31oz
-         kUqg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797593961; x=1798198761;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=oss.qualcomm.com; s=google; t=1797593964; x=1798198764; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=XwROyLlPAOFhVdtgroaYSHZJ+PDMG3mvafgfqojPBuM=;
-        b=PyVvKKaT6ii3NiGduBYvweQioqAR1U31B5nxqoTZMdZREvDNtBSaVGNHLyHQ5XUL7M
-         /effCW3rEZdDp2vVMhjfWUu0iZ6nWktzLggSWaRNik5vSJ82H3i38upeqTecPv/12fNn
-         XHAtc5NSPqIEwTrp9QLdATg/wxWHeje/giodV5+/94oLab3Bt7CsLLnhqalxhJzhLNy7
-         WndXGFnv2sRUrLZp48pD3IKaMlmEzmoGMK1ODfA4sQnD2RWRUfHCHpXzWbRk7QoCws+8
-         zB6yqRE/ZOCRBIJ652skssXPYKRZxYky5slJjOzUfTsorZ4WV8v3FLgkTBFEk8RHLLGY
-         kA6Q==
-X-Gm-Message-State: AB4q+uHotWh82sp74PlRtdK6fEXTJUU1VYA8jAXT2z5VIqC/UdpJwdhy
-	qQTf0zUYxIfXHPrJItYJny2yOtMWpBhcVhGhDl9tbNk/AOvKOhlSRCnCGqCHa+O/iBaJPf8tgK+
-	T+jpWUGimORvXhBxlYl+SNkxdg8qICnLPYzuT7W/Xax8EByKTyRMq+K26Sl6lR7C2BqIWgFB5
-X-Gm-Gg: AZFdTZeRRM34HfI83TGHWcRFRCXu1mkTvScsyyPFpERbfq5JLtk9HjMvIaKAyHytOr/
-	he8LbhwZeOjy5NfWqU3FjfLi7qFWl4ciP1zkWZHxUyJ1x0Y7mYLv0at8ttEq8ldLBwiKm9Heruf
-	LSgJ/iYByI1nLkdAhdODdWpzcCixMbmT9sC8DJLJkWOWpj3ZQtQ0SwPQUufNkF480+PVcQ1rMKq
-	4I5fYNmYcHRN/Hraw5BsNmv5fg7FAb/P+/6IzEgXjkKS5LGL0NfzXibGdS9cv1AcPK6r3thyg05
-	sYQezAWdAPoxIQ3QgRInb5VTJcWUk251edwCrSbkRGXnJHQJLedoEzwkIVH3mppNLkLwP0YHgdy
-	b/InTKXnACuGSt/xNzU9Q3IynWqvlM88I4sPf2AGxQ2nZDpZDJUaVx7kU/CDzo+7/uGMEXSgUIH
-	xJS9TBVKCkimzRtJcLJI/HC6jqUAIhsA5kz80KPpgYwmEfJf9P4BtDKXeSCRhwwTVgI4B/ga2eB
-	rH7
-X-Received: by 2002:a05:7301:3c0c:b0:386:ea31:7123 with SMTP id 5a478bee46e88-38a7263258cmr6359518eec.25.1797593961179;
-        Fri, 18 Dec 2026 03:39:21 -0800 (PST)
-X-Received: by 2002:a05:7301:3c0c:b0:386:ea31:7123 with SMTP id 5a478bee46e88-38a7263258cmr6359476eec.25.1797593960462;
-        Fri, 18 Dec 2026 03:39:20 -0800 (PST)
+        bh=2UfR5SoVynxbL0OOmNeUOlH2/pttHCDOEQ21mO4SCE0=;
+        b=ALZ6SQSsQwDUBf6LbBHF3aAahyfyiZwPqMq/+bYMDMlh0+IPFdvxlZSkoysu6ajsNm
+         S4HQE0aTvwYtnJufwL5RdgNEE1+ZX7ZcV6vBejwbyhcE8Z7P6Y+RYZFw2ze1ISbxXs7p
+         nezLbcLq+gM+wvNuoXQbR1nlSuekD9zHJdg3bz8NjIgJvedUR8IEZMTbfNh2yNfLAqcj
+         wcqOLZX+R1NGGBgq+qr4p1HxB3IN8lkguR4EnEcegguc9ebZhUj9F4Jw9vT2L4SVbhqh
+         Du7BINCwgWuRk7EJvOVz/M7tefgyhltmZMfPpIxz4qTElec6zex4adQ+mj0tkk2IpFap
+         I+Ng==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797593964; x=1798198764;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2UfR5SoVynxbL0OOmNeUOlH2/pttHCDOEQ21mO4SCE0=;
+        b=kNEeVP0lw0ilGclGpJcYyd03EXsooSnTuaoIzf0PudQLgsaiq5ulPxhGHSty8CFgtA
+         ESE8aj6J6gS+33Onp7k7aV4s4WIqHAd0tS5BKrXPH79NbQWzN0xghbsBgCIvJVd7fUYM
+         oLX2a/h43EuNNPoDYSNqwmpvRFGjx2+QhUxLOAAInEZ+/EnS47Pog7REeVp/eF4IMn2E
+         CNuEiz4wfZ2FUtoBazKGytT7Hi7lCRP74uOL3iNB0lk8ygWLqp++giFM5dKxMihROBLO
+         nwXWGQTA9iK5kaUBbYUou7N6xcTjnmALF6rnKUwlbZ/MAcOBG9oVn4Hl5O3/rvuCuJIb
+         ij5w==
+X-Gm-Message-State: AB4q+uEF/JkSNVsfYJOtmtADAKwIpCjNSlto5GrJP37bnXG5Sttd5J+H
+	X23tUgwJ71Aejbci2ftxN1+S3mscZ6w3XCpCOVOzjZQ2+xOWFPe808b0VtsgSKvWSGwr7wV0aWL
+	AIVCkJhJImJ2UYSNRi1rg/zULPmc2wXHvzEZTLSTn5QEByfXDKVFFtrh8W3vgB3r5pT9oYFLi
+X-Gm-Gg: AZFdTZesebwK5+Xn+FLni1ygbU6c4Eg4W+7spmbh/U3h5dI4mcYs02wElURCZOZZOE0
+	xPuCRNET0WPGGNT30M17g0DVdnLLa+p2zuWg/6orhZATYPbEGyeYp4+yOdXFIP6YKYYzn5yNLUc
+	E97ECgnF1Gm9ariLQ947zvyH3DVZBOOy3mhuVgbTBZxN/uszC3HDBpAIX1/asPzW5VXS24nBV7Z
+	tS/qgKp9KtOhxjjVnRqpcqvu2mkh3QdXS8I0z0ipItRNUPZnarevFkGXmm6SDRbzGp9r5Y7MuZG
+	jD9SGFCI+NIue9PnsNyQz6nWDcvAoPTQWT3VS8v+cyNCiBpLQR1wdppKP+jAdIUnC0Shh9HxQcL
+	gAJawgil+34HRLe/RDDWgLWucVLUjl4OORctGOEaoCLsMziy4ffVFheTsu58glf3q8ueuD+b3Ct
+	RQLeCChDeiVgkeGegnJ/QSgmZouKhedZgdaKr991+tQngsdwvx2NQ1V32L06c3dyikaql6FrN2B
+	kEy
+X-Received: by 2002:a05:7300:8c14:b0:386:b494:864e with SMTP id 5a478bee46e88-38a84d62e5emr2298000eec.15.1797593963833;
+        Fri, 18 Dec 2026 03:39:23 -0800 (PST)
+X-Received: by 2002:a05:7300:8c14:b0:386:b494:864e with SMTP id 5a478bee46e88-38a84d62e5emr2297962eec.15.1797593963094;
+        Fri, 18 Dec 2026 03:39:23 -0800 (PST)
 Received: from hu-ppranees-blr.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a8e6f0767sm699567eec.11.2026.12.18.03.39.18
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a8e6f0767sm699567eec.11.2026.12.18.03.39.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 03:39:19 -0800 (PST)
+        Fri, 18 Dec 2026 03:39:22 -0800 (PST)
 From: P Praneesh <praneesh.p@oss.qualcomm.com>
 To: ath12k@lists.infradead.org
 Cc: linux-wireless@vger.kernel.org, praneesh.p@oss.qualcomm.com
-Subject: [PATCH ath-next 00/15] wifi: ath12k: prepare QCN9575 HAL and central UMAC datapath
-Date: Fri, 18 Dec 2026 17:08:52 +0530
-Message-ID: <20261218113907.2492733-1-praneesh.p@oss.qualcomm.com>
+Subject: [PATCH ath-next 01/15] wifi: ath12k: pair DP MLO initialization with teardown
+Date: Fri, 18 Dec 2026 17:08:53 +0530
+Message-ID: <20261218113907.2492733-2-praneesh.p@oss.qualcomm.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261218113907.2492733-1-praneesh.p@oss.qualcomm.com>
+References: <20261218113907.2492733-1-praneesh.p@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=Kf9HIgYD c=1 sm=1 tr=0 ts=6b251b69 cx=c_pps
- a=Uww141gWH0fZj/3QKPojxA==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+X-Authority-Analysis: v=2.4 cv=L/2I0OT8 c=1 sm=1 tr=0 ts=6b251b6c cx=c_pps
+ a=wEP8DlPgTf/vqF+yE6f9lg==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=aW3HnWEz9EdsSXqhWGYA:9 a=PxkB5W3o20Ba91AHUih5:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA0NiBTYWx0ZWRfX4chqVSAgmqBu
- jfjBLmZlYoW/bBam6gHc551ukaRvlBnpd+RPZpsOaRd8oA7HlycMBLUjen39MGjhObvr4FVuhZV
- MAG5Vn9ausiDy496jT9RVb+FIBwBTMc+3oYYjaLwcnqzizzgYSpkRK/mJ10Fh00xRx7Fejl/0VA
- RwW8I8PuzQtF5IMFGqbAKJsv0hJ2wVU0V0jLPcU4YiQK0vEu/LBw8KY53iy812zlOSu0flmltMK
- EQaHfIJbdoNOShOYPBVOl49r8ZolcE2LjILhb417ZfhEEiH90dT0dsNilre2mTiY7jA+blTz85r
- 78MMz5GJ0YWaaiIlRfWV950rIxY4C7DrzXqWdUGNgv85VJ1SPRsDMxRsqrPNIppa50i7kAJCsUu
- iudCKoI40T9fHDDOwpZCgMNAcbg0zrXbZuSTwbcNdzzOINijHH9GBKMM8qoMFi5q1I0l3v2pctk
- e24oscDXbAxuPWx5/4A==
-X-Proofpoint-ORIG-GUID: 6pQvS3xS4gPS6ncRFm_vx7pMOKKVRvfz
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA0NiBTYWx0ZWRfX8xp7myrJnOeC
- /TWV/5G9mHRnnO4TPDvdCiWKppZb4cg7eiLeWrwfPh39oN4y5DjP5yjMh+2SE0h/1ctTRQMzAea
- vGfWR7DS1YTGdTD68hFJs5t6xWbo2rA=
-X-Proofpoint-GUID: 6pQvS3xS4gPS6ncRFm_vx7pMOKKVRvfz
+ a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22 a=EUspDBNiAAAA:8
+ a=oNA2nwUw3d0HJZo8fkYA:9 a=bBxd6f-gb0O0v-kibOvt:22
+X-Proofpoint-ORIG-GUID: NN57ZtTgSFqSAkHvEni0srKB6ri2_Ig6
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA0NiBTYWx0ZWRfX4rcTkQAy5Tq1
+ Oj/8sRNiW3VDrZyLrN4t++6JzkDOMypwUaugDSBegO9aFdZHvohJD9DcBQDOCfCzNjZLw/OlS+j
+ z7+P1/YpMsdif2J9dB2kx/VvgKzMA55ZnZ5lceF92fvoroeRQ1U8eGXtTdWjMTWPhR4rEQXuoiL
+ 93ksgdon7ek9onZDraVUYY0EMkjB/qsAtMrvfYUcGMFKXidwi75ZMfVXVWg8hZDw2X7HC0A3mb9
+ L+f1iYd9EjyrHjNxZ7sZ6L4XsC0g1DgTisGIztu4Az43JF9ZtQJC5FDMmqVUP0qonlNuDIS0OLh
+ Ir5cdiiZwxbJQHRjw2TnW+zAe1fLmmeDAluz/TQT/F2IiZScJhC341KHoW8aN0NlUtdOjkte6Vz
+ Fox++CJvFdydB0h/LbruAYICUB+wfJV8Q5LHxjwQvOuXFYl7HQsrlXozGEwRyHDoph3oaCbG7yw
+ uxpVS00/0GJHPecSdCw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA0NiBTYWx0ZWRfX3gC/CACjD0bf
+ Li31VH9JZ1T4haDq4+BVKbLCsUQOEwHvQWMvZCOQD/RyMxE22DGpzc0axWt/eRdmpL+xx0eSzky
+ UkQs+JgOD3TIae7p9YnuuSIThTxVU6w=
+X-Proofpoint-GUID: NN57ZtTgSFqSAkHvEni0srKB6ri2_Ig6
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 malwarescore=0 bulkscore=0 priorityscore=1501 impostorscore=0
- adultscore=0 lowpriorityscore=0 phishscore=0 spamscore=0 clxscore=1015
+ phishscore=0 suspectscore=0 malwarescore=0 lowpriorityscore=0 adultscore=0
+ clxscore=1015 bulkscore=0 priorityscore=1501 spamscore=0 impostorscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180046
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_033922_754152_3E4F5518 
-X-CRM114-Status: GOOD (  15.04  )
+X-CRM114-CacheID: sfid-20261218_033929_987917_57C08330 
+X-CRM114-Status: GOOD (  17.89  )
 X-Spam-Score: -2.8 (--)
 X-BeenThere: ath12k@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -140,129 +142,201 @@ List-Help: <mailto:ath12k-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/ath12k>,
  <mailto:ath12k-request@lists.infradead.org?subject=subscribe>
 Sender: "ath12k" <ath12k-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add QCN9575 HAL support and central UMAC datapath initialization on top
-of the common DP and HAL preparation series.
+DP MLO initialization runs during hardware-group startup, but the
+architecture operations have no matching teardown callback. Backends
+must otherwise release these resources through device teardown, and
+cleanup of successful initializers is deferred when a later device
+fails setup.
 
-The control-plane-selected CUMAC owns the shared upper-MAC rings and
-associated REO, WBM and TCL resources. Device 0 is the current default
-selection. Other devices retain their own datapath state and access
-those resources through the shared hardware group.
+Add an optional MLO teardown operation and unwind completed devices in
+reverse order when a group initializer or MAC registration fails. Each
+initializer remains responsible for unwinding its own partial setup.
 
-The fifteen patches first pair DP MLO initialization with teardown and
-serialize recovery datapath cleanup. They move shared register,
-cookie-conversion, DSCP and descriptor helpers to common HAL, select
-architecture-specific memory profiles and add QCN9575 ring configuration
-and compact RX layouts. They then initialize central UMAC resources,
-configure receive rings and HTT filters, and connect datapath setup to
-the PCI lifecycle.
-Wi-Fi 7 and Wi-Fi 8 use one common SRNG ring-ID enum.
+Run MLO teardown before architecture device teardown on normal cleanup
+and recovery. Require teardown callbacks to skip cleanup when the
+device owns no MLO resources. Add group-mutex assertions and serialize
+recovery datapath cleanup with the same mutex.
 
-QCN9575 HW 2.0 PCI validation used private firmware
-WLAN.WBO.1.0-01142-QCAHKSWPL_SILICONZ-1 and a local PCI device-ID table
-change to enable probing. The probe-enabling change is outside this
-series, so QCN9575 testing details are recorded only in this cover letter
-until that support is included.
+Wi-Fi 7 partner cookie-conversion setup allocates no separate resources,
+so it needs no MLO teardown operation. Its underlying datapath tables
+continue to be freed by device teardown.
 
-Wi-Fi 8 packet processing, including the service_srng callback, is
-outside the scope of this HAL and datapath initialization series.
+Tested-on: QCN9274 hw2.0 PCI WLAN.WBE.1.6-01243-QCAHKSWPL_SILICONZ-1
+Tested-on: WCN7850 hw2.0 PCI WLAN.HMT.1.1.c7-00108-QCAHMTSWPL_V1.0_V2.0_SILICONZ_UPSTREAM-3
 
-Depends-on: https://lore.kernel.org/linux-wireless/20261218065820.2192534-1-praneesh.p@oss.qualcomm.com/ 
+Signed-off-by: P Praneesh <praneesh.p@oss.qualcomm.com>
+---
+ drivers/net/wireless/ath/ath12k/core.c | 42 ++++++++++++++++++++------
+ drivers/net/wireless/ath/ath12k/dp.c   | 15 +++++++++
+ drivers/net/wireless/ath/ath12k/dp.h   |  2 ++
+ 3 files changed, 49 insertions(+), 10 deletions(-)
 
-This series is rebased on the master pending branch.
-
-P Praneesh (15):
-  wifi: ath12k: pair DP MLO initialization with teardown
-  wifi: ath12k: move register-table accessors to common HAL
-  wifi: ath12k: share REO cookie-conversion setup
-  wifi: ath12k: share DSCP-to-TID table programming
-  wifi: ath12k: select memory profiles per architecture
-  wifi: ath12k: configure QCN9575 transmit SRNGs
-  wifi: ath12k: configure QCN9575 REO SRNGs
-  wifi: ath12k: configure QCN9575 WBM rings and descriptor geometry
-  wifi: ath12k: move shared descriptor helpers to common HAL
-  wifi: ath12k: add QCN9575 cookie and descriptor HAL operations
-  wifi: ath12k: add QCN9575 REO aging and RDI routing
-  wifi: ath12k: configure QCN9575 REO error routing
-  wifi: ath12k: select the QCN9575 compact RX descriptor layout
-  wifi: ath12k: initialize QCN9575 central UMAC datapath
-  wifi: ath12k: configure QCN9575 datapath interrupts
-
- drivers/net/wireless/ath/ath12k/core.c        | 115 +++---
- drivers/net/wireless/ath/ath12k/core.h        |  17 +-
- drivers/net/wireless/ath/ath12k/dp.c          |  39 +-
- drivers/net/wireless/ath/ath12k/dp.h          |   4 +
- drivers/net/wireless/ath/ath12k/dp_cmn.h      |   2 +
- drivers/net/wireless/ath/ath12k/dp_htt.c      |  50 ++-
- drivers/net/wireless/ath/ath12k/dp_htt.h      |  17 +
- drivers/net/wireless/ath/ath12k/hal.c         | 161 +++++++-
- drivers/net/wireless/ath/ath12k/hal.h         | 198 ++++++++-
- drivers/net/wireless/ath/ath12k/hw.h          |  23 ++
- drivers/net/wireless/ath/ath12k/pci.c         |   4 +-
- drivers/net/wireless/ath/ath12k/qmi.h         |   5 -
- drivers/net/wireless/ath/ath12k/wifi7/ahb.c   |   2 +-
- .../net/wireless/ath/ath12k/wifi7/dp_mon.c    |  13 +-
- drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c |  12 +-
- drivers/net/wireless/ath/ath12k/wifi7/hal.c   |  67 +--
- drivers/net/wireless/ath/ath12k/wifi7/hal.h   | 177 +-------
- .../net/wireless/ath/ath12k/wifi7/hal_desc.h  |   5 -
- .../wireless/ath/ath12k/wifi7/hal_qcc2072.c   |  14 +-
- .../wireless/ath/ath12k/wifi7/hal_qcn9274.c   |  76 ++--
- .../net/wireless/ath/ath12k/wifi7/hal_rx.c    |  57 +--
- .../net/wireless/ath/ath12k/wifi7/hal_rx.h    |   7 -
- .../net/wireless/ath/ath12k/wifi7/hal_tx.c    |  91 ----
- .../net/wireless/ath/ath12k/wifi7/hal_tx.h    |   1 -
- .../wireless/ath/ath12k/wifi7/hal_wcn7850.c   |  52 +--
- drivers/net/wireless/ath/ath12k/wifi7/hw.c    |  50 ++-
- drivers/net/wireless/ath/ath12k/wifi7/pci.c   |   4 +-
- .../net/wireless/ath/ath12k/wifi8/Makefile    |   4 +
- drivers/net/wireless/ath/ath12k/wifi8/core.c  |  21 +
- drivers/net/wireless/ath/ath12k/wifi8/core.h  |  14 +
- drivers/net/wireless/ath/ath12k/wifi8/dp.c    | 222 ++++++++++
- drivers/net/wireless/ath/ath12k/wifi8/dp.h    |  77 ++++
- drivers/net/wireless/ath/ath12k/wifi8/dp_rx.c | 218 ++++++++++
- drivers/net/wireless/ath/ath12k/wifi8/dp_rx.h |  20 +
- drivers/net/wireless/ath/ath12k/wifi8/dp_tx.c |  94 +++++
- drivers/net/wireless/ath/ath12k/wifi8/dp_tx.h |  15 +
- drivers/net/wireless/ath/ath12k/wifi8/hal.c   | 162 +++++++-
- drivers/net/wireless/ath/ath12k/wifi8/hal.h   | 390 +++++++++++++++---
- .../net/wireless/ath/ath12k/wifi8/hal_desc.h  | 314 ++++++++++++++
- .../wireless/ath/ath12k/wifi8/hal_qcn9575.c   | 283 ++++++++++++-
- .../wireless/ath/ath12k/wifi8/hal_qcn9575.h   |  23 ++
- .../net/wireless/ath/ath12k/wifi8/hal_rx.c    | 174 ++++++++
- .../net/wireless/ath/ath12k/wifi8/hal_rx.h    |  13 +
- .../wireless/ath/ath12k/wifi8/hal_rx_desc.h   | 355 ++++++++++++++++
- drivers/net/wireless/ath/ath12k/wifi8/hw.c    |  75 +++-
- drivers/net/wireless/ath/ath12k/wifi8/pci.c   |   5 +-
- 46 files changed, 3084 insertions(+), 658 deletions(-)
- create mode 100644 drivers/net/wireless/ath/ath12k/wifi8/core.h
- create mode 100644 drivers/net/wireless/ath/ath12k/wifi8/dp.c
- create mode 100644 drivers/net/wireless/ath/ath12k/wifi8/dp.h
- create mode 100644 drivers/net/wireless/ath/ath12k/wifi8/dp_rx.c
- create mode 100644 drivers/net/wireless/ath/ath12k/wifi8/dp_rx.h
- create mode 100644 drivers/net/wireless/ath/ath12k/wifi8/dp_tx.c
- create mode 100644 drivers/net/wireless/ath/ath12k/wifi8/dp_tx.h
- create mode 100644 drivers/net/wireless/ath/ath12k/wifi8/hal_rx.c
- create mode 100644 drivers/net/wireless/ath/ath12k/wifi8/hal_rx.h
- create mode 100644 drivers/net/wireless/ath/ath12k/wifi8/hal_rx_desc.h
-
-
-base-commit: b23861d78e950564e593b39a42cfded93d87a1b1
-prerequisite-patch-id: 78cf2e7fa803392d898f05fc2a8cf867dcdfa4e1
-prerequisite-patch-id: c559130f9fc7285d7fa56da93b42ea8186dfaffe
-prerequisite-patch-id: f8d116b0817a121454059f48b37272969127f39a
-prerequisite-patch-id: 5b8c5c61928fc67aa48696f6c4059903a18af35a
-prerequisite-patch-id: c563536c642a93eee9720cc69cdd4fd16ad26569
-prerequisite-patch-id: 7cdd19d4ddea2b78b1d1f2f63622304d695c65dc
-prerequisite-patch-id: b3f40d1bacf58f3959238f43ccab5d603df2e4c0
-prerequisite-patch-id: 1c9ead30a355c4fec16e70cc90d5cea3cc941664
-prerequisite-patch-id: c52201be1303870e88f3e70b6602888b91dd6f40
-prerequisite-patch-id: 5632018526452489aaa3e28491941e4fa19003d3
+diff --git a/drivers/net/wireless/ath/ath12k/core.c b/drivers/net/wireless/ath/ath12k/core.c
+index c2efe535e44b..e3f0bcf87b92 100644
+--- a/drivers/net/wireless/ath/ath12k/core.c
++++ b/drivers/net/wireless/ath/ath12k/core.c
+@@ -1147,11 +1147,27 @@ int ath12k_mac_mlo_ready(struct ath12k_hw_group *ag)
+ 	return 0;
+ }
+ 
++static void ath12k_core_dp_mlo_deinit(struct ath12k_hw_group *ag)
++{
++	struct ath12k_base *ab;
++	int i;
++
++	lockdep_assert_held(&ag->mutex);
++
++	for (i = ag->num_devices - 1; i >= 0; i--) {
++		ab = ag->ab[i];
++
++		ath12k_dp_arch_mlo_deinit(ath12k_ab_to_dp(ab));
++	}
++}
++
+ static int ath12k_core_dp_mlo_init(struct ath12k_hw_group *ag)
+ {
+ 	struct ath12k_base *partner_ab;
+ 	int ret, i;
+ 
++	lockdep_assert_held(&ag->mutex);
++
+ 	if (!ag->mlo_capable)
+ 		return 0;
+ 
+@@ -1160,20 +1176,20 @@ static int ath12k_core_dp_mlo_init(struct ath12k_hw_group *ag)
+ 
+ 		ret = ath12k_dp_arch_mlo_init(ath12k_ab_to_dp(partner_ab));
+ 		if (ret) {
+-			/*
+-			 * No local rollback of earlier successful devices is needed:
+-			 * the caller stops the entire group on startup failure and
+-			 * releases their resources during device teardown.
+-			 * Architecture callbacks must unwind their own partial
+-			 * allocations before returning an error.
+-			 */
+ 			ath12k_err(partner_ab, "DP MLO init failed for device %d: %d\n",
+ 				   i, ret);
+-			return ret;
++			goto err_mlo_deinit;
+ 		}
+ 	}
+ 
+ 	return 0;
++
++err_mlo_deinit:
++	while (--i >= 0) {
++		partner_ab = ag->ab[i];
++		ath12k_dp_arch_mlo_deinit(ath12k_ab_to_dp(partner_ab));
++	}
++	return ret;
+ }
+ 
+ static int ath12k_core_mlo_setup(struct ath12k_hw_group *ag)
+@@ -1288,7 +1304,7 @@ static int ath12k_core_hw_group_start(struct ath12k_hw_group *ag)
+ 	if (!test_bit(ATH12K_GROUP_FLAG_REGISTERED, &ag->flags)) {
+ 		ret = ath12k_mac_register(ag);
+ 		if (WARN_ON(ret))
+-			goto err_mlo_teardown;
++			goto err_dp_mlo_deinit;
+ 	}
+ 
+ 	set_bit(ATH12K_GROUP_FLAG_REGISTERED, &ag->flags);
+@@ -1311,11 +1327,13 @@ static int ath12k_core_hw_group_start(struct ath12k_hw_group *ag)
+ 	ath12k_core_hw_group_stop(ag);
+ 	return ret;
+ 
++err_dp_mlo_deinit:
++	ath12k_core_dp_mlo_deinit(ag);
++
+ err_mac_unregister:
+ 	if (test_and_clear_bit(ATH12K_GROUP_FLAG_REGISTERED, &ag->flags))
+ 		ath12k_mac_unregister(ag);
+ 
+-err_mlo_teardown:
+ 	ath12k_mac_mlo_teardown(ag);
+ 
+ err_mac_unregister_destroy:
+@@ -1505,6 +1523,7 @@ int ath12k_core_qmi_firmware_ready(struct ath12k_base *ab)
+ 
+ static int ath12k_core_reconfigure_on_crash(struct ath12k_base *ab)
+ {
++	struct ath12k_hw_group *ag = ab->ag;
+ 	int ret, total_vdev;
+ 
+ 	mutex_lock(&ab->core_lock);
+@@ -1514,7 +1533,10 @@ static int ath12k_core_reconfigure_on_crash(struct ath12k_base *ab)
+ 	ath12k_wmi_detach(ab);
+ 	mutex_unlock(&ab->core_lock);
+ 
++	mutex_lock(&ag->mutex);
+ 	ath12k_dp_cmn_device_deinit(ath12k_ab_to_dp(ab));
++	mutex_unlock(&ag->mutex);
++
+ 	ath12k_hal_srng_deinit(ab);
+ 	total_vdev = ab->num_radios * TARGET_NUM_VDEVS(ab);
+ 	ab->free_vdev_map = (1LL << total_vdev) - 1;
+diff --git a/drivers/net/wireless/ath/ath12k/dp.c b/drivers/net/wireless/ath/ath12k/dp.c
+index 9b7bfc8857c0..0c62dc29193f 100644
+--- a/drivers/net/wireless/ath/ath12k/dp.c
++++ b/drivers/net/wireless/ath/ath12k/dp.c
+@@ -51,9 +51,23 @@ int ath12k_dp_arch_rx_htt_setup(struct ath12k_dp *dp)
+ 
+ int ath12k_dp_arch_mlo_init(struct ath12k_dp *dp)
+ {
++	lockdep_assert_held(&dp->ab->ag->mutex);
++
+ 	return dp->ops->mlo_init(dp);
+ }
+ 
++/*
++ * Called with the hardware-group mutex held. The optional mlo_deinit
++ * callback must skip cleanup when the device owns no MLO resources.
++ */
++void ath12k_dp_arch_mlo_deinit(struct ath12k_dp *dp)
++{
++	lockdep_assert_held(&dp->ab->ag->mutex);
++
++	if (dp->ops->mlo_deinit)
++		dp->ops->mlo_deinit(dp);
++}
++
+ void ath12k_dp_peer_cleanup(struct ath12k *ar, int vdev_id, const u8 *addr)
+ {
+ 	struct ath12k_base *ab = ar->ab;
+@@ -1508,6 +1522,7 @@ static int ath12k_dp_setup(struct ath12k_base *ab)
+ 
+ void ath12k_dp_cmn_device_deinit(struct ath12k_dp *dp)
+ {
++	ath12k_dp_arch_mlo_deinit(dp);
+ 	ath12k_dp_arch_device_deinit(dp);
+ 	ath12k_dp_cleanup(dp->ab);
+ }
+diff --git a/drivers/net/wireless/ath/ath12k/dp.h b/drivers/net/wireless/ath/ath12k/dp.h
+index 9066e8f63d9e..0ef0e066847a 100644
+--- a/drivers/net/wireless/ath/ath12k/dp.h
++++ b/drivers/net/wireless/ath/ath12k/dp.h
+@@ -437,6 +437,7 @@ struct ath12k_dp_arch_ops {
+ 	size_t (*get_hw_grp_priv_size)(void);
+ 	int (*rx_htt_setup)(struct ath12k_dp *dp);
+ 	int (*mlo_init)(struct ath12k_dp *dp);
++	void (*mlo_deinit)(struct ath12k_dp *dp);
+ };
+ 
+ struct ath12k_device_dp_tx_err_stats {
+@@ -686,6 +687,7 @@ void ath12k_dp_hw_group_free(struct ath12k_dp_hw_group *dp_hw_grp);
+ int ath12k_dp_arch_rx_htt_setup(struct ath12k_dp *dp);
+ 
+ int ath12k_dp_arch_mlo_init(struct ath12k_dp *dp);
++void ath12k_dp_arch_mlo_deinit(struct ath12k_dp *dp);
+ 
+ static inline void ath12k_dp_get_mac_addr(u32 addr_l32, u16 addr_h16, u8 *addr)
+ {
 
