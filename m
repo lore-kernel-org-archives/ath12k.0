@@ -2,103 +2,62 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BFAC606A32F
-	for <ath12k@archiver.kernel.org>; Sat, 19 Dec 2026 08:05:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD42F606A32F
+	for <ath12k@archiver.kernel.org>; Sat, 19 Dec 2026 12:57:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=G+WTc/yd;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=PDPm4SMb
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AT2m3sDp;
+	dkim=pass (2048-bit key) header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=ffLD7L7s
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:From:
+	To:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=ypQnIc7uThT7dHaWV1WXb0hi1XxNEcVMOR4U7PeNws0=; b=G+WTc/ydv08fxn
-	XREL+/bMMJVOiorePtOco5aaWrvrty8QJN4GvAfkMyy5Kjul9bRjN3N7+Ok+Qksd7e2deS6epeGtJ
-	sZxKaM8bfNSQIcJAVGeZbZgvok6BwbU1hzxlxoYdXnYh5snQ/VtD1aB3IpWIyWW/RYXxwKhKQN4/Z
-	AIb/n+KtmpCKW+sfAx/0Qx9GID7+hn/NuTP72KaRzQ7accTC/xye0UoEA0LRa21+oBmzg/yJ13L96
-	KjVIlqqDmrO3fUUhkSqn3xgyMw4AFBbud7xQdy4Mw/J87JUb7x2THaetB/6ualU4z41ANXc69Gm3o
-	6EOGMc3sDij/2DVpSsRw==;
+	List-Owner; bh=VMg8u37uNLhErhwNk12ns3JFcdZEQJ7uH7/XllhkcWY=; b=AT2m3sDptrqq1h
+	kuqFLxH63Ssk1j3b89aDhLRlCxcWI6Q37zKHkUs71ApiJMLepv6gY3e6Z8RG2trvMC/b2tlbJy1kI
+	uJQhbwjC9wfE9dCD+cWyYKrslGAiUlL8PwpCbC559LfO/xtwVDdkouAO73ZBhVoLMQeli9mH2uXQy
+	hO46HUi1Jk3mRrmBxQgiipTQ7nbCxtPy6rSa9LJ1aXRmVJQQaarSjlXZcbima06dRFogaq8KBhjoi
+	tqMwVa5+vb3a6aVl5QNbWYwpgeq9EOhJ4rLs+buKQlZM/1MPSr3JgHbLx42EQLU1w2/oinNvD7hXW
+	My8w1dzahFUh3fY7EH5Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xepRl-00000004MWH-0HXt;
-	Sat, 19 Dec 2026 08:05:41 +0000
-Received: from mail-ej1-x62c.google.com ([2a00:1450:4864:20::62c])
+	id 1xeu0Y-00000004pvH-07oC;
+	Sat, 19 Dec 2026 12:57:54 +0000
+Received: from mail-106121.protonmail.ch ([79.135.106.121])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xepRi-00000004MVs-2R5O
+	id 1xeu0V-00000004puF-0uMa
 	for ath12k@lists.infradead.org;
-	Sat, 19 Dec 2026 08:05:39 +0000
-Received: by mail-ej1-x62c.google.com with SMTP id a640c23a62f3a-c567956a12fso489195766b.2
-        for <ath12k@lists.infradead.org>; Sat, 19 Dec 2026 00:05:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1797667536; x=1798272336; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ypQnIc7uThT7dHaWV1WXb0hi1XxNEcVMOR4U7PeNws0=;
-        b=PDPm4SMbSIicCPrv60ZDK6mUlPcI/RC0nuOGYJgJE525VSl4nBQZY2ju43yftjtedU
-         5x2RkQJ84RF3Q5Kyq9uFU0hxQPW0wpsdNKBKBzpAQ+C7pvsW8FgZLNcndFZe8pMQ9EHS
-         PB71bzKLVJAlMekj9Fb4Lr8xMbwxp5lhfftMg2X50sIoAZN3wxYFTBCR94HX5MyNcNph
-         0/Lwnyzwx/PhEBa7Vam39TNj0nl2JxoDnwA2Z5Jm1yZJAIhFNFAiOEB7nf7NFIySZmw4
-         2r+4+YSF3GPXO3wFoAsn+pvz/ZKcOJKbecHqBJheTlb7oOVcsbfKEFUgsfscwS5jJfdG
-         l7vQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797667536; x=1798272336;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ypQnIc7uThT7dHaWV1WXb0hi1XxNEcVMOR4U7PeNws0=;
-        b=fwdFKduNrcsOtpJ3QhVevYf2OljAyOBp/huU4uwQRlEYRap+Kzp+PkD33PO/iUv7+L
-         egNzs9TJ4kM5bJE5Sk5ufo45Pu6nKysLi6gtJmLaABU222RGb5S5Q04ZSM/gyeCO+uu7
-         UMRp5v2bBUJ4yag7wAsLQAXITJAYMnDrOgH2g+Y3eE2dE8oW6BLANiuerQfNleHcTE8e
-         6oIxuK1mb2OR5PqPnwLv+EZWFQY3qDtXyPrPyOTifiuAZgZzXrxNw5WZImOSGMkpbIQi
-         iOKuKGUb4fChmc32muo1zQ6OikVdh4RFaV0jW9O2A/+HymPEghPrbG1XHX4VLTFVIBiy
-         hRMg==
-X-Gm-Message-State: AB4q+uECPe4yhByJabIN3Uks37u4yHLFMRVVSPQAXKcGcVwxuNCIjyHl
-	3g4ik/8A4txwSLe8v5Ijwx4pWJWAPvxtcYXfk9V13Jo3SL8XPK5MDdxJHe2qaTBtQ8adn/E/yCQ
-	BVuIcwclf
-X-Gm-Gg: AZFdTZcIeCTUioaLsUemtdy2Rb5/D0yJJXB0MgyA5IJIiHo4ASDFAY0CN8Bkrvtu7q7
-	Max68RufPoqt4sH/gWPr/MR+8lseMSD/DsG5jSmKstHAPX+I2evxQJIGNmGmS5+K7bE+sNjr5Wf
-	mlr9IUyEch3P5RwpppUxmkUyyqek+C9IAsPbbNy/Rtz5hC6dw6ksNswPSNOdO13lN2jgBOJc7D8
-	iDkKjsvy7EuFvqh04wW4WeaRLIrd050Swo1JksyQwjk78MoWiCqKGhYMhNpRv2sRlGIO+dzrIvs
-	9NKdvb120ZJgC46M+ppsqrFsib67g/CCcSfJsO7kpjwqGbvHHhTcDbJ3YJ1/BnUc5DPW4pdfAOS
-	g0o0GGuTN+jlmgGztEblchZHQQnlpxGYEz9/a6MUwNdB90nIerWL0hki/yT2zdIeY2m9TG7Mv4S
-	LCSdXSo97Yt9G0zk7ub2xmw48z2QzCpveHrRtJDpzmIZlV4xHeWajY9FiAyrlBNePQMMrcY4yXw
-	o3aJ/1aYo5Y+pKs2f7Z3prw7FUlkYjOBbvzrcgWD5opooB0efLDviVDk+3OVIWREliNxd7Mg7wd
-	tV/rJrFoQqOBlIX16IIjw1eHq+Fp1F0eLSLbzE3x3xyyhGA/jdfvyYp4PqJ+JSjRC9q7siQsp9k
-	CYN8DQI2+y7Vg0pRBbzCYfkoF3GTwSBRjsaBBQBnPP07UWFqviQ6XkAUVnDxrUMBjLxUkWdVhk7
-	4xf2Iw0KGrogpJV9tDQQW4Qmefq+7I50B7DeXmRimBuBnDJqKE7IWhMXxne4H8937ICADXMloa6
-	vQReyeKWxzR+KnMXoxHWsuxCNbntBX0fe/tATlwFhhaLmnb3uxEWcO3Z/KUo10Sj3JpyH6KcT5F
-	RkdNjjX/1NdKEHoTpKBOoP6x1AlIrqu6uw==
-X-Received: by 2002:a17:906:730e:b0:c56:cc8e:ea46 with SMTP id a640c23a62f3a-c599c20ddf0mr47108266b.1.1797667536512;
-        Sat, 19 Dec 2026 00:05:36 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net ([185.152.146.51])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a6374basm24325566b.63.2026.12.19.00.05.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 00:05:35 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: praneesh.p@oss.qualcomm.com
-Cc: ath12k@lists.infradead.org,
-	linux-wireless@vger.kernel.org,
-	jjohnson@kernel.org,
-	vasanthakumar.thiagarajan@oss.qualcomm.com,
-	karthikeyan.periyasamy@oss.qualcomm.com,
-	baochen.qiang@oss.qualcomm.com
-Subject: Re: [PATCH ath-next] wifi: ath12k: clear group registration state on CUMAC setup failure
-Date: Sat, 19 Dec 2026 09:05:36 +0100
-Message-ID: <20261219080536.1283951-1-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261218061733.2138292-1-praneesh.p@oss.qualcomm.com>
-References: <20261218061733.2138292-1-praneesh.p@oss.qualcomm.com>
+	Sat, 19 Dec 2026 12:57:53 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pm.me;
+	s=protonmail3; t=1797685063; x=1797944263;
+	bh=VMg8u37uNLhErhwNk12ns3JFcdZEQJ7uH7/XllhkcWY=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=ffLD7L7sn+w18FQAYg7UrOW4gsSKOzvo1aLj6Nks62ZSCb0Q9J3Gp1VCOec9iqV+X
+	 Ce8jADsUmNHNUaBuoKSYcuEV8VkCoFbWgzcCHvcLzfiS3C6YgzhKNgH5j6i5dv9IFe
+	 vcN6w+ozWxnNwuaCi80iv4LvefHwPUEk54EdK9Rj5TWeNCIJaEMihNmZPOLvhO4DXI
+	 rmK0k8HP3Xw6jrn4ubkWORyc2Y4vRVfkMuJljtb6B0IISxfkNCtoWqX42azFVFEDxR
+	 +Obw9QSkO+KONrime8TpU1xnX+InnJDN5R0jISK+TrGZ0nbH2QaRvhE0nm/U7pMV+A
+	 qW2jg7fA4CoIQ==
+Date: Sat, 19 Dec 2026 12:57:36 +0000
+To: Baochen Qiang <baochen.qiang@oss.qualcomm.com>
+From: =?utf-8?Q?Fran=C3=A7ois_Bouchet?= <fbouchet@pm.me>
+Cc: "ath12k@lists.infradead.org" <ath12k@lists.infradead.org>, "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>
+Subject: Re: ath12k: WCN785x stalls ("time out while waiting for fw stats done") after AP channel switch, blocking rtnl_lock users
+Message-ID: <QYRvTW8nZHT9Mh1irW34oy8WITARE1Noo6UxkdheV4j5rkkpaKlM7-sNZv-GcJvkQVMPfC3cIqAC6RiyeBg8CbcqfH5hb4GlriztbZCVx6U=@pm.me>
+In-Reply-To: <f4391d71-5b06-46cd-9312-3d475d8134ea@oss.qualcomm.com>
+References: <YaMqv8hcdyG7wvXzU0PvKiXimfTGLYy62IQGU9pCD7uQsFpYjTa7IB7IlpCKdxIHQRxxW3rZJxLrqLebsvGElVbjxdolQzxeO4YBq0vBbD4=@pm.me> <f4391d71-5b06-46cd-9312-3d475d8134ea@oss.qualcomm.com>
+Feedback-ID: 68165238:user:proton
+X-Pm-Message-ID: bfc0d1059bb41de54ed7952590e81624a3cf582e
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261219_000538_644677_BE0D0C84 
-X-CRM114-Status: GOOD (  10.71  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261219_045751_484433_4FB10D58 
+X-CRM114-Status: GOOD (  10.19  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: ath12k@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -109,46 +68,68 @@ List-Help: <mailto:ath12k-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/ath12k>,
  <mailto:ath12k-request@lists.infradead.org?subject=subscribe>
 Sender: "ath12k" <ath12k-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 18, 2026 at 11:47, P Praneesh wrote:
-> If CUMAC configuration fails, it unregisters and destroys the
-> MAC hardware but leaves ATH12K_GROUP_FLAG_REGISTERED set.
+Thanks. Filed as bug 222450; testing the suggested patch on 7.0.0-44, waiti=
+ng for a natural DFS channel switch to confirm
 
-ath12k_mac_destroy() also sets ab->pdevs[i].ar to NULL, and removal
-still walks the pdevs. With this patch, the MLO one and 8/9 of the
-DP/HAL series, as in ath/pending today, a recovery whose CUMAC or MLO
-step fails ends with the hw destroyed, and removing the device does:
 
-  ath12k_pci_remove() / ath12k_ahb_remove()
-    ath12k_core_hw_group_cleanup()
-      ath12k_core_hw_group_stop()
-        ath12k_core_device_cleanup()
-          ath12k_core_pdev_destroy()
-            ath12k_dp_pdev_free()     /* ar->pdev_idx with ar == NULL */
 
-> Use test_and_clear_bit() to clear the flag and unregister MAC hardware only
-> when it was registered, then follow the existing destruction path.
+On Monday, December 14th, 2026 at 07:16, Baochen Qiang <baochen.qiang@oss.q=
+ualcomm.com> wrote:
 
-The flag does not guard that path: ath12k_core_hw_group_stop() tests
-no flag. The next firmware crash reaches the same ath12k_dp_pdev_free()
-from ath12k_core_reconfigure_on_crash(). A device setup failure in a
-recovery takes the err label, whose ath12k_core_hw_group_stop() leaves
-the same NULL ar, and removal runs ath12k_core_hw_group_stop() again.
-
-> Preserve initial-startup cleanup and the original setup error.
-
-For a recovery I would keep the hw registered and allocated when it
-fails, as mac80211 keeps a hw registered when a restart fails
-(ieee80211_handle_reconfig_failure()), undo only what the failing step
-set up, and leave the unregister to removal. I have a patch that does
-this and can rebase it onto your series if that direction is fine with
-you.
-
-Julius
+>=20
+>=20
+> On 12/12/2026 1:52 AM, Fran=C3=A7ois Bouchet wrote:
+> > Hi,
+> >
+> > I'd like to report a reproducible stall with ath12k, triggered when the=
+ AP performs a channel switch (CSA). It reproduces with current firmware fr=
+om linux-firmware.git.
+> >
+> > Setup:
+> > - Card: Qualcomm WCN785x Wi-Fi 7 320MHz 2x2 [FastConnect 7800] [17cb:11=
+07] (rev 01)
+> >   chip_id 0x2 chip_family 0x4 board_id 0xff soc_id 0x40170200
+> > - Kernel: 7.0.0-44-generic (Ubuntu / Linux Mint distribution kernel)
+> > - Firmware: first seen with WLAN.HMT.1.0.c5-00481 (2023-12-06, Ubuntu l=
+inux-firmware 20240318); still reproduces with WLAN.HMT.1.1.c7-00108 (fw_ve=
+rsion 0x1103006c, 2026-03-06) from linux-firmware.git
+> > - AP: Freebox Ultra (Wi-Fi 7), two 5 GHz radios at 160 MHz with DFS ena=
+bled (36-64 and 100-128 blocks), MLO disabled
+> >
+> > What happens:
+> > Whenever the AP moves the client to 5660 MHz / 40 MHz (channel 132, pre=
+sumably after a radar detection), from either 5 GHz radio, the driver start=
+s logging "time out while waiting for fw stats done" every 3 seconds and ne=
+ver recovers. NetworkManager ends up in D state and the desktop shell block=
+s in rtnl_lock, so the whole GUI becomes nearly unusable. Disconnecting and=
+ reconnecting does not help; only reloading ath12k_wifi7 restores normal op=
+eration.
+> >
+> > Four occurrences, each with the first timeout 4-5 s after the CSA:
+> >
+> > Old firmware (WLAN.HMT.1.0.c5-00481), AP on 5320 MHz / 160 MHz:
+> >   Nov 15 17:45:54 wpa_supplicant: wlp7s0: CTRL-EVENT-STARTED-CHANNEL-SW=
+ITCH freq=3D5660 ht_enabled=3D1 ch_offset=3D1 ch_width=3D40 MHz cf1=3D5670 =
+cf2=3D0
+> >   Nov 15 17:45:58 kernel: ath12k_wifi7_pci 0000:07:00.0: time out while=
+ waiting for fw stats done
+> >   Dec 10 23:06:52 wpa_supplicant: wlp7s0: CTRL-EVENT-STARTED-CHANNEL-SW=
+ITCH freq=3D5660 (same parameters)
+> >   Dec 10 23:06:57 kernel: ath12k_wifi7_pci 0000:07:00.0: time out while=
+ waiting for fw stats done
+> >   Dec 11 11:30:17 wpa_supplicant: wlp7s0: CTRL-EVENT-STARTED-CHANNEL-SW=
+ITCH freq=3D5660 (same parameters)
+> >   Dec 11 11:30:22 kernel: ath12k_wifi7_pci 0000:07:00.0: time out while=
+ waiting for fw stats done
+> can you please try
+>=20
+> https://lore.kernel.org/all/20261020213505.31624-1-birk.skyum@pm.me/
+> 
 
