@@ -2,62 +2,82 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67BDF606A31A
-	for <ath12k@archiver.kernel.org>; Mon, 21 Dec 2026 01:56:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37E34606A33B
+	for <ath12k@archiver.kernel.org>; Mon, 21 Dec 2026 19:41:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OJSYAW3i;
-	dkim=pass (2048-bit key) header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=eqhESrl3
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=U0aN/nYF;
+	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Nk+5UEpq
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Message-ID:Subject:Cc:From:To:Date:Reply-To:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=hQhsk4YgyYXdWS8z1bSMR6vtZjNZQMBg0og551xft8s=; b=OJSYAW3i+Dz5Hbelwwn379xsOZ
-	7NTuhkaU2wIhWZNGI169DPofD+6/XK+/g0p6oJT/DUGn08P5O7cSdVw3faan3XB7Z+kc50QpsyxSs
-	kanGentJ6Q5Hh4MdwSUs6QDDifeV5VPG46xwNSUN4FNO/UMfBO3PRdPVtCyfC5mxEew9dhVJkmXgW
-	wS1c8kxYvChG+Kny/S5A4bKKiChLxKb3/4xidYhSSxbE3a2lAea65+9MyGJCdOmuLruRj72CBPKNY
-	6zUG0C0aLTlk+74BkcTPdzxGVEW64BWkCb8umRfvHKB+5PkGrhHoDqXvP6PqHje0ki+DvgnuhxwVV
-	vJzBkkeg==;
+	bh=XgMjPnUwqhd+8kDvc4PCv/UANg8nhPxLTNvgnwwwvkE=; b=U0aN/nYFB6UPAt7OQ8OMGsOxda
+	zd84DaQ1SzBlzGaJDl4f7DdKe4xaSTbc3QwI8JAW265ux+1loE6dkYadlv4vlJcuI5PLEsrQLx5KF
+	Pr/StTN5Mk/2EEHhG3Y7mKnpKPTdt2T0NuaEVdRBl5Wbe2AJsJmJVefELMEEwpAdWoGGSpPe3iBXj
+	qM88fOeQAgDOL+AV3r+qnt8Fzo6xk2eW1lUjVtoj4BG/PIhT+WDKrfXi+iBeJ4wtOTMoKZfDs2gEh
+	OjYtd08I3BDp6rBBTtqn3FHmoZH9ciaybGrth0EuTGHbJGJ4oGzjhYsXbiRjFPWH1Yvr6fNtPgyRn
+	dZhZ1dBA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfSdE-000000073U2-2MyR;
-	Mon, 21 Dec 2026 01:56:08 +0000
-Received: from mail-244123.protonmail.ch ([109.224.244.123])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfSdB-000000073TC-3cpm
+	id 1xfjGW-0000000982U-1KkH;
+	Mon, 21 Dec 2026 19:41:48 +0000
+Received: from azure-sdnproxy.icoremail.net ([52.187.6.220])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xfjGT-00000009822-13yt
 	for ath12k@lists.infradead.org;
-	Mon, 21 Dec 2026 01:56:07 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pm.me;
-	s=protonmail3; t=1797818160; x=1798077360;
-	bh=hQhsk4YgyYXdWS8z1bSMR6vtZjNZQMBg0og551xft8s=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=eqhESrl32vIcdbx9N9CrhvX/RB8u4khxpBqA1w2uo5OFVtXmFXBcy2rcdAMXC48QB
-	 coE3z4c+B0X1wdFtfBMUCHtjWeGYAFnXzpjdcOh3DEawaJ1mYCrAGodizSHH5CUhJg
-	 Q1dAJHc5i3Pi5y2LWL9oJ9RGneC8MtZCTnSYfsaYYTCklZ+4Uy5W2MocsdBGn6FTk7
-	 yQtk45XNowIYo+bsUO3fqW4W96NdemvlYLg2HY5HJ6w40RuvZUIXH4+OeqUJZ312YW
-	 y523BhSMUTdOMgfS46f+vSWOHEqdBMmk7enI5b4zg1Zcn27yVn+eoU2WSbGztxHWi7
-	 fi9M0StJzLDJA==
-Date: Mon, 21 Dec 2026 01:55:56 +0000
-To: "birk.skyum@pm.me" <birk.skyum@pm.me>
-From: =?utf-8?Q?Fran=C3=A7ois_Bouchet?= <fbouchet@pm.me>
-Cc: "ath12k@lists.infradead.org" <ath12k@lists.infradead.org>, "baochen.qiang@oss.qualcomm.com" <baochen.qiang@oss.qualcomm.com>, "bjorn.andersson@oss.qualcomm.com" <bjorn.andersson@oss.qualcomm.com>, "jjohnson@kernel.org" <jjohnson@kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>
-Subject: Re: [PATCH] wifi: ath12k: don't count a vdev restart as a started vdev
-Message-ID: <X42MeivrI0-rOi6BlGdPry-1f2jbamkvo5hlnwdycoQFJDkr3pCvY-SrK66ZvQmC3HQ383NMcS9ME3ZoEFtLL_0tvVPGgRAfxLXfXW5XGXQ=@pm.me>
-Feedback-ID: 68165238:user:proton
-X-Pm-Message-ID: f1b9dec867eda3b22bdda59005f10218e15c0cf6
+	Mon, 21 Dec 2026 19:41:47 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
+	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
+	MIME-Version; bh=XgMjPnUwqhd+8kDvc4PCv/UANg8nhPxLTNvgnwwwvkE=;
+	b=Nk+5UEpqty+b6Mk/oxmQA9CKV8JzOGQ2uIissPrCYSkk/4C/8cO6d7q/tvGgAE
+	rvlqg9rmX0AbftFZsrMnIInW+dacDwT2drMr+BxA/NIs8I/mfOaZQBBRUeGgLPb1
+	hFjTOdYG/AO5LNweWpA5BbLyp70VGjCBJehV310Bh80GQ=
+Received: from whu.edu.cn (unknown [10.1.14.9])
+	by app2 (Coremail) with UTF8SMTP id Bw4BCgDXDxvygClrKrGLAA--.47891S2;
+	Tue, 22 Dec 2026 03:41:38 +0800 (CST)
+Received: from [127.0.0.1] (unknown [111.183.82.25])
+	by mtasvr (Coremail) with SMTP id _____wAHtFnwgClrZsoyAQ--.47429S2;
+	Tue, 22 Dec 2026 03:41:37 +0800 (CST)
+From: Keqin Zhang <2024302183046@whu.edu.cn>
+To: Jeff Johnson <jjohnson@kernel.org>
+Cc: linux-wireless@vger.kernel.org, ath12k@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+Subject: [BUG] wifi: ath12k: ag->mutex/core_lock deadlock in
+ ath12k_core_hw_group_create()
+Date: Tue, 22 Dec 2026 03:41:36 +0800
+Message-ID: <179788209634.243262.4974251892845813877@whu.edu.cn>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-Bad-Reply: 'Re:' in Subject but no References or In-Reply-To headers
+X-CM-TRANSID: Bw4BCgDXDxvygClrKrGLAA--.47891S2
+Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
+	edu.cn;
+X-Coremail-Antispam: 1UD129KBjvJXoWxCw48CFW8XrWDJrykAFyUAwb_yoWrAw48pF
+	Z3WFsFya48ua18Wr4DXw4xZ34xXa48CFZ5Xr15J3W8CFn8CF13ta1ftF1vvFZrKFW2y3Z0
+	9w45ZrW8Ary7JaUanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUkab7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
+	v20xvE14v26r1j6r1xM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r1j6r4UM28EF7xvwVC2
+	z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJwAac4AC62
+	xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07AIYIkI8VC2zVCF
+	FI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VCjz48v1sIEY20_GF4lOx8S6xCaFVCjc4
+	AY6r1j6r4UM4x0Y48IcVAKI48JMxkIecxEwVCm-wCF04k20xvY0x0EwIxGrwCF04k20xvE
+	74AGY7Cv6cx26r4xMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr
+	4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxG
+	rwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8Jw
+	CI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Cr0_Gr1UMIIF0xvE
+	x4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07jdqXLUUUUU=
+X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQUICGspRmUE-AABsc
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261220_175606_061072_16360A86 
-X-CRM114-Status: UNSURE (   2.36  )
+X-CRM114-CacheID: sfid-20261221_114145_484465_2719605F 
+X-CRM114-Status: UNSURE (   6.02  )
 X-CRM114-Notice: Please train this message.
-X-Spam-Score: -3.8 (---)
+X-Spam-Score: -2.8 (--)
 X-BeenThere: ath12k@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -68,23 +88,100 @@ List-Help: <mailto:ath12k-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/ath12k>,
  <mailto:ath12k-request@lists.infradead.org?subject=subscribe>
 Sender: "ath12k" <ath12k-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FROM_LOCAL_DIGITS,
+	FROM_LOCAL_HEX,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This fixes the stall I reported in https://bugzilla.kernel.org/show_bug.cgi=
-?id=3D222450
+Hi maintainers,
 
-On WCN7850 with firmware WLAN.HMT.1.1.c7-00108, every DFS-triggered channel=
- switch from 160 MHz to 40 MHz (AP: Freebox Ultra) left the driver logging =
-"time out while waiting for fw stats done" every 3 seconds, blocking Networ=
-kManager and other rtnl_lock users until ath12k was reloaded (4 out of 4 sw=
-itches).
-With this patch applied to Ubuntu's 7.0.0-44 kernel, the same kind of switc=
-h went through without a single timeout.
+I noticed this potential deadlock while reviewing the code paths on
+v7.4-rc4 and wanted to report it for your confirmation.  Please let me
+know if you need any further details or if you have a preferred fix
+direction.
 
-Tested-by: Fran=C3=A7ois Bouchet <fbouchet@pm.me>
+Thank you very much for your time.
+
+Best regards,
+Keqin Zhang
+
+While auditing probe and teardown synchronization in
+drivers/net/wireless/ath/ath12k/core.c and
+drivers/net/wireless/ath/ath12k/qmi.c, we found a deadlock between
+ath12k_core_init() / ath12k_core_hw_group_create() and the asynchronous
+QMI event worker ath12k_qmi_driver_event_work() (verified on v7.4-rc4,
+commit 7cd8495c0f16).
+
+Summary
+-------
+ath12k_core_init() holds ag->mutex across ath12k_core_hw_group_create(),
+which also acquires ab->core_lock around ath12k_core_soc_create() and
+its rollback loop calling ath12k_core_soc_destroy().  Both paths invoke
+ath12k_qmi_deinit_service() -> cancel_work_sync(&ab->qmi.event_work).
+Meanwhile, ath12k_qmi_driver_event_work() handles
+ATH12K_QMI_EVENT_FW_READY by calling ath12k_core_qmi_firmware_ready(),
+which acquires ag->mutex and then ab->core_lock.
+
+Call Paths
+----------
+Path A (probe / group creation error rollback):
+  ath12k_core_init()                  [core.c:2246]
+    -> mutex_lock(&ag->mutex)         [core.c:2262]
+    -> ath12k_core_hw_group_create()  [core.c:2165, called at :2268]
+      -> mutex_lock(&ab->core_lock)   [core.c:2177, 2197]
+      -> ath12k_core_soc_create()     [core.c:852] (err_qmi_deinit: :879)
+         or ath12k_core_soc_destroy() [core.c:883] (:888)
+        -> ath12k_qmi_deinit_service() [qmi.c:4155]
+          -> cancel_work_sync(&ab->qmi.event_work) [qmi.c:4161]
+
+Path B (QMI firmware-ready worker):
+  ath12k_qmi_driver_event_work()      [qmi.c:4044]
+    -> ATH12K_QMI_EVENT_FW_READY      [qmi.c:4081]
+      -> ath12k_core_qmi_firmware_ready() [core.c:1348, called at qmi.c:4094]
+        -> mutex_lock(&ag->mutex)     [core.c:1371]
+        -> mutex_lock(&ab->core_lock) [core.c:1372, 1403]
+
+How Deadlock Triggers
+---------------------
+1. Single-device group: ath12k_core_soc_create() starts QMI via
+   ath12k_qmi_init_service() (core.c:861) before ath12k_hif_power_up().
+   If FW_READY arrives on ab->qmi.event_work before ath12k_hif_power_up()
+   returns an error, event_work blocks on ag->mutex (core.c:1371) while
+   err_qmi_deinit calls cancel_work_sync(&ab->qmi.event_work) with both
+   ag->mutex and ab->core_lock held.
+2. Multi-device group: once device 0 succeeds ath12k_core_soc_create(),
+   its QMI worker can reach ath12k_core_qmi_firmware_ready() and block
+   on ag->mutex.  If device 1 then fails ath12k_core_soc_create(), the
+   destroy: loop (core.c:2191-2200) calls ath12k_core_soc_destroy(ab[0])
+   while still holding ag->mutex (and ab[0]->core_lock), deadlocking in
+   cancel_work_sync(&ab[0]->qmi.event_work).
+
+Why This Is Non-Trivial
+-----------------------
+Simply dropping ab->core_lock in ath12k_core_hw_group_create() is
+insufficient because ath12k_core_init() still holds the outer ag->mutex
+across the entire call (core.c:2262-2276), and
+ath12k_core_qmi_firmware_ready() acquires ag->mutex first.  Furthermore,
+dropping ag->mutex around soc_create/soc_destroy rollback without group
+lifecycle synchronization could race with concurrent ath12k_core_deinit()
+/ ath12k_core_hw_group_destroy() / ath12k_core_hw_group_unassign() on a
+partner device in a multi-device group, and setting
+ATH12K_FLAG_UNREGISTERING does not unblock an event_work instance that
+already passed the check at qmi.c:4059.
+
+Possible Fix Directions
+-----------------------
+1. Perform QMI deinit / cancel_work_sync(&ab->qmi.event_work) strictly
+   outside both ag->mutex and ab->core_lock (for example, marking the
+   group as tearing down or unassigning/detaching under ag->mutex first
+   and destroying SoC resources after dropping ag->mutex).
+2. Alternatively, decouple QMI service registration from
+   ath12k_core_soc_create() under ag->mutex so event_work cannot run
+   before group creation completes.
+
+Could the maintainers advise on the preferred locking and group-teardown
+design here?
+
 
