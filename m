@@ -2,124 +2,109 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA59F606A31A
-	for <ath12k@archiver.kernel.org>; Wed, 23 Dec 2026 14:14:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F2B1606A338
+	for <ath12k@archiver.kernel.org>; Wed, 23 Dec 2026 16:11:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Pc+80RxS;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=PUIvsU0X;
-	dkim=pass (2048-bit key) header.d=morsemicro-com.20260707.gappssmtp.com header.i=@morsemicro-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=H29iyqZD
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lPefHXL+;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sv1R8FyF
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=p23wKk9JYh3BoIuK+DQ5SpqDyPPIeLxF8G3Fs90AduQ=; b=Pc+80RxSE4wm1w3/BfbXTSChtP
-	pUe4TeprKCTW7RcJQRaGdQSL639mnioadvI5W8C+7j3aPWB1z8KcM3go2TnPt+nwIj9LJJzlWdwhS
-	QPPkxmJxPV4msFeqocyy1Uoh1Gin+Oj+u2gucc/P731cfbIYfmix15C42y9RksSMxR26MYIMTsToW
-	Dm4g3KVIx0OdGQ6SBjODGmup8OkboiZ+YcOI3UhK9r6AKoBmfUNDNz8P4YJqjQkeczr8LyR0ANvBf
-	zPlZ+ksjr+t/ikuTMbd2hWBqgSYDkp6TeLGo135JPnG1GarN3ysWawSVq8UZkINbRV6Ucw7NKDpRa
-	I2bDlWuQ==;
+	bh=N99u/DKUeb4p2vMxKda09ibhu/cLb/ALBpVljbB87xg=; b=lPefHXL+N6bJFKD3tyNTDDMIf8
+	OuyBTPsK3RZqpMh/zsVIKT2AwV0Mx5q43qo8G13Nwo6eAnLFyb1czj/osbJX9HJ/rSRFbDnRHIemw
+	nqyJqnzLBkRtpyM7lYPAumd2IaRC6rMg5faWAc671ipBrw1Ohdl2QkKg75gseLq+7lriVK6ekzTTF
+	bV/xpF2gtwwbZbk5lwHnyA7pQh2xnXWfzhV9789vVa5q+7Q0YTFnDrgjJtCq6SF1gr2bQPTccLDg6
+	oydDYqMhIiKKRBhJ2/yYc9rdw8JFT00TMlexYzoDcIu9w7XFo4qIVCJoqdLmb6v47EUKVwnmHewXB
+	ufiLXvMw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgN7D-0000000DbVo-15yn;
-	Wed, 23 Dec 2026 14:14:51 +0000
-Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
+	id 1xgOvo-0000000Dmfb-08ZD;
+	Wed, 23 Dec 2026 16:11:12 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgN7B-0000000DbVH-1HLM
-	for ath12k@bombadil.infradead.org;
-	Wed, 23 Dec 2026 14:14:49 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=p23wKk9JYh3BoIuK+DQ5SpqDyPPIeLxF8G3Fs90AduQ=; b=PUIvsU0XvmWSCZf01jGPqQF6xf
-	Gwa5KL9kLzq1lSjNfs5dVyDwUIjpyTfXNNnRsm0HgIZafvuDoyc2JJjoc7+ltApnaLvqbmc2SDGdL
-	FJ6tq9+8iiCquP08t7rQoTsAjMqhiSUGZPUSrdpaECVni9Fe/sJEjjqyrac50KZJi0aGI8JRSzPDN
-	uUKpM520WYRAouldmF08w+zym+0z+T/OAi5Ehwh0DeAh6F/BtwjqZiGzbBplA5aV1Yjd1NecQgw/H
-	7PMzlmhmYKvGLjsEqOczDnuOaCqLRj20PVm08S2NC+K/4LKZSXFdNTsf9MHVJr9TAlJBk+bbsSFZL
-	2aHct0gw==;
-Received: from mail-dy1-x1331.google.com ([2607:f8b0:4864:20::1331])
-	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgN78-0000000CKOt-15Hg
+	id 1xgOvn-0000000DmfH-0YFW
 	for ath12k@lists.infradead.org;
-	Wed, 23 Dec 2026 14:14:48 +0000
-Received: by mail-dy1-x1331.google.com with SMTP id 5a478bee46e88-38aa699ce1cso3360114eec.1
-        for <ath12k@lists.infradead.org>; Wed, 23 Dec 2026 06:14:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=morsemicro-com.20260707.gappssmtp.com; s=20260707; t=1798035283; x=1798640083; darn=lists.infradead.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=p23wKk9JYh3BoIuK+DQ5SpqDyPPIeLxF8G3Fs90AduQ=;
-        b=H29iyqZDtEnHnWKnwzCS5SSFO+YUKEpkwMu0NO9pk2gZzdpzX+QRCnKgaaHmfheDa3
-         vsM9UzQKn/81rJ5xhKWZX86h9xggwFw3gk5ZA/K6KngwscY5+9UgSsh+rL9LhYwWoSZh
-         8MiPSojH06Gt5cw5uhxRR1mnBzxCzmC3nACyFy2wE2pQw7eiYW7V8b1CR/922cNYs7wz
-         qiUXaGjbU7VALjiGZCp/Qjx4uZ30Fce6E9tbI+jCaaUB+7AjpXdsBGF8FPajvwhnvkWf
-         zLFOs5FaNpHlQr/Ju7TyL0wiynujYRzIckVVrca3quSHHpE0Jk5ySLFlDDxSjSLAGGSF
-         yg/Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798035283; x=1798640083;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=p23wKk9JYh3BoIuK+DQ5SpqDyPPIeLxF8G3Fs90AduQ=;
-        b=lALTPOPIeCkDhgk7FNPpnhTD8dREwqaiwTDYs1k+1oeBen/m0hIJ8wKhLasypwe7AT
-         C5hn4hLGW15h8q8zEeXYR6EVqXRnrbA/g9Dx+1v+cRbZqPEYdtP14+m5b89fzoATeMI9
-         1EdIzV4GqItvtByoLjNyRUdEp0ThJsr9SdpMYY8KAGpl3DfX+0pcXiCROf0x1zeLSdJx
-         LzuAEvoFRzAKfGfgnD2BiVUMl2C645oJ//z2V9YtoY8eLDLEpTfjzGyVwzgxxeWF0lO+
-         /ksPeDDbSZICUkBgaBF2GeIi0h39DoZL3cCz1XAZG4+zYaKAaXvH9H1RsDAu36mn+Fid
-         x22Q==
-X-Forwarded-Encrypted: i=1; AL+hErGMz79NG1LXUwpNCz226oEkhi9OsNraDyExtnJUQ0hgP+3kEPYDyyQhEeZrzN6mvUqM+Lzl9T4=@lists.infradead.org
-X-Gm-Message-State: AB4q+uEHdUyWuQYs122AM6CDY3ZPAjxQU6MtvYH6cVuPuyyePn/r9HGz
-	luN9YKJZOxp7KLFC9Yg1PoxtLLJfRJ+Ffleeh3Fw4j6ebm+u+X9RVj/KYg5txtVaFuw=
-X-Gm-Gg: AZFdTZenu71hsg/UieJBWzs9NkuTyXAf3CTDAJvQlXaIJqT4wIwAeAjK7OrbTHs/4f7
-	hWDB0orqyk6jQcN7E25Ci3MqnOdm35EPC3W/XVk4Dx1bihyUGFZKMh1MMiGmZoP1OXNYUx5NKyk
-	wKO8hGVh/i8B7SYP9lWsbcs7HpFyGDlH26mgKZf/vBtVBt3QsncT0BITYoGFUgX9f1w58I75Ztp
-	NVR3yGNrC8JWotangoUhAJSmc9BVdDFeRlCNWdEMq/pEin6aapWr8JApTK0FpDqf0H6O7zwaMjf
-	B1nGCBUVCFtfP6BMG8FR9WWXflARwwOKW9dhETYI9K0xv3A5Y91D+0SoO1n477CbeeW6p5eWqrz
-	o34Q/JBIJnkgGaUUTBz/elHrYhnES30F00X/Ks5uaE8Msb2jUQfnQcjEQsUWsLjp6r/+eiu8gdA
-	YA2IPcPB1OqWssh++FH2GRVM9QwD8pir/E8bbTH2DzfqPeQ5WJb1uJKVVPmIQLovWwahUf/1Jwf
-	zW7ej1rPkbGS+rCmA7W1jR7KuhU6q6yEI+ropADcA73grRsY7TstjMSU2nkdcJ0GL3jHgCLwKan
-	6L/QtI31kV5+J/U7LepyHgyA4FebYIeIBxjK1f9rYB8p/7oSD7HWY0iqhYEP9r0sCkmSdJ/3kQt
-	NOtkYU5yY7vmcBQ==
-X-Received: by 2002:a05:7300:818d:b0:387:51ce:d2df with SMTP id 5a478bee46e88-38b278fefc4mr8605480eec.26.1798035282994;
-        Wed, 23 Dec 2026 06:14:42 -0800 (PST)
-Received: from localhost ([60.227.218.91])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a394418sm42425351eec.27.2026.12.23.06.14.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 06:14:42 -0800 (PST)
-Date: Thu, 24 Dec 2026 01:14:38 +1100
-From: Lachlan Hodges <lachlan.hodges@morsemicro.com>
-To: Julius Bairaktaris <julius@bairaktaris.de>
-Cc: Jeff Johnson <jjohnson@kernel.org>, linux-wireless@vger.kernel.org, 
-	ath11k@lists.infradead.org, ath12k@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	Muna Sinada <quic_msinada@quicinc.com>, Sven Eckelmann <sven@narfation.org>, 
-	Sathishkumar Muruganandam <quic_murugana@quicinc.com>, Shashidhar Lakkavalli <slakkavalli@datto.com>, 
-	Karthikeyan Periyasamy <karthikeyan.periyasamy@oss.qualcomm.com>, Ramya Gnanasekar <quic_rgnanase@quicinc.com>, 
-	Kalle Valo <kvalo@kernel.org>, Dinesh Karthikeyan <quic_dinek@quicinc.com>, 
-	Manikanta Pubbisetty <quic_mpubbise@quicinc.com>, Pradeep Kumar Chitrapu <quic_pradeepc@quicinc.com>, 
-	Jouni Malinen <quic_jouni@quicinc.com>, Venkateswara Naralasetty <quic_vnaralas@quicinc.com>, 
-	Roopni Devanathan <quic_rdevanat@quicinc.com>, Sidhanta Sahu <quic_sidhanta@quicinc.com>, 
-	Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>, Sriram R <sriram.ramachandran@oss.qualcomm.com>, 
-	Baochen Qiang <baochen.qiang@oss.qualcomm.com>, Goran Sustek <gsustek@gmail.com>, 
-	John Crispin <john@phrozen.org>
-Subject: Re: [PATCH ath-next RESEND 00/12] wifi: ath11k, ath12k: HTT
- statistics fixes
-Message-ID: <p3szpysmmd2cwvlwzbb5s7tocpfvhsbotofcwddweou36qvq2e@rgymlhjewe5t>
-References: <cover.1798028779.git.julius@bairaktaris.de>
+	Wed, 23 Dec 2026 16:11:11 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 819774136A;
+	Wed, 23 Dec 2026 16:11:10 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798042270;
+	b=wZy47dui6MpRVysX2HvyUVhLKrb5uvYLlsRCEcsIfhC/zjPSrO6diGB8fFYm7EMUC176
+	 Q+ESanZFk101CCr2v2BM3I9+KHSBdASLAUn7mGR8HmNM9ln6LL82SE6bHroiTpQjuHcjE
+	 rog+5J+T/0lem0EASgVpnvl1w16h0nlubWlomzO8LomAs60tTnkkS9UpV5xesNhd7ddU/
+	 AtxsQrliSieHJbb9Sl/5cxATCjnLp9WLOr1pWyePvzuTvlfjRRQIey9o5bSGnAlWpailS
+	 8On8dhwk7XJBTUo4cC7oEReFTAKIeev5Ze0cWl5AkaC2dFrOdsKUTW2L3LJkSIxInag==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798042270;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=N99u/DKUeb4p2vMxKda09ibhu/cLb/ALBpVljbB87xg=;
+	b=0AyfL+4Ca3YuEv+Ggu8lqwGO2YtARcYOr02NE4/T94YFHQb3tUENKuMoQbvsdAZevDgg
+	 n6yAyxj4uq/WVokDZJJi/Cr52l5g5rmpOUm6TDLXZ7Vu1197xu4lgJybT1Yoqk6pbOMvJ
+	 PpJBPAKaEdujXqvy1vUU+Ju/gRxD3o4vwyAXlObG0RuQgb52+0xtyLestEQrmOuJJH1fq
+	 1VWWxqFR/3kJwv8Va582au1hCVAvwPJ3E0bA5ul+SH2XHXdW1maaOr6sZFyfN0s037GUg
+	 hBuTdm+fAta05lSCbBIf6Y1vIISVmx+ocSWbdUKB6OYZSBynnzOLmP5taIUHTlukvZQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id C0BF91F000DA;
+	Wed, 23 Dec 2026 16:11:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798042270;
+	bh=N99u/DKUeb4p2vMxKda09ibhu/cLb/ALBpVljbB87xg=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=Sv1R8FyFcQSu/ECPUdQQp0XGrN3f2pGGYzmir84UWVJ34Rbq0HaaaOBzoXvAxGHSv
+	 gqR2GfpZGdwyQSLe7/kkesnHQcNAo3IgoSLqzFAPHuCwM3jtv6S+6cIg1+FX5Rd+En
+	 w7Jz2jlqkQj1/33Te1ZAXpX2PEoHhEkYql1gNHG9ARi5oXWatTXhq+KverPgduS1Hp
+	 /RMU4F14pQE1ARN55GVvx3XgaZpou+t4qUqwbiUm8vLgpD6HxRgDgiHbSrSwDJz8jo
+	 aBzay1kBZ4poaxVZ2Y8WiGRdyPqvKj1gWDuVJYGk/Gd2KpgZexCRkqMYhYhjYcqK/P
+	 RRcvE4/g1+WJw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 17DFD57054;
+	Wed, 23 Dec 2026 16:11:09 +0000 (UTC)
+From: Christopher Griffin via B4 Relay <devnull+christophergriffin05.gmail.com@kernel.org>
+Subject: [PATCH ath-next 0/2] wifi: ath12k: fix the TX retry and TX failed
+ counters of a station
+Date: Wed, 23 Dec 2026 10:11:08 -0600
+Message-Id: <20261223-b4-ath12k-tx-retry-failed-counters-v1-0-62da6b1a6dfe@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <cover.1798028779.git.julius@bairaktaris.de>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261223_141446_574798_33CF3537 
-X-CRM114-Status: UNSURE (   9.99  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -0.0 (/)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAJzyK2sC/yWNQQ7CMAwEv1L5jCXiVhz4CuKQJg41oBQ5Lgqq+
+ vcGOI5WO7NCYRUucO5WUH5LkTk3cIcOwuTzjVFiY6AjnRxRj+OA3iZHD7SKyqYfTF6eHDHMSzb
+ WgoOPKVCMnIKHJnopJ6m/yAXaGTNXg+t/Kct452DfBmzbDgHqiuqQAAAA
+X-Change-ID: 20261223-b4-ath12k-tx-retry-failed-counters-4adfc2ddefca
+To: Jeff Johnson <jjohnson@kernel.org>
+Cc: Sarika Sharma <sarika.sharma@oss.qualcomm.com>, 
+ Baochen Qiang <baochen.qiang@oss.qualcomm.com>, 
+ Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>, 
+ Jeff Johnson <jeff.johnson@oss.qualcomm.com>, 
+ linux-wireless@vger.kernel.org, ath12k@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, 
+ Christopher Griffin <christophergriffin05@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798042268; l=1889;
+ i=christophergriffin05@gmail.com; s=20261024; h=from:subject:message-id;
+ bh=AQnhDo+XNSo6au6ooS/S90MIYyo6ZUVeWBArVfssFzw=;
+ b=QKeyPnbYHbGx5h2v+2dEFBu/HIAVKrDqbe2rYQ/wuJR+QVITa6O1f/kZv+RTdKajm86IznF8p
+ Cm6wUE3NUWiDGzM9/kGL6dYXat0vgAhXSD6OUbrUrVR6dlSN1SVrc+k
+X-Developer-Key: i=christophergriffin05@gmail.com; a=ed25519;
+ pk=oa9tkTNpiGoFWdGvpDHXLSobApmsh9BfrJRJrRJAvWA=
+X-Endpoint-Received: by B4 Relay for
+ christophergriffin05@gmail.com/20261024 with auth_id=1309
+X-Original-From: Christopher Griffin <christophergriffin05@gmail.com>
 X-BeenThere: ath12k@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -129,29 +114,56 @@ List-Post: <mailto:ath12k@lists.infradead.org>
 List-Help: <mailto:ath12k-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/ath12k>,
  <mailto:ath12k-request@lists.infradead.org?subject=subscribe>
+Reply-To: christophergriffin05@gmail.com
 Sender: "ath12k" <ath12k-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-4.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Julius,
+ath12k reports the MPDUs it has to send again as "tx failed", and next
+to nothing as "tx retries". It also leaves out the MPDUs of PPDUs that
+the station did not answer, and the frames that were given up. Tools
+that read these counters see failures on a good link and nothing on a
+bad one.
 
-I can't speak for Jeff (or Johannes) but:
+Patch 1 makes "tx retries" the number of MPDUs that were not
+acknowledged. It then matches the firmware's own count. Patch 2 makes
+"tx failed" the number of frames that were given up.
 
-On Wed, Dec 23, 2026 at 01:26:50PM +0100, Julius Bairaktaris wrote:
-> Resent without changes. The first cover letter had the Message-ID of
-> another series, and patchwork split this one into single patches. Please
-> ignore the first posting.
+In the 6 GHz downloads with the old code, 42 to 59 percent of the
+unacknowledged MPDUs were in PPDUs with a response timeout, nearly all
+of them without an ACK or BA status. No PPDU was counted twice in these
+tests: the sum over all reports is within 2 of the firmware's count.
 
-You currently have 264 pending patches on patchwork, and 150 > have been
-sent in the last ~2 days. Not only that, but it's the end of the year
-when people are taking time off and review time (which is already
-precious) is even scarcer. I would suggest slowing down, nobody can
-review at the rate you are posting and you are spamming the list
-daily at this point.
+Tested on an access point with an IPQ9574 and three QCN9274 radios
+running OpenWrt with Linux 6.18 and ath12k from backports 7.2, which has
+1635ecc61a24. The tested module also counted the TX completion codes. On
+ath-next this is compile-tested only (x86_64, W=1, after each patch).
 
-lachlan
+Not tested: MLO stations, and MU transmissions with a delayed BA. The
+first report of such a PPDU, without its result, is skipped as before.
+
+---
+Christopher Griffin (2):
+      wifi: ath12k: report unacknowledged MPDUs as TX retries
+      wifi: ath12k: count frames that were given up as TX failed
+
+ drivers/net/wireless/ath/ath12k/dp_htt.c      | 39 ++++++++++++++++++---------
+ drivers/net/wireless/ath/ath12k/dp_peer.h     |  4 +--
+ drivers/net/wireless/ath/ath12k/mac.c         |  8 +++---
+ drivers/net/wireless/ath/ath12k/wifi7/dp_tx.c | 17 ++++++++++++
+ 4 files changed, 50 insertions(+), 18 deletions(-)
+---
+base-commit: 6c17058df51333bde765894cdb421862187d8c9d
+change-id: 20261223-b4-ath12k-tx-retry-failed-counters-4adfc2ddefca
+
+Best regards,
+--  
+Christopher Griffin <christophergriffin05@gmail.com>
+
+
 
