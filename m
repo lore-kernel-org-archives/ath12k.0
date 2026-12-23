@@ -2,107 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07824606A682
-	for <ath12k@archiver.kernel.org>; Wed, 23 Dec 2026 06:38:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91F57606A31A
+	for <ath12k@archiver.kernel.org>; Wed, 23 Dec 2026 09:04:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fgclHOtZ;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=c8IAi2WO
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=f+Ldvbdm;
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=M7fXj+9E
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=CoKdJN7UhkiBi0ISq3ztruQrpq1ubYbr/DoUmTD9jFE=; b=fgclHOtZMWPbns
-	+4j3KEO9v1ZNWzkPM6t3pNknfQw65acI3QxY9bS15g1ePabO6RJ2kHC18o5mpTLioqT0DTdi0BMiH
-	Z56s6CAPzlM9HUKg3BmhJBCAq7v2OceVqmhmPhN3phQkl+MsJ+1dKbEBTClIxNWVITpAoxfc/lQ58
-	LKu7oBiqvN2I3OtfwRJ057LVjDPGd5JaGrOH8nG0ndWtkvWRzSMy4FNzenkNUbPrXH6ewa9p+q+bo
-	aijTnhcgsEggixtPYYNuWVOLiqw5A6zf1ThAIS7Do+Li3L42gTzNP1OZTwJdmcVGvraD+qj6rrJKR
-	6Te7/+vOc/NBSgSTSYLw==;
+	MIME-Version:Date:Subject:Cc:To:From:Message-ID:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=Bz0RvKMUQuHkvGL8YASLI+NEz2JqPnb5xk7/Nxr03Z0=; b=f+LdvbdmJ8Mpt1fEpcRWkTvNaF
+	jHkEgxfHeSED7GeXjG5Zxz735TzbX6aYyt+8BOihl3PAsZr/sVwro+78naVUpY2TwYIckJlpdNT6c
+	F4/eCeFU7bBH68htRUh/iQe/MxpF33LWn6Mm5LnfxLHmkpqaaW9MmEr4YLKijgrhy/Iwhg6vPMSEk
+	4WevjzdzyHNFYxuIHEBBKMtAcbXrkzCxGDBebffhoLMt7PMWJkSLIYcp/e/3C82S/vydaW/orK1WV
+	w3pXiw7EIqHkGPcCkqM09bZvNOAj2U01Hq/HKvX58e9MQZfFCU7QHN45isLLnAvxC55dgQq2cLbfC
+	fXUp5GWA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgFz5-0000000Cbgd-2v32;
-	Wed, 23 Dec 2026 06:37:59 +0000
-Received: from mail-ed1-f43.google.com ([209.85.208.43])
+	id 1xgIHJ-0000000Cs25-2C4K;
+	Wed, 23 Dec 2026 09:04:57 +0000
+Received: from out203-205-221-242.mail.qq.com ([203.205.221.242])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgFz3-0000000CbcU-0QCh
+	id 1xgIHD-0000000Cs0M-29te
 	for ath12k@lists.infradead.org;
-	Wed, 23 Dec 2026 06:37:58 +0000
-Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6d0388e5a53so2397684a12.3
-        for <ath12k@lists.infradead.org>; Tue, 22 Dec 2026 22:37:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1798007875; x=1798612675; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=CoKdJN7UhkiBi0ISq3ztruQrpq1ubYbr/DoUmTD9jFE=;
-        b=c8IAi2WO3jG7oGIId0D0dlONb6yngnHgLjklbWcKc3NjcvOrxX+noo7Q37usajoyG9
-         NLz+RaAYiY66/Lixd7TGfGclmA0CEzkJxiyIlNLZdgJEZxK0BwXdw8EF2BCZZUbKWFoF
-         XxyXAu3B0+rClBMAUFr4PIPv70y3CgY14+BaF1Ht1MCc2YlbrkrboOvmLDKf9bpNH+8I
-         apEgOf2aRPoEtgy51xCntkkeTvj2SncodwdnitXkEnJIORI/ZPKYJIOt8qSNSbowsLRk
-         /v1gSYIHKy5Rfebsf36yr2jX0sGw7pW4/vI29dYI69yNyxZ6P5YjBfHNGatceT5SJyBc
-         QLAw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798007875; x=1798612675;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=CoKdJN7UhkiBi0ISq3ztruQrpq1ubYbr/DoUmTD9jFE=;
-        b=QDOZRikiw5ulUck/7ASXXipl215/KkeF3XYC2CJqxxR18nqYpZHXKepbiPVZMc09w/
-         VpzM8a/5bc40mWW5GmkaIjQAyUKKgJMvQ1WZweXw45M2DyPGjmWB87Tdg7epWiUWvuoC
-         GHUS+wK66YGZnR7ENuGhang4MlYnYoblzduss2Iq0Ve7GP0yst3HLJu2cODbhKFV6aBO
-         qOpctr0AfXe87nHRO/8k0ag8eierZOIJN5399kvvSBIzCdW71g6JGsC71AyYTs+NzK4R
-         vkGuEQIzZFneN4TY2xaKS09iwWFHEQfxwtqvIkWcp1NARfVO27NnI8JcE04R85toWNG4
-         kuKw==
-X-Forwarded-Encrypted: i=1; AL+hErFrxJwZxxWdRLk+qNpxPPC6bWBu/n/TGtZHSK+nVe8Y2G7OlWssH71qTgPI2LH3QsGqzlZ1vCk=@lists.infradead.org
-X-Gm-Message-State: AB4q+uHHzKtNeTQX8N3KjA81QkBXfFSGX9oJqbQvF0Pg79AnG63OW9mr
-	KtY1MPWUet5GbfspKqOQrlzJhIpg13ktcbwfIiwWAVncp2lCqp9ImXO86ME/hzGaRg==
-X-Gm-Gg: AZFdTZd/Id1HMlusdB45bF8IjDc2cyHnT1ZOe3cvuHtCSzr8/iNsDUFk5f/tnaTM15s
-	mMgR9ZNJPY0SF64sS8W5uz4MUsKgOh2ijS1qEGsyZvRrZJt8KoDaIszL8ML2u9eamaSSJEjlxOI
-	JPwH9Ij4CwkCq/v8r/+29GF9Rw6TmOtDu6UwLyNWkQ8YOe2WzCRgzROx7/57jdaPR6GaH6VuI2z
-	/QvdYenraZN9r6nf8NgoGmoHQxzePuIzVi9Jxzl1cQ1U46J7sd3dFY0R1nXMqPSD//a8GjZ0MHh
-	nExv+5O07sQ5ZLcdbwdn65Gi8prZ8D1hQjF0OOJD4lluc3ulDPMEnM6j0PmUYcTe3rQUebls0nj
-	qNs9Zdm6L8K4YmqGoZwZqxRkZJYIFpaFdKt/dt36CIDWN/2PfD4zxDksh1v5m8WH3jyhnhHuiSH
-	FRRaoItGNwGyCPtfH5lDNsh6by/2frGHTdCES4F5+3MLk6qxdh727fg4POJszB3XYsB5xAJi/91
-	c/O39/+rXPnF5pde0XC/rEemCuCm2yjunr+DsWHeV5R7yfe5v9fOmyFkNIarfDG+Px7JbRqoryT
-	/aWOhalf47mEVUWRm6h3DNkF29rYRqUAeybtWBz/4+BSbrhpcd5roCjBFRpWeAP2joT38JwWLdl
-	f9MNtxmFp6e1dZEkSFsBIOkpfen11XTP4DxzTMPVv/GU9EFuU4YDp9zmNswRPMRjy3PHZSQggN9
-	nl7wcn3zPhpSQlPT6h10nVG1jnzJoRglUp/oSLzSc9y3iptuPpPUrXV+DKrqoc1drrcqYS4T4t+
-	TR+ptkzVYr4yNNCMv159uJUIwFZSPeDLgHD1GLM/MmzjH+cP2NMFUe5wBO+wXP7QintsdJwS7DM
-	pO65PBZvXp1ky9bVlutbklmUEZnrNtU6Wg==
-X-Received: by 2002:a05:6402:1e90:b0:6c8:7f3a:5a09 with SMTP id 4fb4d7f45d1cf-6d2fcc603f8mr2882061a12.1.1798007874590;
-        Tue, 22 Dec 2026 22:37:54 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net ([113.30.223.165])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d2b6931892sm1447816a12.12.2026.12.22.22.37.52
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 22:37:53 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: Jeff Johnson <jjohnson@kernel.org>
+	Wed, 23 Dec 2026 09:04:54 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1798016687; bh=Bz0RvKMUQuHkvGL8YASLI+NEz2JqPnb5xk7/Nxr03Z0=;
+	h=From:To:Cc:Subject:Date;
+	b=M7fXj+9Ey1QiEYvqlDM1KajOr5aZ8veS2hJf4lDCP8ctGxBHaqkmgGTLmuUzg69dD
+	 xpM9ZS7i36fWxAyGjoHUV3TkeD3n0Wb9Nms9x8MqPTU0Ml6+JXndBo3FhYImHLP9Mx
+	 /JcfpxH0UXeZtzo+Zb165hz77y1HwIDg1xbgHZgc=
+Received: from server36.. ([2001:da8:b000:6213:a00f:43e9:a344:9fa6])
+	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
+	id 12D2EE24; Wed, 23 Dec 2026 17:04:45 +0800
+X-QQ-mid: xmsmtpt1798016685ts4v8p6x9
+Message-ID: <tencent_900FB8422E80F42B7F42B96597FCCAB18C0A@qq.com>
+X-QQ-XMAILINFO: M1rD3f8svNznGpV041rEFFkbor/gyPwkeJ5XpSZINnWiwHJpCajLw1g5ekW4gh
+	 inzxxy0uBCzFdADpZjEsj8Z6pUgh4s+Pqu5kc6UlSciMRpD/PB+5NSdUyxZRby7UxPV3+acJU3Cx
+	 vrdjZpvma63vqFiJN/lVH9EGqO1WVOw6AlZwS7t0QAftWUQNxKfGTujVjMHWlg6EpIUPKxHhqYOQ
+	 cGH+CVLQycafyT+BWG+Hu0pDOqt+ySNJY/vLkzMhrngWUpGN14KAlDdKNaf8j9skGyRQ5IxdWV8f
+	 fhkZl2IsEQz948zFrg/eJUMH0huAEeQQ92IaD2m0KpAbjkRmFz7iLjEC7bgMcy10d6AN7tyKPnzB
+	 f0VqBDb4KtWKviawmZs57e0qxY5/LBPP6WhVa/rOk1XKdf8mN8xyjM/PAuQpobvYS7bKv4idLEqo
+	 5+NWFHimVzWUxKgoXZr4ASDMO3IAgqUlfTmzDAlP17Ec71XJH/g49xqO4WSUzH+HOSAKY5h8Cv3Y
+	 +C+8yAm1JfOEOfb3HaL/xOZtM9wahU9BdWDnUGANYYbBYB5ijXwzpCh+5rNNntoW8p6ofame8Uhk
+	 RhPrtVBcCQdoX35daQsF3CHNjRUI0tmAaE53ZtX4KhW7fLVumOHiUFLOaP/jixVm6rgQ7fljqtBF
+	 WH6TXpqYfGKvm/E9NW5qyLT8HwQjvWhFn/+WnOkLJmqftaTVCZwxEPfU3hxMhtozIiELHLdXMjQF
+	 EazxzfAnLlYfDf2KaB7PJwbgeLyeUXoaebfbV8AUlr4ot/VIUEUsk5cpNVyzCYVZ/6RvwhqqoT5N
+	 BGzdbQtqmxypUA9ZGNYoApZmSoLd6jkGEtxrrsc1XV7dA69Wp99ADs5s/FJKkNgJ5Wm6m3tp2j60
+	 kTw+dOP+XpbU1GEh7/ykdxggvXCFpDnHG89ZUHzg4e3BcDTSI77+WsxUr1+35KSCl34PJsMY43tn
+	 irL7suY2A4qokaLwO+jLywsSOUmY5FeUOpS+qXQQzaL7JEfH3bv5G2w+lbO8f3epRUCIhYV6ch9m
+	 h/XJc/XU6T9N1/IxpihhOJTf4pic0+aE6SKSTAYIB+HGHUfrfbyzjAkpr+mXBUAW6tFvR/mAxs4w
+	 SwzFjRz4YpgFeukaw=
+X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
+From: Syh-Xiong <1850029304@qq.com>
+To: jjohnson@kernel.org
 Cc: linux-wireless@vger.kernel.org,
-	ath11k@lists.infradead.org,
 	ath12k@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Manikanta Pubbisetty <quic_mpubbise@quicinc.com>,
-	Kalle Valo <kvalo@kernel.org>,
-	Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
-	Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>,
-	Ramya Gnanasekar <quic_rgnanase@quicinc.com>,
-	Sriram R <sriram.ramachandran@oss.qualcomm.com>,
-	Jouni Malinen <quic_jouni@quicinc.com>,
-	John Crispin <john@phrozen.org>
-Subject: [PATCH ath-next 5/5] wifi: ath12k: give mac80211 802.11 frames of a station without decap offload
-Date: Wed, 23 Dec 2026 07:37:39 +0100
-Message-ID: <6f6fe86c5c174e294d58f923125633d7b82bb8ce.1798007841.git.julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cover.1798007841.git.julius@bairaktaris.de>
-References: <cover.1798007841.git.julius@bairaktaris.de>
+	Syh-Xiong <1850029304@qq.com>
+Subject: [PATCH] wifi: ath12k: fix TOCTOU use-after-free in ath12k_bss_assoc()
+Date: Wed, 23 Dec 2026 17:04:42 +0800
+X-OQ-MSGID: <20261223090442.2399594-1-1850029304@qq.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_223757_234011_DCFF6043 
-X-CRM114-Status: GOOD (  17.70  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261223_010452_020401_B7EBA554 
+X-CRM114-Status: GOOD (  11.63  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: ath12k@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -113,161 +83,96 @@ List-Help: <mailto:ath12k-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/ath12k>,
  <mailto:ath12k-request@lists.infradead.org?subject=subscribe>
 Sender: "ath12k" <ath12k-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-With frame_mode=2 ath12k hands the received data frames to mac80211 as
-802.3 frames. mac80211 takes those only from a station that can use its
-fast RX path, which excludes TKIP, and drops the others. No data frame of
-a TKIP station arrives, and a frame with a wrong MIC is not reported
-either.
+ath12k_bss_assoc() has a time-of-check-to-time-of-use (TOCTOU) race on
+the AP station and link station pointers.  ap_sta is obtained with
+ieee80211_find_sta() under rcu_read_lock(), and ahsta, arsta and
+link_sta are derived from it while holding the RCU read lock.  The RCU
+read lock is then released before several sleeping WMI operations,
+including ath12k_mac_peer_assoc(), which waits up to one second for the
+peer assoc confirmation event and may wait additional time for peer
+extended and MLO peer map events.
 
-mac80211 tells the driver with sta_set_decap_offload() which stations may
-use the offload. Implement it, and give the frames of the others, and
-those with a wrong MIC, their 802.11 header back.
+ieee80211_find_sta() only guarantees that the returned struct
+ieee80211_sta pointer is valid while the RCU read lock is held.  After
+rcu_read_unlock(), ath12k_bss_assoc() still dereferences
+link_sta->ht_cap and link_sta->he_6ghz_capa when calling
+ath12k_setup_peer_smps(), and reads ahsta->is_authorized.  A concurrent
+station or link-station removal can free these objects before the use,
+resulting in a use-after-free read and potentially feeding stale
+capability data into the SMPS peer configuration.
+
+Copy ht_cap, he_6ghz_capa and is_authorized into local variables while
+still inside the RCU read-side critical section, mirroring the existing
+he_cap handling, and use the local copies after rcu_read_unlock() so
+that no station pointer obtained under RCU is dereferenced after the
+RCU read lock is dropped.
+
+How discovered: manual code inspection of ath12k_bss_assoc() during an
+audit of RCU lifetime handling in the ath12k drivers, with LLM assistance.
+
+Triggered: no.  The issue was found by code inspection and is not known
+to have been triggered at runtime; no KASAN report, kernel log or
+reproducer is available.
 
 Fixes: d889913205cf ("wifi: ath12k: driver for Qualcomm Wi-Fi 7 devices")
-Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+Signed-off-by: Syh-Xiong <1850029304@qq.com>
 ---
- drivers/net/wireless/ath/ath12k/core.h     |  1 +
- drivers/net/wireless/ath/ath12k/dp_rx.c    | 25 +++++++++++++++++++++-
- drivers/net/wireless/ath/ath12k/mac.c      | 12 +++++++++++
- drivers/net/wireless/ath/ath12k/mac.h      |  3 +++
- drivers/net/wireless/ath/ath12k/wifi7/hw.c |  1 +
- 5 files changed, 41 insertions(+), 1 deletion(-)
+ drivers/net/wireless/ath/ath12k/mac.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/wireless/ath/ath12k/core.h b/drivers/net/wireless/ath/ath12k/core.h
-index 172a02dd24e1e..84a14537c8a0a 100644
---- a/drivers/net/wireless/ath/ath12k/core.h
-+++ b/drivers/net/wireless/ath/ath12k/core.h
-@@ -545,6 +545,7 @@ struct ath12k_sta {
- 	enum ieee80211_sta_state state;
- 
- 	bool enable_4addr;
-+	bool decap_offload;
- 
- 	bool is_authorized;
- };
-diff --git a/drivers/net/wireless/ath/ath12k/dp_rx.c b/drivers/net/wireless/ath/ath12k/dp_rx.c
-index 52838ade1b1d5..636d7806c466a 100644
---- a/drivers/net/wireless/ath/ath12k/dp_rx.c
-+++ b/drivers/net/wireless/ath/ath12k/dp_rx.c
-@@ -1143,6 +1143,22 @@ static void ath12k_dp_rx_h_undecap_eth(struct ath12k_pdev_dp *dp_pdev,
- 	ether_addr_copy(ieee80211_get_SA(hdr), sa);
- }
- 
-+/* Only the descriptor of the first MSDU of an MPDU holds the 802.11 header */
-+static bool ath12k_dp_rx_h_needs_80211(struct sk_buff *msdu,
-+				       struct hal_rx_desc_data *rx_info,
-+				       struct ath12k_dp_peer *peer)
-+{
-+	struct ieee80211_sta *sta = ath12k_dp_peer_get_sta(peer);
-+
-+	if (!ATH12K_SKB_RXCB(msdu)->is_first_msdu)
-+		return false;
-+
-+	if (rx_info->rx_status->flag & RX_FLAG_MMIC_ERROR)
-+		return true;
-+
-+	return sta && !READ_ONCE(ath12k_sta_to_ahsta(sta)->decap_offload);
-+}
-+
- void ath12k_dp_rx_h_undecap(struct ath12k_pdev_dp *dp_pdev, struct sk_buff *msdu,
- 			    enum hal_encrypt_type enctype,
- 			    bool decrypted,
-@@ -1178,6 +1194,12 @@ void ath12k_dp_rx_h_undecap(struct ath12k_pdev_dp *dp_pdev, struct sk_buff *msdu
- 			break;
- 		}
- 
-+		if (ath12k_dp_rx_h_needs_80211(msdu, rx_info, peer)) {
-+			ath12k_dp_rx_h_undecap_eth(dp_pdev, msdu, enctype, rx_info,
-+						   decap_type);
-+			break;
-+		}
-+
- 		/* PN for mcast packets will be validated in mac80211;
- 		 * remove eth header and add 802.11 header.
- 		 */
-@@ -1194,7 +1216,8 @@ void ath12k_dp_rx_h_undecap(struct ath12k_pdev_dp *dp_pdev, struct sk_buff *msdu
- 		 * Note that ethernet decap format indicates that the decapped
- 		 * packet is either Ethernet 2 (DIX)  or 802.3 (uses SNAP/LLC).
- 		 */
--		if (ATH12K_SKB_RXCB(msdu)->is_mcbc && decrypted) {
-+		if ((ATH12K_SKB_RXCB(msdu)->is_mcbc && decrypted) ||
-+		    ath12k_dp_rx_h_needs_80211(msdu, rx_info, peer)) {
- 			ath12k_dp_rx_h_undecap_eth(dp_pdev, msdu, enctype, rx_info,
- 						   decap_type);
- 			break;
 diff --git a/drivers/net/wireless/ath/ath12k/mac.c b/drivers/net/wireless/ath/ath12k/mac.c
-index 429925b6270d8..d6e0bf90b344a 100644
+index 429925b6270d..61607a94a2b2 100644
 --- a/drivers/net/wireless/ath/ath12k/mac.c
 +++ b/drivers/net/wireless/ath/ath12k/mac.c
-@@ -7951,6 +7951,7 @@ int ath12k_mac_op_sta_state(struct ieee80211_hw *hw,
- 	unsigned long valid_links;
- 	u16 selected_links = 0;
- 	u8 link_id = 0, i;
-+	bool decap_offload;
- 	struct ath12k *ar;
- 	/*
- 	 * Since ath12k driver does not support cross generation Wi-Fi devices
-@@ -7977,7 +7978,10 @@ int ath12k_mac_op_sta_state(struct ieee80211_hw *hw,
- 	 */
- 	if (old_state == IEEE80211_STA_NOTEXIST &&
- 	    new_state == IEEE80211_STA_NONE) {
-+		/* Not repeated when mac80211 adds the station after a recovery */
-+		decap_offload = ahsta->decap_offload;
- 		memset(ahsta, 0, sizeof(*ahsta));
-+		ahsta->decap_offload = decap_offload;
- 		ahsta->free_logical_link_idx_map = U16_MAX;
+@@ -4070,7 +4070,10 @@ static void ath12k_bss_assoc(struct ath12k *ar,
+ 	struct ath12k_link_sta *arsta;
+ 	struct ieee80211_sta *ap_sta;
+ 	struct ath12k_sta *ahsta;
++	struct ieee80211_sta_ht_cap ht_cap;
++	struct ieee80211_he_6ghz_capa he_6ghz_capa;
+ 	u32 hemode = 0;
++	bool is_authorized;
+ 	int ret;
  
- 		arsta = &ahsta->deflink;
-@@ -8231,6 +8235,14 @@ void ath12k_mac_op_sta_set_4addr(struct ieee80211_hw *hw,
- }
- EXPORT_SYMBOL(ath12k_mac_op_sta_set_4addr);
+ 	lockdep_assert_wiphy(ath12k_ar_to_hw(ar)->wiphy);
+@@ -4112,6 +4115,10 @@ static void ath12k_bss_assoc(struct ath12k *ar,
+ 		return;
+ 	}
  
-+void ath12k_mac_op_sta_set_decap_offload(struct ieee80211_hw *hw,
-+					 struct ieee80211_vif *vif,
-+					 struct ieee80211_sta *sta, bool enabled)
-+{
-+	WRITE_ONCE(ath12k_sta_to_ahsta(sta)->decap_offload, enabled);
-+}
-+EXPORT_SYMBOL(ath12k_mac_op_sta_set_decap_offload);
++	ht_cap = link_sta->ht_cap;
++	he_6ghz_capa = link_sta->he_6ghz_capa;
++	is_authorized = ahsta->is_authorized;
 +
- void ath12k_mac_op_link_sta_rc_update(struct ieee80211_hw *hw,
- 				      struct ieee80211_vif *vif,
- 				      struct ieee80211_link_sta *link_sta,
-diff --git a/drivers/net/wireless/ath/ath12k/mac.h b/drivers/net/wireless/ath/ath12k/mac.h
-index 61c2ec8865a39..fa76dde0c6c55 100644
---- a/drivers/net/wireless/ath/ath12k/mac.h
-+++ b/drivers/net/wireless/ath/ath12k/mac.h
-@@ -257,6 +257,9 @@ int ath12k_mac_op_sta_set_txpwr(struct ieee80211_hw *hw,
- void ath12k_mac_op_sta_set_4addr(struct ieee80211_hw *hw,
- 				 struct ieee80211_vif *vif,
- 				 struct ieee80211_sta *sta, bool enabled);
-+void ath12k_mac_op_sta_set_decap_offload(struct ieee80211_hw *hw,
-+					 struct ieee80211_vif *vif,
-+					 struct ieee80211_sta *sta, bool enabled);
- void ath12k_mac_op_link_sta_rc_update(struct ieee80211_hw *hw,
- 				      struct ieee80211_vif *vif,
- 				      struct ieee80211_link_sta *link_sta,
-diff --git a/drivers/net/wireless/ath/ath12k/wifi7/hw.c b/drivers/net/wireless/ath/ath12k/wifi7/hw.c
-index 05cdb8e88827f..9601674c78078 100644
---- a/drivers/net/wireless/ath/ath12k/wifi7/hw.c
-+++ b/drivers/net/wireless/ath/ath12k/wifi7/hw.c
-@@ -1370,6 +1370,7 @@ static const struct ieee80211_ops ath12k_ops_wifi7 = {
- 	.sta_set_txpwr			= ath12k_mac_op_sta_set_txpwr,
- 	.link_sta_rc_update		= ath12k_mac_op_link_sta_rc_update,
- 	.sta_set_4addr                  = ath12k_mac_op_sta_set_4addr,
-+	.sta_set_decap_offload		= ath12k_mac_op_sta_set_decap_offload,
- 	.conf_tx                        = ath12k_mac_op_conf_tx,
- 	.set_antenna			= ath12k_mac_op_set_antenna,
- 	.get_antenna			= ath12k_mac_op_get_antenna,
+ 	ret = ath12k_peer_assoc_prepare(ar, arvif, arsta, peer_arg, false);
+ 	if (ret) {
+ 		ath12k_warn(ar->ab, "failed to prepare peer assoc for %pM: %d\n",
+@@ -4155,7 +4162,7 @@ static void ath12k_bss_assoc(struct ath12k *ar,
+ 	}
+ 
+ 	ret = ath12k_setup_peer_smps(ar, arvif, bss_conf->bssid,
+-				     &link_sta->ht_cap, &link_sta->he_6ghz_capa);
++				     &ht_cap, &he_6ghz_capa);
+ 	if (ret) {
+ 		ath12k_warn(ar->ab, "failed to setup peer SMPS for vdev %d: %d\n",
+ 			    arvif->vdev_id, ret);
+@@ -4190,7 +4197,7 @@ static void ath12k_bss_assoc(struct ath12k *ar,
+ 		   arvif->vdev_id, bss_conf->bssid, vif->cfg.aid);
+ 
+ 	/* Authorize BSS Peer */
+-	if (ahsta->is_authorized) {
++	if (is_authorized) {
+ 		ret = ath12k_wmi_set_peer_param(ar, arvif->bssid,
+ 						arvif->vdev_id,
+ 						WMI_PEER_AUTHORIZE,
 -- 
-2.53.0
+2.34.1
 
 
