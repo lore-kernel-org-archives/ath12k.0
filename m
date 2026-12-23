@@ -2,110 +2,120 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EDE3606A69C
-	for <ath12k@archiver.kernel.org>; Wed, 23 Dec 2026 02:10:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED425606A6B2
+	for <ath12k@archiver.kernel.org>; Wed, 23 Dec 2026 03:01:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1p3s6lRU;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lzCkup4N
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=s5IpPVzm;
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=gXvhsMH7
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
-	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=3rcVEYkpvtt1aDH62FFESUyxFdlrzxduLd56mAIh3QE=; b=1p3s6lRUprYqEfWsXHXNSrr2Zf
-	zXwuPyxIqP/5FEjmFiM9QECpElLMXyRta5IvGEAbGTQbm8mFfX3ZtUqFgt4kPfzvxUKaOQVwVkayO
-	AdUtW/SSHoXfUHDxLuzl7ggxxYzotlYwS4WpVPhWBLHiu/JUcoHZwBFDbNH3ksWCqIUdHaIerkoaR
-	TvmtcuE03nBGVWXxh7zQ/Uuj+vx+Z6gndy9U01t2CeJPK60yJqbg2A5oS0iH8CY7PC4oC8X9g3cro
-	NPqhs2tft+FRImL5DsrR69jz5b+nrvE9g3HMiiTV0FRPwM67J4gQ7Ca7xdp4QnSnmiDt9w/5TTQHE
-	9pR2xbzw==;
+	bh=ORRtqb0kuKy/vrq6J//1ZzlkchhRQy2rZENTUmc1b5o=; b=s5IpPVzmeGRiOnBcyvt34jVraC
+	tF08buN0rxtYX3NFaF8VvGMoM0s5jS7QVlqHFh98yBoBV/lWDrGWBc2YUHTu6KMkiduWG3x9/qPDi
+	TY5rVRZ+6X2QMrqSWuk+HAFZJSIWffzhOxmANequV7jtFHQ+MDLyODYQYUKw1+TpyJwgmBqdzdVKX
+	rG7OAhl+Dz3mTTev0N1sscN7D8IbUFyQO/FNYOfBPf98bkjUI37c6E9++bz6PgjOC4iaJsbExHLyU
+	dsNY0F4vepYY2BjAP05rJetxgepsK0oWN9q2U/DT6nT6jdufi/UB7GF1vA+jHTn5HyWjotRBPCVmr
+	MT1/VRMg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgBoB-0000000Bwtr-3kr0;
-	Wed, 23 Dec 2026 02:10:27 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xgCb5-0000000BzvV-2aK0;
+	Wed, 23 Dec 2026 03:00:59 +0000
+Received: from mail-ej1-x635.google.com ([2a00:1450:4864:20::635])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgBo9-0000000Bwth-3WVt
+	id 1xgCb2-0000000Bzu7-0sGD
 	for ath12k@lists.infradead.org;
-	Wed, 23 Dec 2026 02:10:26 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 31F8461906;
-	Wed, 23 Dec 2026 02:10:24 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797991823;
-	b=EbGohE1mUk0IufDc0q5YtOoHKOdR9RD1xYTbPcxgA1ZhBczhvwV/C4oMg9QBWXtssChY
-	 vBp06Xdkryq4goGoo8m3tBYU/r6LztKOg1FuyFLGeajh6Fd3l47Hnx8E0whbOh3aPCTWk
-	 A680dPfKCv6u/DkqwNj4ZLOGCa0t+XiOH1jpn1n1kTi0Vkth92a7e9n+SEubTBnXUxNXw
-	 CL3wFnxTWkClO4Uw+uZQJwfXQqoGAnlOdjWj6+5z5cDlp3wlXWlP1RrQqm6VZn7NueEpI
-	 AoNwKbvtQxGKGK1qNIHwtSHgh5N3AEC/aLXGLayHPomJl3yBZTOMzZBzwQhI0Y+mQmw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797991823;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=3rcVEYkpvtt1aDH62FFESUyxFdlrzxduLd56mAIh3QE=;
-	b=dYyGcjYlWUoKK9/kO3EiZ+GmUk2E91ysYyu8y0D27d6mmpwlx29vbyZizMPzNr9/u6+n
-	 RrltRrQRng3tqv8jah0Jd5owbEEJiTuUIAeYV0wWEqyin20IK21AOSK+feUSbv+SK5tZR
-	 XlVyquKRHGAokjDMNd3UlUCL+OuX5w656Qm7gkLCIUTw8WPOtEpic5Toph4Rh7Iop0sh8
-	 v1xHQTLhdc4ERCAwNPqYQUSH9xw+Sxh3HGiruVD1BIoVXEfhwzUAebmOZqUvdX3IVMw0+
-	 a8Ovj2SBLPYgNwcav60Uvg9OvzPnXJPXC05sueaql6oTlnWQbDxjcSpHHw+OufA1Jzw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 336351F000D9;
-	Wed, 23 Dec 2026 02:10:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797991823;
-	bh=3rcVEYkpvtt1aDH62FFESUyxFdlrzxduLd56mAIh3QE=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=lzCkup4NolKOZdQ9Sxjw766XCA6hktnhJmLcr7dtc3gIkUslPS5FiL1x06ILogg+F
-	 Yw/K68QYThzJLl/d65c6OlRT1HydLte3Oua0vjLFXOXFKAd2VLmJNP3KO09YVwuizy
-	 cUhkJR2Fwp7do7AJwmvCROe67gf5uhRur3k/mUCe0bzqJJFQV6XjdwmZOXYmwcHUO/
-	 xu+CpUt6xyZtk6TZcSKuxPWp05EHKCfC1YeC7ZkZQ3WPZpa6TiZLvgrBWfgBz2dDoz
-	 A9wjUumvv4+x4HbdBKnAlZ/1LcgZpDYsnDmFigKleCqkBHNs/9jKjJ2qVOgJydVHEZ
-	 mT1UkXEAt6yZQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 87CE056CCA;
-	Wed, 23 Dec 2026 02:10:22 +0000 (UTC)
-From: Christopher Griffin via B4 Relay <devnull+christophergriffin05.gmail.com@kernel.org>
-Date: Tue, 22 Dec 2026 20:10:22 -0600
-Subject: [PATCH ath-next] wifi: ath12k: spread the PCI DP ring interrupts
- over the CPUs
+	Wed, 23 Dec 2026 03:00:57 +0000
+Received: by mail-ej1-x635.google.com with SMTP id a640c23a62f3a-c5552e47aa3so197214266b.3
+        for <ath12k@lists.infradead.org>; Tue, 22 Dec 2026 19:00:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bairaktaris.de; s=google; t=1797994854; x=1798599654; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ORRtqb0kuKy/vrq6J//1ZzlkchhRQy2rZENTUmc1b5o=;
+        b=gXvhsMH7PzvUgIkDjnaojGHrUSFtZHTZcVZsGc4NAaRNS8L3e3BEeNFrQfzEsFv4hp
+         XXw7ryYrHbEeSTvtwnzQaWASnmiglbS/6PY11ZuacCASfRukHefvgv/m0a+qyXHedTtO
+         3WZWpnpMdkSA19ZH8MxkWEyPgqNQnfHxbtvf+23QoiKEZRnlatoHtP1rQtf0dB7FydoA
+         Ozf72cO1echWTP9cFyKEA0va6X+PsYMOLmq8/3YYssZeltm8l8TBgjaS1yJ6ztK856ps
+         35JDx2XGlBl8CqL5SHQjHfBDSAMBtBrJ6+yNYKfwdBriyA3SMd2aJ40AmY6E2ph1HCUu
+         k/oQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797994854; x=1798599654;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ORRtqb0kuKy/vrq6J//1ZzlkchhRQy2rZENTUmc1b5o=;
+        b=NjnJ1W7vvX60+qyPLHtTXtk+48BMJoV1oasCCHGkcvfmauxQIbWo4Tf2fmu0B8ii+Q
+         GrYbcymjA5WXkbkZQ9xuXQt+wZlwS9+3ujoRzHCT8qTK7P6PPQhHJeNztOy5OE5ebfYC
+         f01vNGwTHtVf/FbwdrWXdIplb+2NkcOVsi+BqFkCAgz1c9vm7ZAxW8GISNh1rYLklxO/
+         W/OBURcmrvq+Yrkueeesach3xqqeZ2+RE0aOvCOsSeCzcpTvK1A/ESRzyfmftJDCkFBo
+         xanL1655kLgLaEVnIgcdFzSGwz65/E+NhYKRPlr1vTQJbj8j3BN4fZHyKV/UY+cF0iaS
+         ri9w==
+X-Forwarded-Encrypted: i=1; AL+hErFwW96jsdgwtFfAbrP8kI2vCznN/zVKLYXzsaj5AFnDPYoIkykUM2s8a7sQ77yFV2ZkHiCrXM8=@lists.infradead.org
+X-Gm-Message-State: AB4q+uGlcLifBO3cYpPJvGCnlja2WRgNI74VXDCotGNRH00QcJJO6+1n
+	Rjuxi2ARNgkuFPMaCwQR8qnodwm+e9vN7fxnUVBVx11WZu2p+A8THniiw+CN1FnMHA==
+X-Gm-Gg: AZFdTZeFIvhWDesuFw0OzXcXd3n7kYmPBklHa6+r3Me35oSqzPcy+kmspBPs/1wB/wJ
+	9kDtMnL304ekweWNO3fGTws49oCGfUgikk5FAk67YOZTaWEm3lB61QI+1rjsGB9ViMJcaAa3aHs
+	oAj4INx7wzstIRQdR+Qb6B57pn3cRVXn2NjoKKcJvdLDSfRp7o2+CbWf0sQoHXNfKC/Zmhx9vGW
+	DpQ0UyZSJR6dRW869YyyXB5qat4RYSZ6tplR65fod2ca0cvnJANAoJiRpAX6P4STl0hgfXTth2k
+	VB87YBkMCb/M/A6yrEK+iifbe5UE/BRv2bbCQGwnP2xU5cG8suHHULGH5vhNdfmknTz3lfShbqq
+	gcnsBQwfIOGV3VSTV8YRWekFlx6WTCuTs/uVbiKOXhrfcu/CPO9J7g2pjnqp8AHsOgcUQZF1DcE
+	xd8wDiCI4UNk2QyTAAdTP07k5IfooDVAJTYj+s6xTY5lcoJTpdtctfcYVmE4CifFkT2YmR49ilO
+	wzEWh80kbH6BoQRaVka8tQlbFWwK+GJHhyWQwsHPp37+KhYPISO7lTv7A9O8ipm3oLC32Ze+tLf
+	jsKqkP40mMMJlFwoB89lxq1T8Gl9ODoX02RJ1MKUnZI6dHDhFUMr53Cqrf6vr+9NIY1BGXFiE4O
+	nyGVop+fhYlgcyJiPhSFPU1doQUZU5CRcUcuZpnb8LXUU3scG9AUZNCMAAj3HrhHYz0MU9USeWe
+	ASBfXhLO4cZR8VaIs+blqAa5NzYgB1JBcKpfVXInGBHKWO0lwWrMJVApyiDWizLAMJRfMsXV/Zn
+	u1lAs+H/mNhGuqjePKLfhNzq3QPk9A8c4mlLfn4npLxT9k1SCODovQcKLDMGwooLAdUMUN9J/xe
+	nIfhm75AVUd7+yx45IOkAU7iNC0KVlb/Rw==
+X-Received: by 2002:a17:907:1ca4:b0:c54:9fc0:dfc9 with SMTP id a640c23a62f3a-c59ea80262fmr298826066b.13.1797994853683;
+        Tue, 22 Dec 2026 19:00:53 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net ([113.30.223.165])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a663265sm290831166b.84.2026.12.22.19.00.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 19:00:52 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: Jeff Johnson <jjohnson@kernel.org>
+Cc: linux-wireless@vger.kernel.org,
+	ath11k@lists.infradead.org,
+	ath12k@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
+	Rameshkumar Sundaram <rameshkumar.sundaram@oss.qualcomm.com>,
+	Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>,
+	Karthikeyan Periyasamy <karthikeyan.periyasamy@oss.qualcomm.com>,
+	Aaradhana Sahu <aaradhana.sahu@oss.qualcomm.com>,
+	P Praneesh <praneesh.p@oss.qualcomm.com>,
+	Sriram R <sriram.ramachandran@oss.qualcomm.com>,
+	Tamizh Chelvam Raja <tamizh.raja@oss.qualcomm.com>,
+	Kalle Valo <kvalo@kernel.org>,
+	John Crispin <john@phrozen.org>,
+	Manikanta Pubbisetty <quic_mpubbise@quicinc.com>,
+	Pradeep Kumar Chitrapu <quic_pradeepc@quicinc.com>,
+	Venkateswara Naralasetty <quic_vnaralas@quicinc.com>,
+	Muna Sinada <quic_msinada@quicinc.com>,
+	Sowmiya Sree Elavalagan <quic_ssreeela@quicinc.com>,
+	Balamurugan Selvarajan <quic_bselvara@quicinc.com>,
+	Jouni Malinen <quic_jouni@quicinc.com>,
+	Ramya Gnanasekar <quic_rgnanase@quicinc.com>,
+	Carl Huang <quic_cjhuang@quicinc.com>,
+	Maharaja Kennadyrajan <quic_mkenna@quicinc.com>,
+	Sathishkumar Muruganandam <quic_murugana@quicinc.com>,
+	Sven Eckelmann <sven@narfation.org>,
+	Gaole Zhang <gaole.zhang@oss.qualcomm.com>
+Subject: [PATCH ath-next v5 00/15] wifi: ath11k, ath12k: RX fixes
+Date: Wed, 23 Dec 2026 04:00:34 +0100
+Message-ID: <cover.1797994596.git.julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261222-b4-ath12k-pci-dp-irq-affinity-v1-1-5bb24dd566cb@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAI4tK2sC/yXMSw4CIRCE4atMem0nAz4WXsW4gKZwWhNEQDNmM
- ncXdfmnUt9CFUVR6TgsVPDSqvfUw2wGksmlC1hDb7KjPRhrR/Y7dm0y9sZZlENmLQ92MWrS9mb
- sRYLzW0AidSMXRJ1//on6jxPmRuf/Up/+Cmlfntb1A00OTKiLAAAA
-X-Change-ID: 20261220-b4-ath12k-pci-dp-irq-affinity-e5ccdab3eecf
-To: Jeff Johnson <jjohnson@kernel.org>
-Cc: Hangtian Zhu <hangtian.zhu@oss.qualcomm.com>, 
- Manivannan Sadhasivam <mani@kernel.org>, 
- Baochen Qiang <baochen.qiang@oss.qualcomm.com>, 
- Julius Bairaktaris <julius@bairaktaris.de>, 
- Jeff Johnson <jeff.johnson@oss.qualcomm.com>, 
- linux-wireless@vger.kernel.org, ath12k@lists.infradead.org, 
- linux-kernel@vger.kernel.org, 
- Christopher Griffin <christophergriffin05@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797991822; l=7286;
- i=christophergriffin05@gmail.com; s=20261024; h=from:subject:message-id;
- bh=TXZPPsvoE3VjLkincF02MKjxcR6udaifbbYm+0W0I/E=;
- b=G3Ezcn9Ul7a5dkAX7NC7Owhy1990u7D55G8/KUUOHuzaH5J2MNH3enjpgwGOc6PL0/D8Aw2/w
- r1nhFJxiJvHCATaU1xZHgzhGxrCKcrHmfSiENF9ui2BAlXNEEl5p+rC
-X-Developer-Key: i=christophergriffin05@gmail.com; a=ed25519;
- pk=oa9tkTNpiGoFWdGvpDHXLSobApmsh9BfrJRJrRJAvWA=
-X-Endpoint-Received: by B4 Relay for
- christophergriffin05@gmail.com/20261024 with auth_id=1309
-X-Original-From: Christopher Griffin <christophergriffin05@gmail.com>
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261222_190056_306789_CBF9F77E 
+X-CRM114-Status: GOOD (  11.93  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: ath12k@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -115,189 +125,101 @@ List-Post: <mailto:ath12k@lists.infradead.org>
 List-Help: <mailto:ath12k-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/ath12k>,
  <mailto:ath12k-request@lists.infradead.org?subject=subscribe>
-Reply-To: christophergriffin05@gmail.com
 Sender: "ath12k" <ath12k-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-23.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Christopher Griffin <christophergriffin05@gmail.com>
+RX fixes for ath11k and ath12k. I found them in a code review with an LLM
+(Claude).
 
-When a PCI device gets its full set of MSI vectors, ath12k gives each
-of the first DP interrupt groups a vector of its own (8 DP vectors in
-ath12k_msi_config[]), but leaves their affinity at the default. Where
-the MSI controller can move them, every REO destination ring and TX
-completion ring interrupt, with the NAPI poll behind it, then runs on
-one CPU, and the spread the hardware gives received frames over the
-four REO rings is lost before the stack sees them.
+1/15 and 2/15: the drivers took a frame with a wrong checksum as good when
+the hardware does not look at that checksum. An IPQ8074 access point
+answered 50 of 50 ICMP echo requests and 50 of 50 fragmented UDP datagrams
+with a wrong checksum, and none with 1/15.
 
-Place each REO destination ring interrupt on its own CPU and each TX
-completion ring interrupt on the CPU after its ring number. Only the
-groups with a vector of their own are placed: the monitor destination
-groups share the vectors of the first TX completion groups and follow
-them, and with a single shared MSI vector nothing changes. The
-affinity hint is cleared before the interrupt is freed, as free_irq()
-expects; see
-commit b43b1e2c52db ("wifi: ath12k: Clear affinity hint before calling
-ath12k_pci_free_irq() in error path").
+3/15: with frame_mode=2 a station can send under any source address. An
+ath10k station in 4-address mode sent 200 broadcasts with a forged
+source, and all 200 reached the bridge of the IPQ8074 access point. With
+3/15, 0 of 32 did.
 
-This is for MSI controllers that can set the affinity. Those that
-cannot are covered by
-commit 74e1a4762c79 ("wifi: ath12k: enable threaded NAPI when DP IRQ
-affinity is unavailable").
+4/15 to 6/15: flags of one MSDU stayed set for the next one of the same
+reap.
 
-On an IPQ9574 board (four CPUs) with three QCN9274, all 24 DP vectors
-counted on CPU0 before. With this, each card's eight vectors sit on
-CPUs 1, 2, 3, 0 (TX completion rings 0-3) and 0, 1, 2, 3 (REO rings
-0-3). A 2-stream 320 MHz station sending TCP to the AP itself went
-from 2.79 Gbit/s, with one CPU saturated, to 3.02-3.67 Gbit/s (median
-3.12 of seven runs), and the AP's transmit from 1.33 to 1.45-1.89
-Gbit/s (median 1.75 of six).
+7/15 to 9/15: RX buffers and link descriptors leaked. 8/15 and 9/15 need
+a fragment behind an entry with an error, or one that is received during
+a CAC.
 
-Tested-on: QCN9274 hw2.0 PCI WLAN.WBE.1.4.1-00199-QCAHKSWPL_SILICONZ-1
-Tested-on: QCN9274 hw2.0 PCI WLAN.WBE.1.6-01243-QCAHKSWPL_SILICONZ-1
-Signed-off-by: Christopher Griffin <christophergriffin05@gmail.com>
----
-This has been public since 2026-11-14 as an OpenWrt mac80211 patch,
-https://github.com/openwrt/openwrt/pull/26707, and the test board has
-run it since that day. It is the ath12k twin of Julius Bairaktaris's
-ath11k patch in OpenWrt, https://github.com/openwrt/openwrt/pull/26253,
-with the same placement. I found his ath11k patch nowhere on the list;
-his ath10k one is there, "wifi: ath10k: spread the PCI copy engine
-interrupts over the CPUs" (ath-next v2 2/2, 2026-11-21).
+10/15 to 15/15: missing checks of what the descriptors say (10/15, 11/15,
+13/15, 15/15), a wrong DMA direction, and a debug message that reads a
+freed peer. I know of no firmware that delivers the descriptors the four
+checks are for.
 
-The test board is an IPQ9574 (four Cortex-A73) with three QCN9274
-hw2.0 on PCIe, running OpenWrt with Linux 6.18 and ath12k from
-backports 7.2. There the multi-MSI flag still sits in ab_pci->flags;
-on ath-next it is ATH12K_FLAG_MULTI_MSI_VECTORS in ab->dev_flags, and
-ab->irq_num[] is set after request_irq(), so the placement call comes
-after that line. Otherwise the code is the tested one. On ath-next it
-is compile-tested only (x86_64, W=1).
+I tested 3/15 and 8/15 to 10/15 with KUnit tests around the driver's own
+dp_rx.c, in QEMU with KASAN and lockdep. The cases for these bugs fail on
+v4 and pass on v5.
 
-Placement with the patch, from /proc/irq/*/smp_affinity_list (DP
-vector and CPU; the same on all three cards, and after a reboot):
+I used Claude (Anthropic) to help write these patches.
 
-  8:1  9:2  10:3  11:0  12:0  13:1  14:2  15:3
+Changes in v5:
+- 3/15: v4 also dropped the 4-address frames from which hostapd learns
+  that a station wants WDS, and such a station could stay without its
+  interface. They go to mac80211 now.
+- 3/15: compare the address after base_lock is dropped, and access
+  use_4addr_set with READ_ONCE() and WRITE_ONCE() (Sashiko).
+- 8/15, 9/15: new. 10/15 returns the link descriptor too (Sashiko).
+- 13/15: corrected the message, 14/15: corrected the Fixes tag (Sashiko).
+- v4 14/14 (monitor reap timer) is gone, Gaole Zhang has posted a fix:
+  https://lore.kernel.org/r/20261216093803.696747-1-gaole.zhang@oss.qualcomm.com
+- Shorter commit messages, rebased.
+- v4: https://lore.kernel.org/r/20261206164412.2654357-1-julius@bairaktaris.de
+- v2: https://lore.kernel.org/r/20261128172220.922376-1-julius@bairaktaris.de
+- v1: https://lore.kernel.org/r/20261122210525.2076058-1-julius@bairaktaris.de
 
-Interrupts on the 6 GHz card over one 12 s upload (deltas):
+Julius Bairaktaris (15):
+  wifi: ath11k: only trust the RX checksum of a frame the hardware
+    checked
+  wifi: ath12k: only trust the RX checksum of a frame the hardware
+    checked
+  wifi: ath11k: drop decapped frames with a source other than the
+    station
+  wifi: ath11k: clear the crypto flags of the receive status for each
+    MSDU
+  wifi: ath12k: clear the crypto flags of the receive status for each
+    MSDU
+  wifi: ath12k: clear RX_FLAG_8023 of the receive status for each MSDU
+  wifi: ath11k: refill the RX buffers of a reap that completed no MSDU
+  wifi: ath11k: decide for each REO exception entry whether it is
+    dropped
+  wifi: ath11k: return the link descriptor of a dropped RX fragment
+  wifi: ath11k: check the pdev id of an RX buffer cookie
+  wifi: ath11k: free the rest of an MSDU whose length ends early
+  wifi: ath11k: fix the DMA direction of a reinjected RX buffer
+  wifi: ath11k: check the RX error codes before counting them
+  wifi: ath11k: copy the peer address for the RX debug message
+  wifi: ath11k: drop a raw MPDU that comes in several MSDUs
 
-  vector   cpu0   cpu1   cpu2   cpu3
-       8      8  46274      0      4
-       9      0      0    688      0
-      10      0      0      0   1142
-      11   1586     21      0      0
-      12   2256    422      1      0
-      13      0   1637      0      0
-      14      0     91   1097      0
-      15      0     55      0    871
+ drivers/net/wireless/ath/ath11k/core.h        |   2 +
+ drivers/net/wireless/ath/ath11k/dp_rx.c       | 367 +++++++++++++-----
+ drivers/net/wireless/ath/ath11k/dp_tx.c       |   2 +-
+ drivers/net/wireless/ath/ath11k/hal_rx.c      |   3 +-
+ drivers/net/wireless/ath/ath11k/hw.c          |  22 ++
+ drivers/net/wireless/ath/ath11k/hw.h          |   1 +
+ drivers/net/wireless/ath/ath11k/mac.c         |   2 +-
+ drivers/net/wireless/ath/ath12k/hal.h         |   1 +
+ drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c |  10 +-
+ .../wireless/ath/ath12k/wifi7/hal_qcc2072.c   |  11 +
+ .../wireless/ath/ath12k/wifi7/hal_qcn9274.c   |  12 +
+ .../wireless/ath/ath12k/wifi7/hal_wcn7850.c   |  12 +
+ 12 files changed, 333 insertions(+), 112 deletions(-)
 
-Throughput: 6 GHz, 320 MHz, a 2-stream Wi-Fi 7 station about 1.5 m
-away, iperf3 TCP with 4 streams against the AP itself, in Gbit/s.
 
-                  AP receive                AP transmit
-  before          2.79, one CPU saturated   1.33
-  with the patch  3.02-3.67, median 3.12    1.45-1.89, median 1.75
-                  of 7 runs                 of 6 runs
-
-Run-to-run spread on this bench is about 15%. At 80 MHz, where the
-CPU is not the limit, nothing changes (about 0.65 Gbit/s down and
-1.05 up, before and after). Two other placements of the TX
-completion rings, set at runtime (ring n on CPU n, and on CPU n+2),
-measured no better.
-
-Those figures are from firmware WLAN.WBE.1.4.1-00199. The board has
-run the patch with WLAN.WBE.1.6-01243 since late November; read on
-2026-12-20 after 30 hours in service, every card's vectors had the
-placement above, with nearly all of their interrupts on the CPU it
-gives.
-
-Julius's ath11k patch places the vectors of the access point chips
-only, through a hw_params flag, and leaves the client chips at the
-default so that battery-powered devices wake fewer CPUs. This one
-places them on every PCI device that gets the full MSI set, which
-includes WCN7850 and QCC2072; I could test only the QCN9274. If the
-client chips should keep the default, I will add a flag like his in a
-v2. The IPCI path in pcic.c (QCN6432) is not changed; it shares
-ath12k_pci_free_ext_irq(), where clearing a hint that was never set
-does nothing.
-
-The change, this message and the test were written with Claude, an AI
-coding assistant.
----
- drivers/net/wireless/ath/ath12k/pci.c | 33 +++++++++++++++++++++++++++++++--
- 1 file changed, 31 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/net/wireless/ath/ath12k/pci.c b/drivers/net/wireless/ath/ath12k/pci.c
-index d238603f60753..c948ff7d0af04 100644
---- a/drivers/net/wireless/ath/ath12k/pci.c
-+++ b/drivers/net/wireless/ath/ath12k/pci.c
-@@ -354,8 +354,12 @@ void ath12k_pci_free_ext_irq(struct ath12k_base *ab, int num_ext_irq_grp)
- 		if (!irq_grp->napi_ndev)
- 			continue;
- 
--		for (j = 0; j < irq_grp->num_irq; j++)
--			free_irq(ab->irq_num[irq_grp->irqs[j]], irq_grp);
-+		for (j = 0; j < irq_grp->num_irq; j++) {
-+			int irq = ab->irq_num[irq_grp->irqs[j]];
-+
-+			irq_update_affinity_hint(irq, NULL);
-+			free_irq(irq, irq_grp);
-+		}
- 
- 		netif_napi_del(&irq_grp->napi);
- 		free_netdev(irq_grp->napi_ndev);
-@@ -562,6 +566,27 @@ irqreturn_t ath12k_pci_ext_interrupt_handler(int irq, void *arg)
- 	return IRQ_HANDLED;
- }
- 
-+static void ath12k_pci_ext_irq_set_affinity(struct ath12k_base *ab,
-+					    int grp_id, int irq)
-+{
-+	const struct ath12k_hw_ring_mask *ring_mask = ab->hw_params->ring_mask;
-+	unsigned int cpu;
-+
-+	/* Put each REO destination ring, over which the hardware hashes
-+	 * the received frames, on its own CPU, and each TX completion ring
-+	 * on the CPU after its number.
-+	 */
-+	if (ring_mask->rx[grp_id])
-+		cpu = __ffs(ring_mask->rx[grp_id]);
-+	else if (ring_mask->tx[grp_id])
-+		cpu = __ffs(ring_mask->tx[grp_id]) + 1;
-+	else
-+		return;
-+
-+	cpu = cpumask_local_spread(cpu, dev_to_node(ab->dev));
-+	irq_set_affinity_and_hint(irq, cpumask_of(cpu));
-+}
-+
- static int ath12k_pci_ext_irq_config(struct ath12k_base *ab)
- {
- 	struct ath12k_pci *ab_pci = ath12k_pci_priv(ab);
-@@ -640,6 +665,10 @@ static int ath12k_pci_ext_irq_config(struct ath12k_base *ab)
- 			}
- 
- 			ab->irq_num[irq_idx] = irq;
-+
-+			if (test_bit(ATH12K_FLAG_MULTI_MSI_VECTORS,
-+				     &ab->dev_flags) && i < num_vectors)
-+				ath12k_pci_ext_irq_set_affinity(ab, i, irq);
- 		}
- 		ath12k_pci_ext_grp_disable(irq_grp);
- 	}
-
----
 base-commit: 6c17058df51333bde765894cdb421862187d8c9d
-change-id: 20261220-b4-ath12k-pci-dp-irq-affinity-e5ccdab3eecf
-
-Best regards,
---  
-Christopher Griffin <christophergriffin05@gmail.com>
-
+-- 
+2.53.0
 
 
