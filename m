@@ -2,80 +2,96 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 687E9606A691
-	for <ath12k@archiver.kernel.org>; Wed, 23 Dec 2026 12:21:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03F2360A382A
+	for <ath12k@archiver.kernel.org>; Wed, 23 Dec 2026 12:21:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WDOwGZTV;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=hbXkfCnc
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ibhe5igx;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=qkYginjI;
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=V76xm9Wu
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=ZsMK56dk/dAm6tX03RRl5t4TSgAU3LuiKwbaEzmJDVk=; b=WDOwGZTVCT3Gg1
-	2RXf11FcdpUnxo/Ds+v5JRLb9lwuUi9ZYUtcNTUnOgEQ5osENUYl1eK0OZiIAetmBSQNRD44Rg9dU
-	SodF813xli8Q2XbKrvkNvCDkA6ozOlhj0O3guaKcURLP0Qmc151yHDt7BbwXT7q7K7mmUyHCNo3Dn
-	CdFeHMnBoEonM/I4n09PG4alry4w51P/HdAzicF4ZthoFPEdM52n+jT6rABdfh25aaNjhcCAMqHKb
-	7qUJw0s6zXX+13W9sBbhhzntBVMTs7LdedZ0aBqqSM9/2bwIvtn6D84ULBYqy++ISXajQPkT/A88C
-	bQB4rSYaGFugsHB3aT/w==;
+	List-Owner; bh=urKdnp/i5H/yec+a8hX+hf9IHIFU9RVD4FqYE1jEyl4=; b=ibhe5igxLrCHjk
+	Z0m4Z92Zy8eUiaMUHC7ZrACYzZP5vrLPhoxwilcxpr5gWfWJ8MkHFMf72vfR8DheIsJWQ8jKAHn0A
+	ktKJuxBXZnRa+wCBuVmXpKqkrss8aTHZe8m6zAQfSfx/edbgEKJSTmXto9h+D1rjvOauAZc62Dzgv
+	IqU4uwNYG0O2uX1CDS4r/z7thKdUarwVlMMOgoV7QFL3l6FmtJ9DsounquB7dVn5IC/U76K15UMlJ
+	6XGRfMLyqp1NPuZqkVMzUBcVkEMizFS1jJOwtg9KZ0xo62p7kSSIQ6B5NdqOEhSTwoRP0Jxw6HKFY
+	syNLs4pGGcJZ8spHRXWA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgLLt-0000000D9jI-3cbT;
-	Wed, 23 Dec 2026 12:21:53 +0000
-Received: from mail-ej1-x62f.google.com ([2a00:1450:4864:20::62f])
+	id 1xgLLv-0000000D9no-1Xhv;
+	Wed, 23 Dec 2026 12:21:55 +0000
+Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgLLb-0000000D8uK-35PJ
+	id 1xgLLq-0000000D9Vt-2M7s
+	for ath12k@bombadil.infradead.org;
+	Wed, 23 Dec 2026 12:21:50 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=Content-Transfer-Encoding:MIME-Version
+	:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
+	Content-Type:Content-ID:Content-Description;
+	bh=urKdnp/i5H/yec+a8hX+hf9IHIFU9RVD4FqYE1jEyl4=; b=qkYginjI9u7CJFCgJaDLYSn29t
+	NrMwaLoy/dn7BZIU5pqSXuTrNO6dt35lIU4vs4ZMFcPWI2PiniFBh87ARwNbzeu6Gh426wQXn9pPK
+	THHB3g+ib95np+uRKh9iBvf4Ma+2PZ+RoY4hFAxjB3YDo1UjaM3JrSRfXLGAS98YZsUyNlvkyQAbr
+	kvHq6t1sBjqrLqHOOSZVUhCtQpFe8li3VSGAHbzfM/1Z9lJ8oQ/WB3Zb+Aei4nDVvoqrVAemvPcag
+	GuLSYdUBHnjTSUPY5ic+5sbO21/sx3sQVC0NLxCQ3lq8klTesb5hgGXtH/mKS1TZNUIvm/F/i7N3l
+	jaCTlmog==;
+Received: from mail-ej1-x631.google.com ([2a00:1450:4864:20::631])
+	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xgLLg-0000000CB9V-1HCh
 	for ath12k@lists.infradead.org;
-	Wed, 23 Dec 2026 12:21:44 +0000
-Received: by mail-ej1-x62f.google.com with SMTP id a640c23a62f3a-c56bf0629c1so348781566b.1
-        for <ath12k@lists.infradead.org>; Wed, 23 Dec 2026 04:21:35 -0800 (PST)
+	Wed, 23 Dec 2026 12:21:46 +0000
+Received: by mail-ej1-x631.google.com with SMTP id a640c23a62f3a-c5690bc00e9so302783366b.3
+        for <ath12k@lists.infradead.org>; Wed, 23 Dec 2026 04:21:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1798028493; x=1798633293; darn=lists.infradead.org;
+        d=bairaktaris.de; s=google; t=1798028498; x=1798633298; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ZsMK56dk/dAm6tX03RRl5t4TSgAU3LuiKwbaEzmJDVk=;
-        b=hbXkfCnceaj88d7N+OWRK/5o3lA0Y/Cahja9lhdabbjIn5PVXXH8zYPDVMjHZMeXJE
-         RLyhy9QxyvKoZJ2943mcIK8j96IFkLL5/UU2bZjpv2r7G5j6+UFB9ej/K+aJIUlbxlgP
-         XbF0zrvV4uC4XASvM69hSQbUtWIds6M62eVUBgS1II2/VRnzuVP17pVZRt8SFOMZm6uw
-         FGRCBXHexm3cTiR0Mp9eE+lrUB5qjQFkYgYI3kObS49r/4wMWzwUdZFj33f+L0ruwYjY
-         Wv1mODzMUSmShDCMb8Sa42MrYlDeQzc5iHeyfeqZy0u6PZ3fkRMBttZVVkJ0A9FXXmFw
-         k4GA==
+        bh=urKdnp/i5H/yec+a8hX+hf9IHIFU9RVD4FqYE1jEyl4=;
+        b=V76xm9WuPS4oIgNt/Jh1cTLm96m8tFsmZ5KpDmA0s4GujfHd9YrVbRE1WJyuG1sVbM
+         tV97yrdj0lp4nZWkDjLSB+iHnTC7wqgJsal4iTnPsXNZ+aVhMFnbtPSZoh6njKYIi+cG
+         HMryZOd0aiiXR9WzNFk7gDIWg40FqLbNNVRpC1pL8bqBGGyzlPoyxQvdSX3OIMQbnWhS
+         YFptvE8LRvAon4yzOvDi252ZU+H13dHVKuK2JKzrjKrXbLbMAGTsV/ZDkJ/djy80/L6s
+         AHb1I+dT8lRp9tzIRpKJTlWsq3H/I1Y0bWWfjnUxTAfp7VUrcWRa2LJjUITRtVghI9MU
+         aieg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798028493; x=1798633293;
+        d=1e100.net; s=20260707; t=1798028498; x=1798633298;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZsMK56dk/dAm6tX03RRl5t4TSgAU3LuiKwbaEzmJDVk=;
-        b=vYPnY+I/iDbDYuhDLzvCcAeTu1zlNVZnRXZ+96+fm6qiPz/Cjs/7Q0oZ88k8XMVPz2
-         AuY5KjJDKDyGtKHHb4fYXX0BWddCKE2bTpSK5UO5VimYdpM/gr2alKO04uLNkLrnuO6a
-         Smzy629NA5+oViFnPuLORfeJIDNE6GiAq1/vel+tAyPML+OzK5bMqg4CTOiKugr/esSA
-         XxbaFIfswqCPkMw7poUQRdMYOV9Z+k16KO+mm3ERnTaBZzXxk46j6a6klqo/oheICI+e
-         ck06otMmS9DmBo9OB9hI68qEkTDZ6ICd7kji/moVDxSzqMl7HfrERjo07iiRwZj5YxL1
-         2NAQ==
-X-Forwarded-Encrypted: i=1; AL+hErFtU3GQsvBTkbWezQhUeOqq+5DOeNf97ENu8i3AAFoxLfp+a/335PeHeBNSTtldkBZZa98bxcc=@lists.infradead.org
-X-Gm-Message-State: AB4q+uGjmLuZ5Z/bcr4fp7rhSzwxSk45JZfDUyjGebI9zwVpIhH+TIpZ
-	3/1UKp8D36AQC9KKZhpJJBqIZq1V9RHfi4j9fJwuolBii47Qs+pquhIXo8uqTKYTug==
-X-Gm-Gg: AZFdTZfW16I5hbSPAbs+Ug8eZBK6IsQCVAbec3cjSrcv15hDdIcaVMeoirY2L/cMdRI
-	X7bLp0snkve66Yi2yob1H2VxEDv6oCne+hZplxhWOtq4TIl4Ksiu/Q6NFzOWhVskpF2oBI+Et/y
-	tfjkTPUvTBO6UB6srhglWJaC2lXMex3ctA8vI4N5ntzCB9+KgS6H8DroVHuEPo8ZsGrtYfo2XYN
-	1tU2ZP6u0lCBnQUxdSTZo12uz5eammbd+n1oHAlwwOImHDrtCb2pFxjXIesnqlHb/uuxavR+KWJ
-	8BCFqT1Cls7Vs5ujOhb6e1Vz8qh01WQrUCUhWYau1e2xhD/CeRdqCqVUjJsOnjHM84NIzOXbg5x
-	5AkO0wjH5vIUv5OociT5ZyepGtRgp25TIQ8o0SWImh8qfouy9XCvLSda2T9CV/fy5B+LcSOVfQm
-	+oW7+0Mx+TFlDcmytpSpnb72NIGH9E+U1IDVms3e7qLahIX1U0zEOk/ywScVZ9bBru6VWc0ZXQE
-	ip3dV4MnzURZRDJMNgG4yRHCDuw/XI8W3EkBWn2XhC0cNQmC2Pl+poihsGP9QsUDMmhiG/uaaIj
-	6Q/LgFR4Z/5x+5gdiK9n5q8NZ7oSOzMhX03f4a8moGyjs08NkKlgFtQgyxhrgWh4eGL2S/x7u4m
-	peUcVJs0xJc7pHp7PuGzDFWgbigGywgg7lNq/wyXECVf3YZVrh8ZXvsfyyoyVqRcXl8lNR3aX/j
-	06m4TCOTcFQ5VNVViyxV69v9DPxP6lIDZ5DiUCeTqCAqCKN1e+IYs/zSO+1LpbjDKM1fV9AjVJ+
-	wCkncf5J68n29/Sp/YkM6buYa8Km1MlZve7o2vm3Iqi4xflojc7cdIATU712ozDkPff/lFkkCwp
-	VfgtN76uNh49G36fMWySsBdc3xj8aa4uAQ==
-X-Received: by 2002:a17:907:3e85:b0:c59:b221:e1ed with SMTP id a640c23a62f3a-c59e126d823mr480410266b.10.1798028493480;
-        Wed, 23 Dec 2026 04:21:33 -0800 (PST)
+        bh=urKdnp/i5H/yec+a8hX+hf9IHIFU9RVD4FqYE1jEyl4=;
+        b=FdfB/HUEuTbvDygKqL3qyY8IfP1NvXcfcgqmPDVYaPAIvSwhJ4ffE6GIm6pQCQYeLr
+         GMXXI6DOtwYH5ERB8xMy7NF8/Tz5Oaa8bVlqupQaKknjHyKEgudrXbQxkhw0Q23OrNrP
+         yoMlRquxNB6AsbAGz3fmLAjobcdp7XQz2VfJbvRlThvPJAcrqTZwu8oo5RbaM0HYClVV
+         lkljMqLh2E0lc+6RAPRtR/H0+PXmsDwMaQJFMfewT1LV8ylbGaEj002lhv9Vvh3o1KaB
+         8nYXOU/XG2RU5uA2mUbfBELPPbhxX+K8bG3FZlr+/tAAyftiZEl8R4FmKvEoV0wA2/QZ
+         UDog==
+X-Forwarded-Encrypted: i=1; AL+hErFJXEWHfUXjQ108B/F+4x2MFHxxfdF5/eramHz9tWIFiX9YrhJjHw4xAkpDUqjGxKGnVZp7XeE=@lists.infradead.org
+X-Gm-Message-State: AB4q+uGgVuJTuuycH9mFq1tsO5b7QEdojhFbgtDOBg7VAXA+ng6BAqq+
+	Y8Twx5rce+FTqgEgzF1AOXTMVbPHVXpbGR372CGds/3LXiFIslNsfafIKrwg9VyBwQ==
+X-Gm-Gg: AZFdTZfVSdINW4mknsOh5WKm5FBLX+6O5qNxaC2KlMvvHc8ozfRWA61cxd0cD2j5h+K
+	9iV/+V3J7KXSjLt1wEQJ3IbTvfW9LYWApCkgaD5qFJIaAzOgeSzo9/0n0GIIykVhpQ1C1nkSX34
+	MQeYY/KJL6oOGVhwBM3iFddnp03Z+BqABEQwF/3VCAkaBCTPzfETeJzRU7xQSLn5q7RUT+zygxE
+	j40v5X3BJg8XNgCf8EXPdkFcPXsRlDkHO+WK4Rh59AA2Rg+ezAP2SWcfjin8idm/XEV0ecDBDRP
+	zKSgYpV/R+82SFd7ZqJofmZVTx+YOmNlHTromuJCA5gyV/f3yyocrBNTHLc+NdcdCUbWNhS+wax
+	ebNILKQkz6rHoS09pbisyND2I4DGkmQYxLVXDDmyFjhgUKuiFwTy6TR5y+UX2eX8E7yez1qy0eV
+	SY5qvHLN16wNSmCYWxqweSEu+dbRg1C5JGS38YQGWnKfSGoGGztF8+xT+H4ql6P94deMMs6cbqb
+	udiWpVUEk0nJAc37xDxxcmue8FZLHOehmFjc5i9dGqH0QcVWJfnB/0hO5PT2rbz2xB584atmY0k
+	u04QAzeQFxjgyXfq23ZBh3N0JyRK0gDQfmFlC2aLwd6NpXVgCLClkPZ7/znVYF8xxWlYi0QqX3+
+	Ah+Tnua5nqqGdI7MC+SToZ0xHcdLEBahhMmSRhjcxG8Geyi7wIXA5lvbR+7z8rIQlNFbceRzC1U
+	XHn39JqoVKfOddA9IcXpeDTJNdap/fTZhzSEhJ1wERg514DIaGXc1o+HOin5cpcpLD6STgLOZdp
+	iFk2bwXnEug3CBMF0jSUIAIoVJ9PzAwGSFl6y4Ma5J3rGrv0ptvhxEygI1Edi52cIoovFEEYyjs
+	3QUXRSoWK4j9Th+g+zaLbU+CeEwHq6HOMQ==
+X-Received: by 2002:a17:907:e1cc:10b0:c59:eebb:e717 with SMTP id a640c23a62f3a-c59eebbe912mr229331566b.0.1798028498402;
+        Wed, 23 Dec 2026 04:21:38 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net ([113.30.223.165])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5999fa7f9esm318152866b.0.2026.12.23.04.21.32
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5999fa7f9esm318152866b.0.2026.12.23.04.21.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 04:21:33 -0800 (PST)
+        Wed, 23 Dec 2026 04:21:37 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Jeff Johnson <jjohnson@kernel.org>
 Cc: linux-wireless@vger.kernel.org,
@@ -93,9 +109,9 @@ Cc: linux-wireless@vger.kernel.org,
 	Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
 	John Crispin <john@phrozen.org>,
 	Sriram R <sriram.ramachandran@oss.qualcomm.com>
-Subject: [PATCH ath-next 06/11] wifi: ath12k: keep the monitor filter when ext_rx_stats is written
-Date: Wed, 23 Dec 2026 13:21:21 +0100
-Message-ID: <76413be433ac2329494a1212c17ecd9c09c97002.1798009677.git.julius@bairaktaris.de>
+Subject: [PATCH ath-next 11/11] wifi: ath11k: show a monitor the frames of the firmware
+Date: Wed, 23 Dec 2026 13:21:26 +0100
+Message-ID: <a51355e891b7f68dea800cf909611d04c9b47706.1798009677.git.julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1798009677.git.julius@bairaktaris.de>
 References: <cover.1798009677.git.julius@bairaktaris.de>
@@ -103,9 +119,9 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261223_042137_924363_2CF73799 
-X-CRM114-Status: GOOD (  10.46  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261223_122140_774669_ADAF03AF 
+X-CRM114-Status: GOOD (  23.45  )
+X-Spam-Score: -0.2 (/)
 X-BeenThere: ath12k@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -124,43 +140,263 @@ X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The extended RX statistics and a monitor interface share the monitor
-destination ring. Writing ext_rx_stats replaces the filter of the ring,
-also while a monitor runs. The monitor then gets neither the frames of
-other networks nor the TLVs with the data.
+A monitor on an access point sees the frames that mac80211 sends, but
+not those the firmware builds and sends by itself, such as beacons. A
+capture taken on the access point has no beacons of its own networks.
 
-Only note the filter in this case. The one of the monitor includes all
-TLVs of the statistics, and ath12k_mac_monitor_stop() sets the noted one.
+The firmware can hand out a copy of such a frame as a TLV of the PPDU
+statistics. Ask for it while a monitor is up and report the frame to
+mac80211 as sent. The frames that mac80211 sends do not come this way,
+so none shows up twice.
 
-Fixes: 2c4c3aff7362 ("wifi: ath12k: add monitor interface support on QCN9274")
+The TLV has neither the rate nor the outcome, so the radiotap header has
+no rate and no failure flag. Control frames and beacons follow the filter
+flags. A monitor with the skip_tx flag gets nothing of this, as for any
+other frame that is sent.
+
+The set of TLVs now depends on both the monitor and the packet log.
+Compute it in one place.
+
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
- drivers/net/wireless/ath/ath12k/debugfs.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ drivers/net/wireless/ath/ath11k/debugfs.c | 24 +++-----
+ drivers/net/wireless/ath/ath11k/dp.h      |  8 +++
+ drivers/net/wireless/ath/ath11k/dp_rx.c   | 70 +++++++++++++++++++++++
+ drivers/net/wireless/ath/ath11k/dp_tx.c   | 16 +++++-
+ drivers/net/wireless/ath/ath11k/dp_tx.h   |  2 +-
+ drivers/net/wireless/ath/ath11k/mac.c     | 13 ++++-
+ 6 files changed, 112 insertions(+), 21 deletions(-)
 
-diff --git a/drivers/net/wireless/ath/ath12k/debugfs.c b/drivers/net/wireless/ath/ath12k/debugfs.c
-index 12791e267d1a8..10b5382d7113b 100644
---- a/drivers/net/wireless/ath/ath12k/debugfs.c
-+++ b/drivers/net/wireless/ath/ath12k/debugfs.c
-@@ -862,6 +862,10 @@ static ssize_t ath12k_write_extd_rx_stats(struct file *file,
- 
- 	ar->debug.rx_filter = tlv_filter.rx_filter;
- 
-+	/* A monitor asks for these TLVs too, and its stop sets rx_filter */
-+	if (ar->monitor_started)
-+		goto out;
-+
- 	for (i = 0; i < ar->ab->hw_params->num_rxdma_per_pdev; i++) {
- 		ring_id = ar->dp.rxdma_mon_dst_ring[i].ring_id;
- 		ret = ath12k_dp_tx_htt_rx_filter_setup(ar->ab, ring_id, ar->dp.mac_id + i,
-@@ -874,6 +878,7 @@ static ssize_t ath12k_write_extd_rx_stats(struct file *file,
+diff --git a/drivers/net/wireless/ath/ath11k/debugfs.c b/drivers/net/wireless/ath/ath11k/debugfs.c
+index 78259c0913d60..d0cab2745f103 100644
+--- a/drivers/net/wireless/ath/ath11k/debugfs.c
++++ b/drivers/net/wireless/ath/ath11k/debugfs.c
+@@ -956,26 +956,16 @@ static ssize_t ath11k_write_pktlog_filter(struct file *file,
  		}
  	}
  
-+out:
- 	ar->debug.extd_rx_stats = !!enable;
- 	ret = count;
- exit:
+-	if (mode == ATH11K_PKTLOG_MODE_LITE) {
+-		ret = ath11k_dp_tx_htt_h2t_ppdu_stats_req(ar,
+-							  HTT_PPDU_STATS_TAG_PKTLOG);
+-		if (ret) {
+-			ath11k_err(ar->ab, "failed to enable pktlog lite: %d\n", ret);
+-			goto out;
+-		}
+-	} else if (mode != ATH11K_PKTLOG_MODE_FULL) {
+-		ret = ath11k_dp_tx_htt_h2t_ppdu_stats_req(ar,
+-							  HTT_PPDU_STATS_TAG_DEFAULT);
+-		if (ret) {
+-			ath11k_err(ar->ab, "failed to send htt ppdu stats req: %d\n",
+-				   ret);
+-			goto out;
+-		}
+-	}
+-
+ 	old_mode = ar->debug.pktlog_mode;
+ 	ar->debug.pktlog_mode = mode;
+ 
++	ret = ath11k_dp_tx_htt_ppdu_stats_update(ar);
++	if (ret) {
++		ath11k_err(ab, "failed to send htt ppdu stats req: %d\n", ret);
++		ar->debug.pktlog_mode = old_mode;
++		goto out;
++	}
++
+ 	ret = ath11k_dp_tx_htt_mon_status_ring_config(ar, true);
+ 	if (ret) {
+ 		ath11k_warn(ab, "failed to set rx filter for monitor status ring\n");
+diff --git a/drivers/net/wireless/ath/ath11k/dp.h b/drivers/net/wireless/ath/ath11k/dp.h
+index aced5ad0f4dd2..b597b20ae0290 100644
+--- a/drivers/net/wireless/ath/ath11k/dp.h
++++ b/drivers/net/wireless/ath/ath11k/dp.h
+@@ -1351,6 +1351,14 @@ struct htt_ppdu_stats_usr_cmpltn_cmn {
+ 
+ #define HTT_PPDU_STATS_NON_QOS_TID	16
+ 
++#define HTT_PPDU_STATS_TX_MGMTCTRL_PAYLOAD_INFO_FRAME_LEN	GENMASK(15, 0)
++
++struct htt_ppdu_stats_tx_mgmtctrl_payload {
++	__le32 info; /* %HTT_PPDU_STATS_TX_MGMTCTRL_PAYLOAD_INFO_ */
++	__le32 reserved[2];
++	u8 frame[];
++} __packed;
++
+ struct htt_ppdu_stats_usr_cmpltn_ack_ba_status {
+ 	u32 ppdu_id;
+ 	u16 sw_peer_id;
+diff --git a/drivers/net/wireless/ath/ath11k/dp_rx.c b/drivers/net/wireless/ath/ath11k/dp_rx.c
+index 4211b6272fadf..745c167e9cd84 100644
+--- a/drivers/net/wireless/ath/ath11k/dp_rx.c
++++ b/drivers/net/wireless/ath/ath11k/dp_rx.c
+@@ -1556,6 +1556,72 @@ struct htt_ppdu_stats_info *ath11k_dp_htt_get_ppdu_desc(struct ath11k *ar,
+ 	return ppdu_info;
+ }
+ 
++static bool ath11k_dp_mon_tx_wanted(struct ath11k *ar, __le16 fc)
++{
++	unsigned int flags = READ_ONCE(ar->filter_flags);
++
++	if (ieee80211_is_ctl(fc))
++		return flags & FIF_CONTROL;
++
++	if (ieee80211_is_beacon(fc) || ieee80211_is_probe_resp(fc))
++		return flags & FIF_BCN_PRBRESP_PROMISC;
++
++	return ieee80211_is_mgmt(fc);
++}
++
++/* Give a monitor a frame that the firmware built and sent by itself. */
++static int ath11k_dp_mon_tx_deliver(struct ath11k_base *ab, u16 tag, u16 len,
++				    const void *ptr, void *data)
++{
++	const struct htt_ppdu_stats_tx_mgmtctrl_payload *payload = ptr;
++	const struct ieee80211_hdr *hdr;
++	struct ieee80211_tx_status status = {};
++	struct ath11k *ar = data;
++	struct sk_buff *skb;
++	u32 frame_len;
++
++	if (tag != HTT_PPDU_STATS_TAG_TX_MGMTCTRL_PAYLOAD)
++		return 0;
++
++	if (len < sizeof(*payload))
++		goto err_len;
++
++	frame_len = le32_get_bits(payload->info,
++				  HTT_PPDU_STATS_TX_MGMTCTRL_PAYLOAD_INFO_FRAME_LEN);
++	hdr = (const struct ieee80211_hdr *)payload->frame;
++	if (frame_len > len - sizeof(*payload) ||
++	    frame_len < sizeof(hdr->frame_control) ||
++	    frame_len < ieee80211_hdrlen(hdr->frame_control))
++		goto err_len;
++
++	if (!ath11k_dp_mon_tx_wanted(ar, hdr->frame_control))
++		return 0;
++
++	skb = dev_alloc_skb(IEEE80211_TX_STATUS_HEADROOM + frame_len);
++	if (!skb)
++		return -ENOMEM;
++
++	skb_reserve(skb, IEEE80211_TX_STATUS_HEADROOM);
++	skb_put_data(skb, payload->frame, frame_len);
++
++	status.skb = skb;
++	status.info = IEEE80211_SKB_CB(skb);
++	status.info->status.rates[0].idx = -1;
++
++	/* The outcome is not known. Without the flag mac80211 would report a
++	 * failure.
++	 */
++	status.info->flags = IEEE80211_TX_STAT_ACK;
++
++	ieee80211_tx_status_ext(ar->hw, &status);
++
++	return 0;
++
++err_len:
++	ath11k_warn(ab, "invalid len %u for the tag 0x%x\n", len, tag);
++	return -EINVAL;
++}
++
+ static int ath11k_htt_pull_ppdu_stats(struct ath11k_base *ab,
+ 				      struct sk_buff *skb)
+ {
+@@ -1581,6 +1647,10 @@ static int ath11k_htt_pull_ppdu_stats(struct ath11k_base *ab,
+ 	if (ath11k_debugfs_is_pktlog_lite_mode_enabled(ar))
+ 		trace_ath11k_htt_ppdu_stats(ar, skb->data, len);
+ 
++	if (test_bit(ATH11K_FLAG_MONITOR_STARTED, &ar->monitor_flags))
++		ath11k_dp_htt_tlv_iter(ab, msg->data, len,
++				       ath11k_dp_mon_tx_deliver, ar);
++
+ 	spin_lock_bh(&ar->data_lock);
+ 	ppdu_info = ath11k_dp_htt_get_ppdu_desc(ar, ppdu_id);
+ 	if (!ppdu_info) {
+diff --git a/drivers/net/wireless/ath/ath11k/dp_tx.c b/drivers/net/wireless/ath/ath11k/dp_tx.c
+index 13e4c117db680..8c43fe9af689c 100644
+--- a/drivers/net/wireless/ath/ath11k/dp_tx.c
++++ b/drivers/net/wireless/ath/ath11k/dp_tx.c
+@@ -1033,7 +1033,7 @@ int ath11k_dp_tx_htt_h2t_ver_req_msg(struct ath11k_base *ab)
+ 	return 0;
+ }
+ 
+-int ath11k_dp_tx_htt_h2t_ppdu_stats_req(struct ath11k *ar, u32 mask)
++static int ath11k_dp_tx_htt_h2t_ppdu_stats_req(struct ath11k *ar, u32 mask)
+ {
+ 	struct ath11k_base *ab = ar->ab;
+ 	struct ath11k_dp *dp = &ab->dp;
+@@ -1068,6 +1068,20 @@ int ath11k_dp_tx_htt_h2t_ppdu_stats_req(struct ath11k *ar, u32 mask)
+ 	return 0;
+ }
+ 
++int ath11k_dp_tx_htt_ppdu_stats_update(struct ath11k *ar)
++{
++	u32 mask = HTT_PPDU_STATS_TAG_DEFAULT;
++
++	lockdep_assert_held(&ar->conf_mutex);
++
++	if (ath11k_debugfs_is_pktlog_lite_mode_enabled(ar))
++		mask = HTT_PPDU_STATS_TAG_PKTLOG;
++	else if (test_bit(ATH11K_FLAG_MONITOR_STARTED, &ar->monitor_flags))
++		mask |= BIT(HTT_PPDU_STATS_TAG_TX_MGMTCTRL_PAYLOAD);
++
++	return ath11k_dp_tx_htt_h2t_ppdu_stats_req(ar, mask);
++}
++
+ int ath11k_dp_tx_htt_rx_filter_setup(struct ath11k_base *ab, u32 ring_id,
+ 				     int mac_id, enum hal_ring_type ring_type,
+ 				     int rx_buf_size,
+diff --git a/drivers/net/wireless/ath/ath11k/dp_tx.h b/drivers/net/wireless/ath/ath11k/dp_tx.h
+index 332f2451da288..16691d6ce3625 100644
+--- a/drivers/net/wireless/ath/ath11k/dp_tx.h
++++ b/drivers/net/wireless/ath/ath11k/dp_tx.h
+@@ -28,7 +28,7 @@ int ath11k_dp_tx_send_reo_cmd(struct ath11k_base *ab, struct dp_rx_tid *rx_tid,
+ 			      void (*func)(struct ath11k_dp *, void *,
+ 					   enum hal_reo_cmd_status));
+ 
+-int ath11k_dp_tx_htt_h2t_ppdu_stats_req(struct ath11k *ar, u32 mask);
++int ath11k_dp_tx_htt_ppdu_stats_update(struct ath11k *ar);
+ int
+ ath11k_dp_tx_htt_h2t_ext_stats_req(struct ath11k *ar, u8 type,
+ 				   struct htt_ext_stats_cfg_params *cfg_params,
+diff --git a/drivers/net/wireless/ath/ath11k/mac.c b/drivers/net/wireless/ath/ath11k/mac.c
+index 22d17114d4c7e..72b4c4686c13e 100644
+--- a/drivers/net/wireless/ath/ath11k/mac.c
++++ b/drivers/net/wireless/ath/ath11k/mac.c
+@@ -1192,6 +1192,11 @@ static int ath11k_mac_monitor_start(struct ath11k *ar,
+ 		return ret;
+ 	}
+ 
++	ret = ath11k_dp_tx_htt_ppdu_stats_update(ar);
++	if (ret)
++		ath11k_warn(ar->ab, "failed to request the frames of the firmware for the monitor: %d\n",
++			    ret);
++
+ 	ath11k_dbg(ar->ab, ATH11K_DBG_MAC, "monitor started\n");
+ 
+ 	return 0;
+@@ -1222,6 +1227,11 @@ static int ath11k_mac_monitor_stop(struct ath11k *ar)
+ 		return ret;
+ 	}
+ 
++	ret = ath11k_dp_tx_htt_ppdu_stats_update(ar);
++	if (ret)
++		ath11k_warn(ar->ab, "failed to stop the frames of the firmware for the monitor: %d\n",
++			    ret);
++
+ 	ath11k_dbg(ar->ab, ATH11K_DBG_MAC, "monitor stopped ret %d\n", ret);
+ 
+ 	return 0;
+@@ -6662,8 +6672,7 @@ static int ath11k_mac_op_start(struct ieee80211_hw *hw)
+ 		goto err;
+ 	}
+ 
+-	ret = ath11k_dp_tx_htt_h2t_ppdu_stats_req(ar,
+-						  HTT_PPDU_STATS_TAG_DEFAULT);
++	ret = ath11k_dp_tx_htt_ppdu_stats_update(ar);
+ 	if (ret) {
+ 		ath11k_err(ab, "failed to req ppdu stats: %d\n", ret);
+ 		goto err;
 -- 
 2.53.0
 
