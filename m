@@ -2,96 +2,96 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AADB8606A33F
-	for <ath12k@archiver.kernel.org>; Wed, 23 Dec 2026 13:27:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACDDD606A689
+	for <ath12k@archiver.kernel.org>; Wed, 23 Dec 2026 13:27:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nbe7XkhU;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=caJDOKKV;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=pyaRoahC
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DLdGxF7d;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=MOJc8s+H;
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=aqzeoo1K
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=da00MkiCZbRNA0uTypoPgI/r0xa6+3wQ0hx4m1IPJE4=; b=nbe7XkhUXTKAZS
-	BgIODfN1abJFMGob8lik63rdBgHjSvMeA/WU9k5dAs0vA0aDpWcZn9E9aaUuWY011o7jHbyRiAzQj
-	70TgZTKXwrF+a2fUw7V5s0ACXv71fPP18wrs2yyJV8190rxTDcjBUIYKXFaQ9FMNd5vwxKKQBABQ9
-	oKvKMe9Q1ZUAYBTRhyoY/kTfe2mxeCblT1BvElHK+Jj5RhTktcZOLN2SAowpIm4Geq7lLCxnDkq3A
-	ComIbdCK6OJmkdFnMv5TdjpoeJqVjc3qeD4d5DB+T/o/wmr5Uprd5l6zYbj8hisjxhHdIHDP8ce5Q
-	ylsiabTUXTYtJURZbZpw==;
+	List-Owner; bh=rIOt6r7K7ylYXUOfdisxkf4xp9iao8a1jJ1kAIBA87E=; b=DLdGxF7djST7ls
+	3Z4VNPqGDsn0mR70GyLaZ+Yw1p2PYAdbSsi6wBY6QIwZoMCjiRr/WmCuxNEZmI3wKm4aTDktX+0T9
+	Hp1gtWjVDFNkMJjcyQ8U261bNrrZJFc9Z3G6ASy6SLHU9UfZHpoxa2dDJpmGYtwgUdp4BFOcAmaNk
+	TJW/gT8j/uK9ySZVYJQbSD7b6kYhm/4panU+wVP0tfK+5zUJy7xUqoCcM+aSyCixc5Fd65eZziwIi
+	w8g+V3nLiDkx0EEiUGW+zPlW7jknHd3YQPGrgAl7bthwBF5ltietVsWjQfuJiXZEDNDve5IFx2T2S
+	YHSlmsVd00GkVWnP1+Rw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgMMv-0000000DU0D-03wr;
-	Wed, 23 Dec 2026 13:27:01 +0000
+	id 1xgMMz-0000000DUDq-3XmX;
+	Wed, 23 Dec 2026 13:27:05 +0000
 Received: from casper.infradead.org ([2001:8b0:10b:1236::1])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgMMq-0000000DToE-1m1d
+	id 1xgMMs-0000000DTuy-2A1u
 	for ath12k@bombadil.infradead.org;
-	Wed, 23 Dec 2026 13:26:56 +0000
+	Wed, 23 Dec 2026 13:27:00 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=casper.20170209; h=Content-Transfer-Encoding:MIME-Version:
 	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
 	Content-Type:Content-ID:Content-Description;
-	bh=da00MkiCZbRNA0uTypoPgI/r0xa6+3wQ0hx4m1IPJE4=; b=caJDOKKVi+3CLtvpVP4a+v3BQB
-	XywUPIBMWd5Rs6GwQOwL9WonJQq+IeHR+auE4zymZirNyjfjN3pDRJOtaYLS9K6cRVy+3+MRQuWDD
-	Q5vtzCSkVdYoRlybTEgJW2Q4RipS5WYZ6h0/e5QCRYu7S4dOdLwrTVkrNYAiU0JNbuFSrqmjDC5t3
-	apLfCjvLxwYaG/cZP2VWhm2D+Q3YT7nXqCxJ3Noejlfkveij9gReiHIxuvvCX6G36weH3UnjRjhII
-	pwEvn4jq9BMeBNMPXfMfkN9uQV3jm2HveteGxHuhokzPo0E6edmfhpxPkIx3TuKUBLXE0Y/Gdcf/7
-	sc1nSp8g==;
-Received: from mail-ej1-x62d.google.com ([2a00:1450:4864:20::62d])
+	bh=rIOt6r7K7ylYXUOfdisxkf4xp9iao8a1jJ1kAIBA87E=; b=MOJc8s+HeXtH1LcKAm5oq59DmQ
+	6CCLSWhlkJBMwb+aFm+PWFK02c1tg4SuK63KbvQjItT7tpUWCLGxctj3j9E/7783nc73uzaBeOME2
+	EyH5XoKZohaFomYYtHyJKlxAXr4Anmn4i2iNKwLyaHhWBlPHUbZ74FRFgb+f8o7xHh6ZeH65IueT9
+	bZxR+5t0VO9npkP9Je1b7+Sqn7xcGKYBGCo4EI3jJ8EhGSQ2xCL4PauRqviUf+8tWQFDKFCjf+lg5
+	OA57Fmu19BZmsikGcDzQmWtbUvZ00/B4Q48EKuwgHYmhQUovwWQis80jO/PPKgDiOIDfaHUMlWybS
+	Vu0h+8Xg==;
+Received: from mail-ej1-x630.google.com ([2a00:1450:4864:20::630])
 	by casper.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgMMn-00000008LXF-0u6a
+	id 1xgMMo-00000008LXx-3Lnd
 	for ath12k@lists.infradead.org;
-	Wed, 23 Dec 2026 13:26:55 +0000
-Received: by mail-ej1-x62d.google.com with SMTP id a640c23a62f3a-c5990c7b0cdso275635566b.3
-        for <ath12k@lists.infradead.org>; Wed, 23 Dec 2026 05:26:53 -0800 (PST)
+	Wed, 23 Dec 2026 13:26:57 +0000
+Received: by mail-ej1-x630.google.com with SMTP id a640c23a62f3a-c50aaad19fbso222602966b.0
+        for <ath12k@lists.infradead.org>; Wed, 23 Dec 2026 05:26:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1798032412; x=1798637212; darn=lists.infradead.org;
+        d=bairaktaris.de; s=google; t=1798032413; x=1798637213; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=da00MkiCZbRNA0uTypoPgI/r0xa6+3wQ0hx4m1IPJE4=;
-        b=pyaRoahCkz7ZjzD0T2P/FvxmVDBdI69iXsDVq8mJKoP41M60V0wxLOt1sSbPWp3csE
-         xKxjpEro/aAHF3YC4POEHdyrAwfn/LHsaQfWctYtB/kHNYk04xJBXZRrl8usFxM6dOWr
-         vi/qtbszsDt/S70nEYydINQHBzoso3rAuPYAVmnxTp9OAoZpvv5hIncyjomxNG9xYugF
-         lWkCyqhUBTlVNIvBFLCGZ1rJ1dWKH8+HZ5S3jDdsrz+y6cJw8eMRZTALZ9DWTctqg6tS
-         CSh1ovoAgqUeSrHdly0D7Vzt0L/kVzWgiAmo5EsaXrVDvkbrCQn6JWSGaBawCiJ7i7Kg
-         EVtw==
+        bh=rIOt6r7K7ylYXUOfdisxkf4xp9iao8a1jJ1kAIBA87E=;
+        b=aqzeoo1KcA5VYCvTr8hCbBi2XfICA3W3aQinorGPltZukSzG7PuaME2bMnh16nQ3Uk
+         7qRPW8GNOHKKd6D2DIOSKCSGOV0sALwO8nIKjTVv1bYe9Szzl8uvDpBG4WYke/ZGG7A+
+         BIYX5sqcLcMREjcB6Y04uz6ilTJx5BE2/U7oEmaUs7p9okIvOGgHm6eZTP15KrmUDCaH
+         811s002v9F/VbTAFEqEfBZYfXOM3s4UVqp4PhyEPnEj8mBr/V61SQAS1m5pZCc+01rcR
+         prMTYJrxL1OaUDmGKVhrIp1AN5SQlgDGB8CU4N3aLh2V7RIHBKTprSFlmCyQA30mUGa2
+         aqfg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798032412; x=1798637212;
+        d=1e100.net; s=20260707; t=1798032413; x=1798637213;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=da00MkiCZbRNA0uTypoPgI/r0xa6+3wQ0hx4m1IPJE4=;
-        b=hqAqyjqSwvKb6UJuKEunvur42u2rmaDu1HnzQiSpqBJxoBOe1kFla2T75TPssjXduD
-         Nevyv7ESRv5EIr33Du7ov9q7EFhen9vPk021C3o5YBuHaebU8rFtL5PCaycZ1p8OW7nr
-         ScAVO30ihWIlTEB+l+ckJyYPtiCYURlm/a4+LbgB2BmNptJjvSJxEU0h9Wv7lMlur04r
-         kYcF4h/AdcYqrhIk+tq79azkKI5sU68LtdpRp56/RKLrlnoKGgmnl3KGjfzYMuhiGmuu
-         lyICl2DWce3JiaiPzPB1DRG5rQ6fOdOQxH8tKw7C6tHiwRN0zv8ORiP9601n916s9O0H
-         Rqxw==
-X-Forwarded-Encrypted: i=1; AL+hErFXkHfxJReOhPUOeF3SlFAX+Zp/19g/QrnJ1VSi9+OhxWtBHbe+T6bODB64XAfhUCFyrZ5JnZM=@lists.infradead.org
-X-Gm-Message-State: AB4q+uGA5ZHFAFBYHh/sYFyhiVIlXZNLZ3DjJhLsNOAsLcN9dHYG4VYM
-	bS7E3Vfvupi3tiZ1doKPmCduyQGSSVRi2UMGql4O/xC7pZwwEEBZLNRrVASmyvmg8A==
-X-Gm-Gg: AZFdTZfPRiszjhhY8VUeg3RrLAFzgR2fZMDMuf3/XynEULIKI1D6OS2KHB4n3M0Et/W
-	/+QfLWzvM/asxtmQvtNJcCUvYQe8/Tq4OwIZczoROKauvZOWUELARl2cPaGL+xt0YUr/RCw1UlV
-	wqJd/U4JVNly5rMv6qPQi/zRa8ALUEEGi+DYpoXdith7C7KsNCJU0+Hg7Aj+VEOJlNpmihCEUXp
-	JHqHVLmjOADUOVZtiUeXZEd8oaF1B07Ed23kQ9wEg7QN5L1JKk0NbQiGEW5h9edkEyxhDS+D0lE
-	nKKN+4taMOEXUMIpeVnTsznfY1oE6+NqmcR2mnVoCoOo4td+70kOKSI6ZQfWl/GG+PgbNXN3q1l
-	ex78c9YGT7Y9tArpieYqWb1IsT14yYoFx28rOvpNRx7dD5px084p8TXYzWd9HDEd6SdvtKtxTh1
-	ehVvfWAvtQLs/6TM6b3sm1gB18k+NvOXtJAJG804rN8J3AvK8+JTZIrzh04FXp3QDhwQFVT70fo
-	MmbKjEXWEhjFAj8VSj4Vjl2fveEGTL0bytDoF/Rr7alc4xMq5rBB8Fm38Bn1Yk34q6JCZ5qVxiu
-	fd/I4vntdPUkTljPbA5/EhOqorPC9fNu/7xw5Um7okq32KCSvLtdthSGqz4vM95QeyRfxu2LsPj
-	2eP9uiIUGLWrynP/lLYw0mhCip0Hub2/MSYIymJ2qQy5msWdgjcPNumY6B3EZafzOWcw1eNGH/+
-	aVjoEOcOqZUPdzCXxp3TNdWW/7bH9+v56aalQ0i1SZGnEmAuJ3HHhOxiPGR9G5Mn86ls78dvBq7
-	w6SXjHpmujt0A1OKbKI+YfDAiZjPvLRG8cDs3GXw9eEJK2CvCQ6ilvZLxBeQR6Z1uyyIZ4hpU3L
-	5s11D0eALMGrP9XbQaW21Hl+5qsI609J+AD5xldjYhkogDsiDqYA8Sk=
-X-Received: by 2002:a17:907:3e1e:b0:c59:90be:18a4 with SMTP id a640c23a62f3a-c59ea5fbdf1mr393572466b.7.1798032411858;
-        Wed, 23 Dec 2026 05:26:51 -0800 (PST)
+        bh=rIOt6r7K7ylYXUOfdisxkf4xp9iao8a1jJ1kAIBA87E=;
+        b=f9oMdjV/z4JCdr/WxZW8wi6x3E3t7NPd6UpS0eWbsRBycoJ9lsRfKWyz21j/BUgkU7
+         uVA1almvF++LgMIN7HdFgqoHB8YUl2D6M/BUBbI0aP1XT11mx3yRdyU/DbcsTn7LCiWu
+         wT7rH8wl5rWLHhu+wCVxY8aTSjWWgKnKday5y7m7bQDuwa0itMoG9UkZh/7E3CY7j1v2
+         H/HHSwMIAwrxK5qdlRX8j+5yX/3yIa29gdkf+AzcQ9hmTZjm9uZ4MJdrZootayZkPdoe
+         SVupT9Av+MynXp+zPqModB9X08CzdXxI/VwxvwqzFEf2mLRU6guIyFIHmQOrGsFbfJbU
+         OKoA==
+X-Forwarded-Encrypted: i=1; AL+hErE9ljqcwYdXoBDR/X4j2P0oqnqfb6Z+ZqTYdxdT8EroAriEcQJxhiB2imPp8iPWsgrlr2eb/xc=@lists.infradead.org
+X-Gm-Message-State: AB4q+uF7tlnaSypRwqDwC31KnzPLlcByai6jpFiIe0l/4wdySwCfAGCw
+	nAna9/DJnenYk7UDCfHeujpWySB1fIXl33fW+wgM4NbhCDjF9nXWF6Tf0iTP8qjNQw==
+X-Gm-Gg: AZFdTZf8FF82LU3U3WXPcYJYqo9ATevZBzDh2f8u7SpLGLD5cFJwiAq4/Cm5KWi6QmE
+	uQDPVpckKGHujEn84JtGwLHaa3hIy6I0gK2dt9juGqAkTbtkItfJv6b2Yg/YtAcEfcXUHaK7utt
+	95lXoLYAyOXC6nRaTAUf9PtFLMmCJTwt95/0aUIejGmwYImlnGtmtHCmOUZpwoDnVbiI+yD7FV+
+	SnpRbpaPKTsZDcxqgYddUDv8gFD3Fjrtor8SenNflCwJsWjHwLiea7ZFvbVyUiVCjwb+wt4Eif7
+	QhRdA7iN73MxeQkvBzmQOaTlKqOEMPBVmcsb2VQC17zYXiD0NiRwaFlZw/rPRjxh48Wg96f41NY
+	AfED96P1ExF0uNwFmDYVC7PXkBCeckxYEw0r0FbJjRJ0o6abtJFGmaIpueNHDMBssrHGxjz30sn
+	Dlv4XqBZAe/qV+LwTSYYQ8uaZrSjwZFdigq8imyXSUupt30wqOkJcmkmEf9wfGDF6hSkrTAsLtl
+	w4h+W7OIYXhNX3yJtRQFvEmSp6tb9lNveSHfVNXwwAjK97MHF+Mcv5SfCvvqh1JShRTKMYaMwwu
+	v5FMqQSxgPJd4Jl8/7yJjinUTqETeutk3EkApX7DV7Xu8P84qfRnz5Xdy7h23UooivakB4vB2ab
+	UQHFuT/jFljr+vxjIR8iZnIBT3rI+K54nRvm+cKR/Ey4ZmnAIRxHUTHxVvW2+Xx8xXb0gIBA1Yb
+	q1IPuMNRWLeCz6Hz4qzx+l4WDbBEVF9zA3LDnCYe/dKZi62qY1GPp2yPJYOXV3H0Jd2gUHIQHDW
+	8JnmDje30OzfaVwNkHfPYaOhOH+SdR46tx/siT1xKNnlY4EaSXHoWteZkZd08RUDmdutYGccH1A
+	Su5b5JZhEdrOlRHSBzgqrvJWO4TQER8x6A==
+X-Received: by 2002:a17:907:d649:b0:c56:883b:26 with SMTP id a640c23a62f3a-c59ea5fda60mr348610866b.7.1798032413030;
+        Wed, 23 Dec 2026 05:26:53 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net ([113.30.223.165])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5c9b6asm334668266b.24.2026.12.23.05.26.50
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5c9b6asm334668266b.24.2026.12.23.05.26.51
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 05:26:50 -0800 (PST)
+        Wed, 23 Dec 2026 05:26:52 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Jeff Johnson <jjohnson@kernel.org>
 Cc: linux-wireless@vger.kernel.org,
@@ -123,9 +123,9 @@ Cc: linux-wireless@vger.kernel.org,
 	Aishwarya R <aishwarya.r@oss.qualcomm.com>,
 	Reshma Immaculate Rajkumar <reshma.rajkumar@oss.qualcomm.com>,
 	Giuseppe Piscitelli <ooonea@gmail.com>
-Subject: [PATCH ath-next v2 12/14] wifi: ath12k: encapsulate a TX frame once when a TCL ring is full
-Date: Wed, 23 Dec 2026 14:26:31 +0100
-Message-ID: <85f03f0cf33f9c1c35debdaf29f64a44ec4aed9d.1798032364.git.julius@bairaktaris.de>
+Subject: [PATCH ath-next v2 13/14] wifi: ath11k: send the queued management frames of a removed interface
+Date: Wed, 23 Dec 2026 14:26:32 +0100
+Message-ID: <8700ccff5f93c28a01543810f4cdf90c7e7e1d94.1798032364.git.julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1798032364.git.julius@bairaktaris.de>
 References: <cover.1798032364.git.julius@bairaktaris.de>
@@ -133,8 +133,9 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261223_132653_262714_26AB638E 
-X-CRM114-Status: GOOD (  11.51  )
+X-CRM114-CacheID: sfid-20261223_132655_339091_2FFF3606 
+X-CRM114-Status: UNSURE (   9.42  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: ath12k@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -149,123 +150,37 @@ Sender: "ath12k" <ath12k-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When a TCL ring is full, ath12k_wifi7_dp_tx() starts over for the next
-ring and encapsulates the same frame a second time: a protected frame in
-raw mode grows by a second MIC, and a native Wi-Fi QoS frame, whose QoS
-control field the first pass removed, is taken for a non-QoS frame and
-loses its TID. The first pass is also counted in tx_dropped, although
-the frame is sent. Only the EAPOL encapsulation is guarded against a
-second pass.
+ath11k_mac_op_remove_interface() leaves the frames of the vif on
+wmi_mgmt_tx_queue, or in the hands of the work, which waits for the
+conf_mutex. The work then finds that the vdev is gone and drops them, such
+as the deauthentication of an AP that is taken down. To find that out it
+reads the arvif, which is freed with the interface.
 
-Nothing of the setup depends on the ring. Do it once, keep the TX
-descriptor and the DMA mappings, and repeat only the ring selection. The
-guard of the EAPOL encapsulation is then not needed.
+mac80211 no longer transmits on the vif at this point. Flush the work
+while the vdev still exists.
 
-Fixes: d889913205cf ("wifi: ath12k: driver for Qualcomm Wi-Fi 7 devices")
+Fixes: d5c65159f289 ("ath11k: driver for Qualcomm IEEE 802.11ax devices")
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
- drivers/net/wireless/ath/ath12k/wifi7/dp_tx.c | 43 ++++++-------------
- 1 file changed, 14 insertions(+), 29 deletions(-)
+ drivers/net/wireless/ath/ath11k/mac.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/net/wireless/ath/ath12k/wifi7/dp_tx.c b/drivers/net/wireless/ath/ath12k/wifi7/dp_tx.c
-index 1d0ea8870adeb..12c8aea075b66 100644
---- a/drivers/net/wireless/ath/ath12k/wifi7/dp_tx.c
-+++ b/drivers/net/wireless/ath/ath12k/wifi7/dp_tx.c
-@@ -128,13 +128,11 @@ int ath12k_wifi7_dp_tx(struct ath12k_pdev_dp *dp_pdev, struct ath12k_link_vif *a
- 	u8 hal_ring_id;
- 	int ret;
- 	u8 ring_selector, ring_map = 0;
--	bool tcl_ring_retry;
- 	bool msdu_ext_desc = false;
- 	bool add_htt_metadata = false;
- 	u32 iova_mask = dp->hw_params->iova_mask;
- 	bool is_diff_encap = false;
- 	bool is_null_frame = false;
--	bool eapol_encap_done = false;
+diff --git a/drivers/net/wireless/ath/ath11k/mac.c b/drivers/net/wireless/ath/ath11k/mac.c
+index 9317ed9278a8c..d714e2a82cea0 100644
+--- a/drivers/net/wireless/ath/ath11k/mac.c
++++ b/drivers/net/wireless/ath/ath11k/mac.c
+@@ -7372,6 +7372,7 @@ static void ath11k_mac_op_remove_interface(struct ieee80211_hw *hw,
  
- 	if (test_bit(ATH12K_FLAG_CRASH_FLUSH, &ab->dev_flags))
- 		return -ESHUTDOWN;
-@@ -157,15 +155,6 @@ int ath12k_wifi7_dp_tx(struct ath12k_pdev_dp *dp_pdev, struct ath12k_link_vif *a
- 	 */
- 	ring_selector = dp->hw_params->hw_ops->get_ring_selector(skb);
+ 	cancel_delayed_work_sync(&arvif->connection_loss_work);
+ 	cancel_work_sync(&arvif->bcn_tx_work);
++	flush_work(&ar->wmi_mgmt_tx_work);
  
--tcl_ring_sel:
--	tcl_ring_retry = false;
--	ti.ring_id = ring_selector % dp->hw_params->max_tx_ring;
--
--	ring_map |= BIT(ti.ring_id);
--	ti.rbm_id = hal->tcl_to_wbm_rbm_map[ti.ring_id].rbm_id;
--
--	tx_ring = &dp->tx_ring[ti.ring_id];
--
- 	tx_desc = ath12k_dp_tx_assign_buffer(dp, pool_id);
- 	if (!tx_desc) {
- 		dp->device_stats.tx_err.txbuf_na[pool_id]++;
-@@ -263,20 +252,11 @@ int ath12k_wifi7_dp_tx(struct ath12k_pdev_dp *dp_pdev, struct ath12k_link_vif *a
- 
- 			if (skb->protocol == cpu_to_be16(ETH_P_PAE) &&
- 			    (skb_cb->flags & ATH12K_SKB_CIPHER_SET)) {
--				if (!eapol_encap_done) {
--					ret = ath12k_wifi7_dp_tx_encap_eapol(skb, &ti,
--									     skb_cb);
--					if (ret)
--						goto fail_remove_tx_buf;
--					hdr = (void *)skb->data;
--					eapol_encap_done = true;
--				} else {
--					ti.flags0 |= u32_encode_bits(1,
--							HAL_TCL_DATA_CMD_INFO2_TO_FW);
--					ti.encap_type = HAL_TCL_ENCAP_TYPE_RAW;
--					ti.encrypt_type =
--						ath12k_dp_tx_get_encrypt_type(skb_cb->cipher);
--				}
-+				ret = ath12k_wifi7_dp_tx_encap_eapol(skb, &ti,
-+								     skb_cb);
-+				if (ret)
-+					goto fail_remove_tx_buf;
-+				hdr = (void *)skb->data;
- 			}
- 			/* Firmware expects msdu ext descriptor for nwifi/raw packets
- 			 * received in ETH mode. Without this, observed tx fail for
-@@ -398,6 +378,14 @@ int ath12k_wifi7_dp_tx(struct ath12k_pdev_dp *dp_pdev, struct ath12k_link_vif *a
- 		tx_desc->skb_ext_desc = skb_ext_desc;
- 	}
- 
-+tcl_ring_sel:
-+	ti.ring_id = ring_selector % dp->hw_params->max_tx_ring;
-+
-+	ring_map |= BIT(ti.ring_id);
-+	ti.rbm_id = hal->tcl_to_wbm_rbm_map[ti.ring_id].rbm_id;
-+
-+	tx_ring = &dp->tx_ring[ti.ring_id];
-+
- 	hal_ring_id = tx_ring->tcl_data_ring.ring_id;
- 	tcl_ring = &hal->srng_list[hal_ring_id];
- 
-@@ -422,8 +410,8 @@ int ath12k_wifi7_dp_tx(struct ath12k_pdev_dp *dp_pdev, struct ath12k_link_vif *a
- 		 */
- 		if (ring_map != (BIT(dp->hw_params->max_tx_ring) - 1) &&
- 		    dp->hw_params->tcl_ring_retry) {
--			tcl_ring_retry = true;
- 			ring_selector++;
-+			goto tcl_ring_sel;
- 		}
- 
- 		goto fail_unmap_dma_ext;
-@@ -475,9 +463,6 @@ int ath12k_wifi7_dp_tx(struct ath12k_pdev_dp *dp_pdev, struct ath12k_link_vif *a
- 	arvif->link_stats.tx_dropped++;
- 	spin_unlock_bh(&arvif->link_stats_lock);
- 
--	if (tcl_ring_retry)
--		goto tcl_ring_sel;
--
- 	return ret;
- }
+ 	mutex_lock(&ar->conf_mutex);
  
 -- 
 2.53.0
