@@ -2,80 +2,80 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8E8A606A69A
-	for <ath12k@archiver.kernel.org>; Wed, 23 Dec 2026 03:01:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 745BB606A696
+	for <ath12k@archiver.kernel.org>; Wed, 23 Dec 2026 03:01:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=J+8xXIQO;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=hM0XF7lk
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XmFvg8kV;
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=anl5mcKG
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=J3yDehpd/NPqI2aNS6S2Dgkh3bWfys2kOOGcwCaecTc=; b=J+8xXIQOuxdH1i
-	5ffHJ5qbYHLnRfHHD210bg4oGp6ouOUjS3p3mHs0FhdOsqguAXebbZA4ZoT6LA06mBlK66X585J1N
-	v3vUXZtJbarRalCB6fMD00TfgwWnCuh11yqkGZroNdITVe4N5DSa3ZmPySHReSGFkZuVBIKPhm9RF
-	Pi9T2O4+1NI7Pt+XaIZABScOiV3h/D+iqqx+wwosYRRfASlBAWUX8qwsJWKlQQzK2/i6w6nnJ6FZ2
-	VidTFPfv4gsIAMBmeK2TuStmO9E685zOYfxwK0yBtsNbPbWp6eb0a6edIA3pmWd4i9tce1gPsNqFc
-	UJgW8xbltmUD4PTH73bg==;
+	List-Owner; bh=5MUE5VsKDv0D64ZEknmmDZqJ/KzGAcCMz+HKiC550K8=; b=XmFvg8kVZqvCB+
+	znZ8YXH5y7n4Nn7fYNdqU8ZUJfmMrHj2VKIg7wZSGWnZteFk1ojQIWL0kLrQ1ZG8zx4BN3Ti+cqK6
+	saUZp4CrW6jgJh/JKygsuAo7tWAwrRuEBQgzQiq0ckHFweQu6Ftoz5U3LVx+suH5SdXzrtSZ3EFoq
+	80ey/RT+84MpKlW3w/3MiPkoORBWoVqdZWJqbe4kvdnjXxdrLMVQatxXoHXmAKcZ6pjXk4cScEe0l
+	j2aesPsRXR0JAFz/YmwNN5LfEj3ju/pr1ZKvzah06+gSRD0ipZgEuJovR3f1s7BuF1MyHm12LR2Qu
+	9oB+NOlccd4prpncxAgg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgCbd-0000000C0kP-1gbE;
-	Wed, 23 Dec 2026 03:01:33 +0000
-Received: from mail-ej1-f44.google.com ([209.85.218.44])
+	id 1xgCbe-0000000C0n1-2etk;
+	Wed, 23 Dec 2026 03:01:34 +0000
+Received: from mail-ej1-x631.google.com ([2a00:1450:4864:20::631])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgCbV-0000000C0QO-3Bsh
+	id 1xgCbX-0000000C0Tj-0GOL
 	for ath12k@lists.infradead.org;
-	Wed, 23 Dec 2026 03:01:31 +0000
-Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c59fa9b695aso63983766b.0
-        for <ath12k@lists.infradead.org>; Tue, 22 Dec 2026 19:01:25 -0800 (PST)
+	Wed, 23 Dec 2026 03:01:33 +0000
+Received: by mail-ej1-x631.google.com with SMTP id a640c23a62f3a-c59a1620ef2so236679666b.1
+        for <ath12k@lists.infradead.org>; Tue, 22 Dec 2026 19:01:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1797994883; x=1798599683; darn=lists.infradead.org;
+        d=bairaktaris.de; s=google; t=1797994885; x=1798599685; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=J3yDehpd/NPqI2aNS6S2Dgkh3bWfys2kOOGcwCaecTc=;
-        b=hM0XF7lkGI1GXkJt+Sy2V1o4xtQwu+MqIG10nvxAbriINB2Y550wbFiH+feS/v5wJv
-         +ng8W8tPSbIeZVBSaw1r55PCLJnHVgQCCqRuX0lmBkodzjkjYZeyeoJEMCav+btxsPJO
-         VzjY4ecTpCKngOHFcnwL+uvWnLkGZPDn6Xaj3snjnvbzxkJU8BFfuldd8SEkMDsnSVdp
-         /Q/5Uj7q+qDxKuczPGcry95VYX15xEBjNfMBx5x0ZcrtqOI0v25amNOuZfpLgiaPLtcU
-         jgwTbR0Ci//yTwzXVVJeWA7FWDJ7NnBEID/rZMZzlTIVjPASARDu/l0NkMduUqlmoBid
-         d+Cw==
+        bh=5MUE5VsKDv0D64ZEknmmDZqJ/KzGAcCMz+HKiC550K8=;
+        b=anl5mcKGh7nowMbDlHftDl0kArd7pZZ9l56FFV+va4C2T2JNBsvHpjZ0DWEEzFKATV
+         ziQU5eCKEjWhe3OqT40Af2MDmJv1s6pZrPRQ2+zwuF/8QbIAkNGCavGYvkD0N7qikRt5
+         uEslu1OwissTnIY5IuGsD3w9K7NJMyqPSQKQo2UfAXGOxdnslyWcYCu8YyXMD3R98QZn
+         fbGY7J2CJHToUlzM0wAQLnZA1j+u25A3mMok+zwDVdFpPw7FpatKKaJBeek6hL2i2dB3
+         sh6bVHQtgBZqYPaTG9l7RyLNuCMus3VHqZq4QfVSSO2yYTLooBZ0TmpzAvlUUoKAUhXu
+         vRqw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797994883; x=1798599683;
+        d=1e100.net; s=20260707; t=1797994885; x=1798599685;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=J3yDehpd/NPqI2aNS6S2Dgkh3bWfys2kOOGcwCaecTc=;
-        b=J7suEJbZXHPPWIjnYt2AKhzgIgmGVa5aaJ4V3a1NXNRmWS+afCU4oUu99J5kdQaSrZ
-         n87afh9wOhEJbTBmX8WWzDFirpnaAxMDtPMp2YJN1C+EOQbC4usgRlIxY/a71cNpUTHh
-         TTkv1m1rsdqEPsNsUqwRm3OAc43QaxHJsCgaXz5xnQBqrYv515DjV0epMg2PnckCjp0R
-         bCW0gqw7h3BA3274GEezZIcwDs6YXxqxDC8HMXkCKuZlCriz4Rcei/Xk89y1TI+RTmkU
-         ZY5e2wUwUEfBtz1JNPfmu1Q27PiqQn+aw/9Azj8YK0j0t1crhmL2/t19UNBkNHs8O2st
-         HZGA==
-X-Forwarded-Encrypted: i=1; AL+hErHkNhJFLhIzw4K80RUo/1T6JSYwd8rjF0NHls2w3FSIPQWfU2/3L93LX1TwF8sBOLwFRzUcxfk=@lists.infradead.org
-X-Gm-Message-State: AB4q+uGfd8mssioVVoByb39sWzutlrOknEPt5WvpXnINIDNcIJ+BWLAJ
-	05hgd8J5o016XaU6Wmyex6ooLd6jANuqvBLm8f87YDjlPa3WiRPgzSv47B0omO0zgg==
-X-Gm-Gg: AZFdTZfh/A9ILhLssAEkMJhUEbe8P77K46ZLseCXHoMbTcYo18Et++Rj3oRidw6OyCN
-	mcjnabraHJOq01Bq8XPF+v2o92x7jMlx8wtMV3lsIFikWw4c/cQaT6yizPhXxxB4aYkZjqSZ6P2
-	gaGGD46/biyaAqNr1pQNeCJZ97Cl6lBEo5eSPGEIBooD9inlSmai9qthIUr+ldjBNoAeC9W8iKP
-	+jPbHfreW1Ps1XXyOZaQOJjFgcHgyPeOA0uD/z1Tu4tGfO426xFtWvoeExMZh4JcuwKHB11m3Le
-	+M8ugdulqkzrgqyl96T6cjycniK5diy6CQx5TXt5Cy7waIiKPM0VasyE1FoLdf/MR0Psl9LBDZR
-	H0IWxcyK0Wt9bXpXTU4XSR1An3w5yUK2giKh9EuDm9WlfbZ38Sp9FHR3S7Img+hUSpm7VMCgMAd
-	Vt/TMZjRhCyHIKeFFdul2zzaQusv3aFsKEZrqZHTq/EOsmzPRQ2z8f7htejc98swaaii0H61IGx
-	kTwSvQzswlD3bAkmQleORcen+YfImKgEMqIRQZ9GC07N8jdugU0E+l7xNHyGoktzubDXmejvhjX
-	r7r3jC74jfbBr0cE1Y2Tc+VWE9dOG+XYVoaF7c9KWrZK8BFt8kvjJ+sODHWTcuVbuC//Ed3fIVw
-	3jdB3BVlCgh6R0OPFZcUypFcvyOYiT0WrrRlTy/rN0463gAn/VxBP1Dt8J1XquYyLIqta7SGRyb
-	jAvmDszQsXfipVCFbUjhC9MHTG0m2mTSWKHcrwVvN0MUsLnDdqQiO4HyEfYiKGpW/rFUwCrqFZU
-	pFwdRMYtwnHltMnnI7w9AgEPrytQTW7yvoT3JAj7yTaUwN8ImuqwkFe7hTfVhTLcQGqygCGw4sW
-	BP5ygNcRTX9vj1+F45iCrWNoVMfUI2N1M8o=
-X-Received: by 2002:a17:907:da8:b0:c29:f5d8:9c82 with SMTP id a640c23a62f3a-c59ea92bb1emr273626866b.49.1797994883362;
-        Tue, 22 Dec 2026 19:01:23 -0800 (PST)
+        bh=5MUE5VsKDv0D64ZEknmmDZqJ/KzGAcCMz+HKiC550K8=;
+        b=1sDE/PgeFwqpKOeU72eKByla82LRUU7mXkAYPNoxl0jillbg+uRgvUISDpQHpofBlQ
+         NmdF9yd4LjqMXcI73pAiR/Ky2640f1zg6tdnty9DE33qQ2kFpOLZPRqfIWjRnZxrdMBD
+         HYRHccpJ5V4EXW1FrR3nX6+df12IoUn/nqOtp7aP7CdD09cLHOez5NLf8yXKqKH8XoeG
+         Hh0DH20XX9h6+xjKVmpvziD3svk7ji+q6ceEuN5LLDqB71QAC3wvHHAcuTznEEcXDS7C
+         dp7aGaxQAUYJSDsPDnRk//mpUf0foUrHHxpxxISUYWA2PNHb79DoUqO0/6M0YohXTMxQ
+         /qBA==
+X-Forwarded-Encrypted: i=1; AL+hErEMInt+A21nMH4gBABLJBVcM5rfke81o2OLHunF98yyc9noI+vpjfZdKC0GRl2wqG+DqdeEzJM=@lists.infradead.org
+X-Gm-Message-State: AB4q+uH/R17yboIaIMIl5KcRp/k4La/RYfARpryYyzW/ucj2RkVfr/T4
+	FcDIDtQCsyccklmWhoDkBzYlcNG2OXcopnqxLyYGI78DWWrJRrN7jX2WqapANeQo/g==
+X-Gm-Gg: AZFdTZdeqr3Ad6SuzTI3ZbJovn1NC9GR/8ET7nC7b/g0k6HW0lc+9Ab0+k3/VlLfgbP
+	wjvR6p9kjUFFdG4GrdMcpkW3s5F+pWi35OiaW9a/j0T+llLWwyxANKW+Iyj15BS8ueoqv47fByQ
+	qm4jRC29KKP1JZCrWjAOC+VdM8eAu5c7jPJYgm4lrptycXixeEzsrYsDN06K8y/bhqkL81iPdp7
+	18Q4VjTKIA6ljsfieCmDkzVXvMos5gcqFgQHYsySkxo6t1k/nYe9Q8oir3l8tilrSY/yn0TrutL
+	+1qfJn1cg6VK3+qTvtbUv0H61u8Hjo/MsHYGSnewiXA7q5J6xyArKoeDOSRoXW0HWb+8mLq8lBO
+	G9JjYzqLLfBGZOSBht/AG8kXCZK8dPsSc1o7Jxnc7NHF0sXJFt3EXyNt8yb2EGUN33ErQ9gUSKb
+	rLtknvsHNcNZMXMXjxx/IXqDYnKrkH1u59x+lh3oGJ/8Wf8fBhocleUErY/5Ej823X3RRR0Praq
+	Cd0WLf6I93ovu1Cw+UDXw91meyTvkJvKX6GNJ3JUoBr8ZBVed2WdLuZSkfDfjsLs0C8PTKG+QgN
+	/uihqRAS2UZOfZdIzEMiEVlKkYBc4POzLgrC5w7wGf2p1bQeXd1qcceFDkrYYF4OrXx82Ph4V+f
+	eUQiSBCjW7oLHVx5Wp5i/EvVWKAjK6NG5HEozmNHLsIMYOW1aYJmQJO9YWkfA6YRShlPi/CYz9I
+	bzv4QoKMEYBEIaueS6WxzOUhlByzSzWmYrgJf3x/0p2gck1ayZ9R+Vcjf1IAlmvTRxYB1uTOrmS
+	vxlHYHFOkqD3Ooj+p3e5TmFctmp8btW0zNbopTrFF1BLOgHcmXDFPFfRD/MgaLoY+E7DWT4Cuju
+	c78EZHzMiZoKwiULYdDv29W2bxJSAH6Egg==
+X-Received: by 2002:a17:907:3f04:b0:c59:dbf5:ea21 with SMTP id a640c23a62f3a-c59ea80f02amr254660766b.36.1797994885354;
+        Tue, 22 Dec 2026 19:01:25 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net ([113.30.223.165])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a663265sm290831166b.84.2026.12.22.19.01.21
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a663265sm290831166b.84.2026.12.22.19.01.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 19:01:22 -0800 (PST)
+        Tue, 22 Dec 2026 19:01:24 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Jeff Johnson <jjohnson@kernel.org>
 Cc: linux-wireless@vger.kernel.org,
@@ -105,9 +105,9 @@ Cc: linux-wireless@vger.kernel.org,
 	Sathishkumar Muruganandam <quic_murugana@quicinc.com>,
 	Sven Eckelmann <sven@narfation.org>,
 	Gaole Zhang <gaole.zhang@oss.qualcomm.com>
-Subject: [PATCH ath-next v5 14/15] wifi: ath11k: copy the peer address for the RX debug message
-Date: Wed, 23 Dec 2026 04:00:48 +0100
-Message-ID: <74cb7204f32799e7882277767653f71c57bc1a5a.1797994596.git.julius@bairaktaris.de>
+Subject: [PATCH ath-next v5 15/15] wifi: ath11k: drop a raw MPDU that comes in several MSDUs
+Date: Wed, 23 Dec 2026 04:00:49 +0100
+Message-ID: <40712f3d78c1469a90e6b5795491df8336d3ae74.1797994596.git.julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1797994596.git.julius@bairaktaris.de>
 References: <cover.1797994596.git.julius@bairaktaris.de>
@@ -115,8 +115,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_190126_473094_E3C90221 
-X-CRM114-Status: GOOD (  11.65  )
+X-CRM114-CacheID: sfid-20261222_190127_155898_B1115AD0 
+X-CRM114-Status: GOOD (  13.50  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: ath12k@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -136,55 +136,154 @@ X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-ath11k_dp_rx_deliver_msdu() prints peer->addr after it has dropped
-base_lock. A peer unmap event frees the peer under that lock, and the debug
-message then reads freed memory.
+With raw decap, ath11k_dp_rx_h_undecap_raw() expects the whole MPDU in one
+MSDU. For any other it warns once and returns, but its callers go on and
+hand the MSDU to mac80211 with its FCS and crypto trailer, or without an
+802.11 header.
 
-Copy the address while the lock is held, in builds that can print it.
+Report the failure and drop the frame.
 
-Fixes: 2167fa606c0f ("ath11k: Add support for RX decapsulation offload")
+Fixes: d5c65159f289 ("ath11k: driver for Qualcomm IEEE 802.11ax devices")
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
- drivers/net/wireless/ath/ath11k/dp_rx.c | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ drivers/net/wireless/ath/ath11k/dp_rx.c | 58 +++++++++++++++----------
+ 1 file changed, 34 insertions(+), 24 deletions(-)
 
 diff --git a/drivers/net/wireless/ath/ath11k/dp_rx.c b/drivers/net/wireless/ath/ath11k/dp_rx.c
-index 0dd7fa0d11cf4..c0f83ca786492 100644
+index c0f83ca786492..9bb86a1a368b4 100644
 --- a/drivers/net/wireless/ath/ath11k/dp_rx.c
 +++ b/drivers/net/wireless/ath/ath11k/dp_rx.c
-@@ -2571,6 +2571,8 @@ static void ath11k_dp_rx_deliver_msdu(struct ath11k *ar, struct napi_struct *nap
- 	struct ieee80211_sta *pubsta = NULL;
- 	struct ath11k_peer *peer;
+@@ -2093,26 +2093,26 @@ static void ath11k_dp_rx_h_undecap_nwifi(struct ath11k *ar,
+ 	ether_addr_copy(ieee80211_get_SA(hdr), sa);
+ }
+ 
+-static void ath11k_dp_rx_h_undecap_raw(struct ath11k *ar, struct sk_buff *msdu,
+-				       enum hal_encrypt_type enctype,
+-				       struct ieee80211_rx_status *status,
+-				       bool decrypted)
++static int ath11k_dp_rx_h_undecap_raw(struct ath11k *ar, struct sk_buff *msdu,
++				      enum hal_encrypt_type enctype,
++				      struct ieee80211_rx_status *status,
++				      bool decrypted)
+ {
  	struct ath11k_skb_rxcb *rxcb = ATH11K_SKB_RXCB(msdu);
-+	u8 peer_addr[ETH_ALEN];
-+	const u8 *addr = NULL;
- 	u8 decap = DP_RX_DECAP_TYPE_RAW;
- 	bool is_mcbc = rxcb->is_mcbc;
- 	bool is_eapol = rxcb->is_eapol;
-@@ -2589,15 +2591,21 @@ static void ath11k_dp_rx_deliver_msdu(struct ath11k *ar, struct napi_struct *nap
+ 	struct ieee80211_hdr *hdr;
+ 	size_t hdr_len;
+ 	size_t crypto_len;
  
- 	spin_lock_bh(&ar->ab->base_lock);
- 	peer = ath11k_dp_rx_h_find_peer(ar->ab, msdu);
--	if (peer && peer->sta)
-+	if (peer) {
- 		pubsta = peer->sta;
-+		/* the peer may be freed once base_lock is dropped */
-+		if (IS_ENABLED(CONFIG_ATH11K_DEBUG)) {
-+			memcpy(peer_addr, peer->addr, ETH_ALEN);
-+			addr = peer_addr;
-+		}
+-	if (!rxcb->is_first_msdu ||
+-	    !(rxcb->is_first_msdu && rxcb->is_last_msdu)) {
+-		WARN_ON_ONCE(1);
+-		return;
+-	}
++	/* A raw MPDU is expected in one MSDU; there is no 802.11 header or
++	 * FCS to strip in a part of one.
++	 */
++	if (WARN_ON_ONCE(!(rxcb->is_first_msdu && rxcb->is_last_msdu)))
++		return -EINVAL;
+ 
+ 	skb_trim(msdu, msdu->len - FCS_LEN);
+ 
+ 	if (!decrypted)
+-		return;
++		return 0;
+ 
+ 	hdr = (void *)msdu->data;
+ 
+@@ -2150,6 +2150,8 @@ static void ath11k_dp_rx_h_undecap_raw(struct ath11k *ar, struct sk_buff *msdu,
+ 			(void *)msdu->data, hdr_len);
+ 		skb_pull(msdu, crypto_len);
+ 	}
++
++	return 0;
+ }
+ 
+ static void *ath11k_dp_rx_h_find_rfc1042(struct ath11k *ar,
+@@ -2227,11 +2229,11 @@ static void ath11k_dp_rx_h_undecap_eth(struct ath11k *ar,
+ 	ether_addr_copy(ieee80211_get_SA(hdr), sa);
+ }
+ 
+-static void ath11k_dp_rx_h_undecap(struct ath11k *ar, struct sk_buff *msdu,
+-				   struct hal_rx_desc *rx_desc,
+-				   enum hal_encrypt_type enctype,
+-				   struct ieee80211_rx_status *status,
+-				   bool decrypted)
++static int ath11k_dp_rx_h_undecap(struct ath11k *ar, struct sk_buff *msdu,
++				  struct hal_rx_desc *rx_desc,
++				  enum hal_encrypt_type enctype,
++				  struct ieee80211_rx_status *status,
++				  bool decrypted)
+ {
+ 	u8 *first_hdr;
+ 	u8 decap;
+@@ -2246,9 +2248,8 @@ static void ath11k_dp_rx_h_undecap(struct ath11k *ar, struct sk_buff *msdu,
+ 					     enctype, status);
+ 		break;
+ 	case DP_RX_DECAP_TYPE_RAW:
+-		ath11k_dp_rx_h_undecap_raw(ar, msdu, enctype, status,
+-					   decrypted);
+-		break;
++		return ath11k_dp_rx_h_undecap_raw(ar, msdu, enctype, status,
++						  decrypted);
+ 	case DP_RX_DECAP_TYPE_ETHERNET2_DIX:
+ 		ehdr = (struct ethhdr *)msdu->data;
+ 
+@@ -2272,6 +2273,8 @@ static void ath11k_dp_rx_h_undecap(struct ath11k *ar, struct sk_buff *msdu,
+ 		/* TODO: Handle undecap for these formats */
+ 		break;
+ 	}
++
++	return 0;
+ }
+ 
+ static struct ath11k_peer *
+@@ -2357,6 +2360,7 @@ static int ath11k_dp_rx_h_mpdu(struct ath11k *ar,
+ 	u8 peer_addr[ETH_ALEN] __aligned(2);
+ 	u32 err_bitmap;
+ 	u8 decap;
++	int ret;
+ 
+ 	/* PN for multicast packets will be checked in mac80211 */
+ 	rxcb = ATH11K_SKB_RXCB(msdu);
+@@ -2426,8 +2430,10 @@ static int ath11k_dp_rx_h_mpdu(struct ath11k *ar,
+ 	}
+ 
+ 	ath11k_dp_rx_h_csum_offload(ar, msdu);
+-	ath11k_dp_rx_h_undecap(ar, msdu, rx_desc,
+-			       enctype, rx_status, is_decrypted);
++	ret = ath11k_dp_rx_h_undecap(ar, msdu, rx_desc,
++				     enctype, rx_status, is_decrypted);
++	if (ret)
++		return ret;
+ 
+ 	if (!is_decrypted || fill_crypto_hdr)
+ 		return 0;
+@@ -3442,8 +3448,11 @@ static int ath11k_dp_rx_h_verify_tkip_mic(struct ath11k *ar, struct ath11k_peer
+ 	}
+ 
+ 	ath11k_dp_rx_h_ppdu(ar, rx_desc, rxs);
+-	ath11k_dp_rx_h_undecap(ar, msdu, rx_desc,
+-			       HAL_ENCRYPT_TYPE_TKIP_MIC, rxs, true);
++	if (ath11k_dp_rx_h_undecap(ar, msdu, rx_desc,
++				   HAL_ENCRYPT_TYPE_TKIP_MIC, rxs, true)) {
++		dev_kfree_skb_any(msdu);
++		return -EINVAL;
 +	}
- 	spin_unlock_bh(&ar->ab->base_lock);
+ 	ieee80211_rx(ar->hw, msdu);
+ 	return -EINVAL;
+ }
+@@ -4223,8 +4232,9 @@ static bool ath11k_dp_rx_h_tkip_mic_err(struct ath11k *ar, struct sk_buff *msdu,
+ 	status->flag |= (RX_FLAG_MMIC_STRIPPED | RX_FLAG_MMIC_ERROR |
+ 			 RX_FLAG_DECRYPTED);
  
- 	ath11k_dbg(ar->ab, ATH11K_DBG_DATA,
- 		   "rx skb %p len %u peer %pM %d %s sn %u %s%s%s%s%s%s%s %srate_idx %u vht_nss %u freq %u band %u flag 0x%x fcs-err %i mic-err %i amsdu-more %i\n",
- 		   msdu,
- 		   msdu->len,
--		   peer ? peer->addr : NULL,
-+		   addr,
- 		   rxcb->tid,
- 		   is_mcbc ? "mcast" : "ucast",
- 		   rxcb->seq_no,
+-	ath11k_dp_rx_h_undecap(ar, msdu, desc,
+-			       HAL_ENCRYPT_TYPE_TKIP_MIC, status, false);
++	if (ath11k_dp_rx_h_undecap(ar, msdu, desc,
++				   HAL_ENCRYPT_TYPE_TKIP_MIC, status, false))
++		return true;
+ 
+ 	return false;
+ }
 -- 
 2.53.0
 
