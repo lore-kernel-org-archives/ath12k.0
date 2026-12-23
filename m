@@ -2,80 +2,81 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBB8F606A31A
-	for <ath12k@archiver.kernel.org>; Wed, 23 Dec 2026 03:07:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95BA8606A31A
+	for <ath12k@archiver.kernel.org>; Wed, 23 Dec 2026 03:09:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZGM4bQqm;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=JAFW0vEV
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IFSI4Is0;
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=NdsJg+wS
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=JZ0wt3xYWT/WBKP1oQxQ/VBjdbsIk2c5/wao1QaKCXw=; b=ZGM4bQqms9+WWT
-	zkK7VkIa/thoRwBBbZDHn7wROjH5kkbyfdaHOZDUpu93exjpyb1E/IfeEt/pNl+nP0tarExZkM4iV
-	qoyPifcXT4mMyG7BKr7jl6FJPabfKKeR97NQkcHLGOzElfh43t657Lp0iz5Xzfg4AOhjrxKzn8g1S
-	xXSvTJErMEb3E6PlsrH3vrvu5Iw392GuIsSHZGRjoodLs5lTT0T/c4GGKRHlEVhVISfd+MiYxJLsN
-	BNlKLpyOVCR+eXSXYYfZkThzXIgwGqgDg1HHaWC5DBv8WZdevyGAQPFiOkoxOPkwN04unN7juntiI
-	18ecqF2HcE4sLSFYDvVQ==;
+	List-Owner; bh=KMHJjpy193zsgHMS9rUk8QZq1G6UJYjuxBsKwuGgg4g=; b=IFSI4Is0ytnGle
+	Rxxy510e4Mo5oIqPtoZTSCk1XHcP7RqNCL9OK/fW0O8Asu0CFs3swPTAreMj4lN65VCJFsPt3S0wB
+	iuE9OtAz71pP2rvADT2huJ5h2NH1KrUbNnI/VKLLE1a8nocsMbJlns7QjQgDVxm3o3GQGO44sFtrH
+	BLByRyzFiJut3PErw2KobwGQHcGhmvQzO4ND6dFYSbtU9rTvLspUoinOhG+82es/cV8yn3SMWqQEe
+	uF1Lt0btvm/yrqhkil3i5m1e9bcBS1U7W9jo4Gw6rGfnREb6S+8IxJqfwyK/kcQ5kEgvuWOEGNx3f
+	92xSi3mnggOqmV7fzivA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgChj-0000000C2kT-2S3q;
-	Wed, 23 Dec 2026 03:07:51 +0000
-Received: from mail-ej1-x633.google.com ([2a00:1450:4864:20::633])
+	id 1xgCjX-0000000C37K-1MYk;
+	Wed, 23 Dec 2026 03:09:43 +0000
+Received: from mail-lj1-x232.google.com ([2a00:1450:4864:20::232])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgCha-0000000C2en-0x2h
+	id 1xgCjT-0000000C36q-1mx6
 	for ath12k@lists.infradead.org;
-	Wed, 23 Dec 2026 03:07:49 +0000
-Received: by mail-ej1-x633.google.com with SMTP id a640c23a62f3a-c5552e47aa3so197634666b.3
-        for <ath12k@lists.infradead.org>; Tue, 22 Dec 2026 19:07:41 -0800 (PST)
+	Wed, 23 Dec 2026 03:09:41 +0000
+Received: by mail-lj1-x232.google.com with SMTP id 38308e7fff4ca-3c3506ec257so4998191fa.2
+        for <ath12k@lists.infradead.org>; Tue, 22 Dec 2026 19:09:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1797995260; x=1798600060; darn=lists.infradead.org;
+        d=bairaktaris.de; s=google; t=1797995377; x=1798600177; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=JZ0wt3xYWT/WBKP1oQxQ/VBjdbsIk2c5/wao1QaKCXw=;
-        b=JAFW0vEVtDKJd0kdmWEfqqcTB0QMacapB/72Yh0KgUuA7v5TzGhj3EepHgsauGbofG
-         oUUkXxJurzUS+9Sxx3PK727ny08zcYR9mZIbjyMJMzLQCblRG1tZNatwMEeWKcKNOfmN
-         e3Paaw/96HLogJmLSztsFtSFZndvIpcqgRixRwNXRpHX9Ir1TpBmil2i0zrzk6liIQr7
-         Xve9OlRvonRSnYxgF2jAC0TWubYPGdfVz+mzbJtvKBTh+BBitJmWz22DNz3KcbdPs4KZ
-         A509/EvBd3PCjmzRnMYF4ouidDoSNCtEQClSdywIPPCYEhd9a8dy0W3Q0DchyWoodUfZ
-         zERQ==
+        bh=KMHJjpy193zsgHMS9rUk8QZq1G6UJYjuxBsKwuGgg4g=;
+        b=NdsJg+wSS563nMJcKB95DFYPmQhTvT+wQZIZT86+EQ46/Rz6aksMYyR5w8W8SsdBB/
+         ZzyDUsJNVu+UwsS8k0IQ6SUmQDFBljOVCq7t0hxA3KxWqBMbRfZC6t0y4zIgNR56gaHP
+         o+gR42sf/s5lMI1m5+F0RNjTxlcQ/M4471f5JvekjwQAIdg7FBYWZiccm6m+1UXGSLjb
+         kceMQEQFY6iFlD50p/2MZwGBI3UBC4T2npeB6ylaUYy7XpoPnMtdAPWtk717qoevDYLj
+         Ib4+TFNmJOjoJDSb+BajUFKVxowcZyNs9FkRVJjDLs6rQtBJ3OcUNJNuOu6FNELjmiLS
+         3Rkg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797995260; x=1798600060;
+        d=1e100.net; s=20260707; t=1797995377; x=1798600177;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JZ0wt3xYWT/WBKP1oQxQ/VBjdbsIk2c5/wao1QaKCXw=;
-        b=yPRq5HxHktAxfmttdshou6sqVSe+MCaCIgx94pukmIniGSbtaVc23nyIcMgG09aR+A
-         rjsWdQYYqB1Noo5M1FDaiECiH0I8CNX83OhO0WcqEXPNcCoj/3qecdsVrtgik8EH/myn
-         8HKoNPjDPgkl7H+LomFJwoRFGkOKzvJCKcnu24jknrrgeaH/GbEFRwNwlq9y4V5SRJqT
-         q+FlXWXY4oUlRpIpnpNq/9YJCIDuNm0/p/W6C4Q9G+r5Lb4Curzh49hXDCv1un9r3CZ0
-         5vC81EaLloj9qPXD2bBUh4w7PW6ilZyYWOecslQLYg8/GDTQATpdHXQ18FzVcZhRCC4t
-         zrVA==
-X-Forwarded-Encrypted: i=1; AL+hErGOoRWXGaNg6aIxQRJD4gWsKfosh6MfcfpUOuCVaprP3dxN3r+8vrJVT5M7kZdvxjHRqPXq1Qo=@lists.infradead.org
-X-Gm-Message-State: AB4q+uEB8MN9YIOvdhUklI5sWzEeRJCSKzbt4ryvQWr66OC/qK0Ys/KT
-	vvRy/FbqnUfoNcGlXpZ4EKZ3wjJslbg74YqHe8UClxzQ4Zc1QO5Du5H4IaB5muujOg==
-X-Gm-Gg: AZFdTZeWzVs26iu+1D4dveZ+on+DVsHbjQK5/u/VaT0bPcclSQdUNKNIOEHukWyOhEx
-	zsz8yP+aTXaRg7PyXYTzVqNPQCFhetcpcD8VOoeApSpHak/n1G1oeCzKE0VeKlyMQUTvQm+Lrab
-	O31QN5OYjN5Z+eQf7Ek/4Em4X5RyF1lqgV++DD+Cvw36dhH7fc4x+QUnHtTN2PW6sIr4LXA1xde
-	XI1BusgNJzDdz3gXiIEjZuMp7gUbl+/mIbYRqUo1+X/8Wm6ztDYjYGOnM7ojg9XwIfe4iK5MqxO
-	/L/c8AvdiGnm/8JpI34HiCNiuf1Y5VA7/RMrinE600KlQfgIqmJ43H3pYE1N7J4r+mMoE7VzMwg
-	r7iho2s8juB35JOelYZ+w/XWfoHX4+LjZymWFT8/YAzQlZbBGRfcMtiiGI5Yq2d3atER9YX/drp
-	2tTn4cq4pGXRWE0Ajp8TzOM+DLtMzuPWO+BPnf2CLgRYp8LaHfOrzpW8lxjg+sfOnFipPPvKY6u
-	9Eez5iueXa4SUKQ2ncieeW2PYB+gk/r+6xdH5Jlu8U/9vkcWRw9B+AH92k+vdy3BO1S4ytPspIE
-	AHXfHTBwzgYxbazBa9YQNquJfIm9m5WrgIsxKlIkgAk4n0yAAB5BglBXArlPYO0AZUZ09XDQaDb
-	AIA6Gbrs62GmcMqsZS+jnY6LNp/y41hNvFe75ktaziyHnuUxDyATa13DGnC+1PkHFx9W2J87p0Z
-	lAnVFKwjzADE6Ll5rd74h9xugKLIOnC36mHF1B+TlN2fQ6dbirfom1gcjA2K3YPRo2qU83nTyDh
-	5Hoi+FFW2P5QhTEzpTV9LgXDyvsNYfqoBQUVpUIAf5Y7Td6nYTH67tteDvFl9h74Dx5DULE2xCX
-	VJXkAqhF8dWY9Fy4zGMHGlSdbP4IxbiWpQ==
-X-Received: by 2002:a17:907:a089:b0:c52:50e2:2028 with SMTP id a640c23a62f3a-c59ea946bb6mr282704866b.44.1797994877155;
-        Tue, 22 Dec 2026 19:01:17 -0800 (PST)
+        bh=KMHJjpy193zsgHMS9rUk8QZq1G6UJYjuxBsKwuGgg4g=;
+        b=gv/e5vX+OrjHFxbhwNFPkEvw7QHjVEE7mk4wmbY+x0mZWcGINCKaf0JGbhOAgtKQ6p
+         iA6ebXKI2WEvBM4KfKrJ66leAVBSwEv+QA8NRSvfamktDvibC1j0XycVBfJ0DvNyu5H6
+         Ib+lb8zmjpdLRS9AJ6tzdF805eB8cKJ41zk54xXUhGye+iTda03O52YAhklipXShf6s+
+         MqVVI4mFxqVfXncpcHOKYW26prNAi24KauMsRsfg8P7h2h+c1lkEy1vXNxdMpW+0SY7F
+         arDhIaCP72QFOjC3zbvHx/8YJYy2QCB/qBefAverHdaQjvRqMtxo8giyqRImlAJOZXVy
+         v1vQ==
+X-Forwarded-Encrypted: i=1; AL+hErEf7TMUUOqlJQAGdVq6hMDAkfCXAYeQkYTJrzE4vxgPeJIUwKcIURHlWvFkhUg+9rvIMsk3i+c=@lists.infradead.org
+X-Gm-Message-State: AB4q+uEEf//0PEi2VThZbeAtfC4saiJsiaSF7X0DKhfGXAr3TTE5YTrF
+	EHnAgoed+4RBjK09TEdFAi8agy41Yw0vDUoAvNyEGop6tflemAPmvBp0Z9QlF+5RW8AM1SPIoYI
+	aggc7xbNe
+X-Gm-Gg: AZFdTZduHUF6N0Wpl3GpVZNfz6QQtq5+n7jT20SHbQ8SDg4BlEnGyNVyAB6e/WnEB7d
+	RfRKtv4D62xM5N03SSwtB+VSlbMZP5m2s9XofDJsyqQsDuuS+wv7NctHjUs+gX9aUkQWaeWIDAS
+	j5MpeOXCS1bx/Q6obsTJBzm982PRWRFLeeawexm76d/mQeoiAjjJYgrwibDOoPTrpT3SmfjY9k0
+	7dkNF5L/srmU1RhqLnSWL/3MugzWR5SzcSxaqQLigD4h5RLMqbw22xGs17h9pfF+LBMoYzABF5b
+	dKlTzzN5fwp0Ci8xa7SQGj6gpm/jiT0WRVBobCYLFUlncu49ivDZo7m+hpx83JLVO9My+6TMqNs
+	0vlvT2yyxr9FdyWvABbNtYCkIDhbjJxa/GX0j7FCvvd0A42yhnaSXV0SWfLSqNKhB6pCY2RMzIA
+	h8fsKturoVY9QKgxCKX5vPbShTjGBiX3ycC/dWNBOXus27GglZr5HM0f3qx82VixkN6IxgE208t
+	SO1OQSEIfQ1fifE6BFuLSPDTmJz/OYbRrk/hpMCYf2niS1CSxLjRfgqShTsEQSo4QrPiKPkHfQo
+	bbIy9vnEvdCdnWgh+6UQAg3PtZS+0jJVBayIM3EaaEvkAmdSQAnhDbeBLlC5zos2IVimBb5chVE
+	c+Jju/2ZwEzAy8PrdLFV4C3WUADIuBwiW1PCOXahfjVbjVxz6yL9ci5iqfxoMvCdXK7opHXFNFj
+	8U0UHpR9lMG6wl51ozbqJ1b5fUZ0ZBTW0kA8RV24fdAP9zgLQzr5WPwArR+kSSZ5/8t6xtgk0pX
+	qdLCrf+VLTIe6TubbgMgRYixw8qNWQsmdVWxB9PMfugjNBV3K3JSAUvaRRoArZW11ycoHZ3Rc5d
+	DqvfMuOhaTF61aVbKs4rA04W1/DTn1LI27By3OXCktTDRKa87EmYbWw=
+X-Received: by 2002:a17:907:3da3:b0:c52:750d:881c with SMTP id a640c23a62f3a-c59ea945d0dmr260371566b.42.1797994881362;
+        Tue, 22 Dec 2026 19:01:21 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net ([113.30.223.165])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a663265sm290831166b.84.2026.12.22.19.01.15
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a663265sm290831166b.84.2026.12.22.19.01.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 19:01:16 -0800 (PST)
+        Tue, 22 Dec 2026 19:01:20 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Jeff Johnson <jjohnson@kernel.org>
 Cc: linux-wireless@vger.kernel.org,
@@ -105,9 +106,9 @@ Cc: linux-wireless@vger.kernel.org,
 	Sathishkumar Muruganandam <quic_murugana@quicinc.com>,
 	Sven Eckelmann <sven@narfation.org>,
 	Gaole Zhang <gaole.zhang@oss.qualcomm.com>
-Subject: [PATCH ath-next v5 11/15] wifi: ath11k: free the rest of an MSDU whose length ends early
-Date: Wed, 23 Dec 2026 04:00:45 +0100
-Message-ID: <415521edae1cc18bb0a938996fab670d8a1858ba.1797994596.git.julius@bairaktaris.de>
+Subject: [PATCH ath-next v5 13/15] wifi: ath11k: check the RX error codes before counting them
+Date: Wed, 23 Dec 2026 04:00:47 +0100
+Message-ID: <22c1a2b966d24ad2ed896b75aafd09162b568802.1797994596.git.julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1797994596.git.julius@bairaktaris.de>
 References: <cover.1797994596.git.julius@bairaktaris.de>
@@ -115,8 +116,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_190742_304409_36D1B76C 
-X-CRM114-Status: GOOD (  17.58  )
+X-CRM114-CacheID: sfid-20261222_190940_559425_3DD095E7 
+X-CRM114-Status: GOOD (  11.49  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: ath12k@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -136,106 +137,68 @@ X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-ath11k_dp_rx_msdu_coalesce() takes the next buffer off the list before it
-tests the remaining length. When the length is used up but the continuation
-bit is still set, it takes one more buffer and leaks it, and the buffers
-behind that one are handled as MSDUs of their own. The early return for an
-MSDU that fits the first buffer leaves the buffers behind it on the list
-too.
+The error codes in the REO and RXDMA descriptors are 5-bit fields, but
+soc_stats.reo_error[] has 15 entries and soc_stats.rxdma_error[] 14. A code
+above the last one the driver knows increments a counter behind the array.
 
-Test the length first. When length and continuation bit disagree, free the
-buffers up to the last one of the MSDU and drop it, as the
-pskb_expand_head() failure path does.
+Count only the codes the arrays have room for. What happens to the frame
+does not change.
 
 Fixes: d5c65159f289 ("ath11k: driver for Qualcomm IEEE 802.11ax devices")
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
- drivers/net/wireless/ath/ath11k/dp_rx.c | 40 ++++++++++++++++---------
- 1 file changed, 26 insertions(+), 14 deletions(-)
+ drivers/net/wireless/ath/ath11k/dp_rx.c  | 9 ++++++---
+ drivers/net/wireless/ath/ath11k/hal_rx.c | 3 ++-
+ 2 files changed, 8 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/net/wireless/ath/ath11k/dp_rx.c b/drivers/net/wireless/ath/ath11k/dp_rx.c
-index 7036e37c1090a..7188aad8d958b 100644
+index 426ba22c6de93..0dd7fa0d11cf4 100644
 --- a/drivers/net/wireless/ath/ath11k/dp_rx.c
 +++ b/drivers/net/wireless/ath/ath11k/dp_rx.c
-@@ -1755,6 +1755,19 @@ void ath11k_dp_htt_htc_t2h_msg_handler(struct ath11k_base *ab,
- 	dev_kfree_skb_any(skb);
- }
+@@ -4155,7 +4155,8 @@ static bool ath11k_dp_rx_h_reo_err(struct ath11k *ar, struct sk_buff *msdu,
+ 	struct ath11k_skb_rxcb *rxcb = ATH11K_SKB_RXCB(msdu);
+ 	bool drop = false;
  
-+static void ath11k_dp_rx_free_msdu_bufs(struct sk_buff_head *msdu_list)
-+{
-+	struct sk_buff *skb;
-+
-+	while ((skb = __skb_dequeue(msdu_list)) != NULL) {
-+		bool is_continuation = ATH11K_SKB_RXCB(skb)->is_continuation;
-+
-+		dev_kfree_skb_any(skb);
-+		if (!is_continuation)
-+			break;
-+	}
-+}
-+
- static int ath11k_dp_rx_msdu_coalesce(struct ath11k *ar,
- 				      struct sk_buff_head *msdu_list,
- 				      struct sk_buff *first, struct sk_buff *last,
-@@ -1766,7 +1779,7 @@ static int ath11k_dp_rx_msdu_coalesce(struct ath11k *ar,
- 	int buf_first_hdr_len, buf_first_len;
- 	struct hal_rx_desc *ldesc;
- 	int space_extra, rem_len, buf_len;
--	bool is_continuation;
-+	bool is_continuation = true;
- 	u32 hal_rx_desc_sz = ar->ab->hw_params.hal_desc_sz;
+-	ar->ab->soc_stats.reo_error[rxcb->err_code]++;
++	if (likely(rxcb->err_code < HAL_REO_DEST_RING_ERROR_CODE_MAX))
++		ar->ab->soc_stats.reo_error[rxcb->err_code]++;
  
- 	/* As the msdu is spread across multiple rx buffers,
-@@ -1777,9 +1790,8 @@ static int ath11k_dp_rx_msdu_coalesce(struct ath11k *ar,
- 	buf_first_len = DP_RX_BUFFER_SIZE - buf_first_hdr_len;
+ 	switch (rxcb->err_code) {
+ 	case HAL_REO_DEST_RING_ERROR_CODE_DESC_ADDR_ZERO:
+@@ -4226,7 +4227,8 @@ static bool ath11k_dp_rx_h_rxdma_err(struct ath11k *ar,  struct sk_buff *msdu,
+ 	struct ath11k_skb_rxcb *rxcb = ATH11K_SKB_RXCB(msdu);
+ 	bool drop;
  
- 	if (WARN_ON_ONCE(msdu_len <= buf_first_len)) {
--		skb_put(first, buf_first_hdr_len + msdu_len);
--		skb_pull(first, buf_first_hdr_len);
--		return 0;
-+		ath11k_dp_rx_free_msdu_bufs(msdu_list);
-+		return -EINVAL;
- 	}
+-	ar->ab->soc_stats.rxdma_error[rxcb->err_code]++;
++	if (likely(rxcb->err_code < HAL_REO_ENTR_RING_RXDMA_ECODE_MAX))
++		ar->ab->soc_stats.rxdma_error[rxcb->err_code]++;
  
- 	ldesc = (struct hal_rx_desc *)last->data;
-@@ -1801,20 +1813,12 @@ static int ath11k_dp_rx_msdu_coalesce(struct ath11k *ar,
- 	space_extra = msdu_len - (buf_first_len + skb_tailroom(first));
- 	if (space_extra > 0 &&
- 	    (pskb_expand_head(first, 0, space_extra, GFP_ATOMIC) < 0)) {
--		/* Free up all buffers of the MSDU */
--		while ((skb = __skb_dequeue(msdu_list)) != NULL) {
--			rxcb = ATH11K_SKB_RXCB(skb);
--			if (!rxcb->is_continuation) {
--				dev_kfree_skb_any(skb);
--				break;
--			}
--			dev_kfree_skb_any(skb);
--		}
-+		ath11k_dp_rx_free_msdu_bufs(msdu_list);
- 		return -ENOMEM;
- 	}
+ 	switch (rxcb->err_code) {
+ 	case HAL_REO_ENTR_RING_RXDMA_ECODE_TKIP_MIC_ERR:
+@@ -4435,7 +4437,8 @@ int ath11k_dp_process_rxdma_err(struct ath11k_base *ab, int mac_id, int budget)
+ 		rxdma_err_code =
+ 			FIELD_GET(HAL_REO_ENTR_RING_INFO1_RXDMA_ERROR_CODE,
+ 				  entr_ring->info1);
+-		ab->soc_stats.rxdma_error[rxdma_err_code]++;
++		if (likely(rxdma_err_code < HAL_REO_ENTR_RING_RXDMA_ECODE_MAX))
++			ab->soc_stats.rxdma_error[rxdma_err_code]++;
  
- 	rem_len = msdu_len - buf_first_len;
--	while ((skb = __skb_dequeue(msdu_list)) != NULL && rem_len > 0) {
-+	while (rem_len > 0 && (skb = __skb_dequeue(msdu_list)) != NULL) {
- 		rxcb = ATH11K_SKB_RXCB(skb);
- 		is_continuation = rxcb->is_continuation;
- 		if (is_continuation)
-@@ -1839,6 +1843,14 @@ static int ath11k_dp_rx_msdu_coalesce(struct ath11k *ar,
- 			break;
- 	}
+ 		link_desc_va = link_desc_banks[desc_bank].vaddr +
+ 			       (paddr - link_desc_banks[desc_bank].paddr);
+diff --git a/drivers/net/wireless/ath/ath11k/hal_rx.c b/drivers/net/wireless/ath/ath11k/hal_rx.c
+index 75f7b8d8a0d79..e60a0d73a4d72 100644
+--- a/drivers/net/wireless/ath/ath11k/hal_rx.c
++++ b/drivers/net/wireless/ath/ath11k/hal_rx.c
+@@ -328,7 +328,8 @@ int ath11k_hal_desc_reo_parse_err(struct ath11k_base *ab, u32 *rx_desc,
+ 				desc->info0);
+ 	err_code = FIELD_GET(HAL_REO_DEST_RING_INFO0_ERROR_CODE,
+ 			     desc->info0);
+-	ab->soc_stats.reo_error[err_code]++;
++	if (likely(err_code < HAL_REO_DEST_RING_ERROR_CODE_MAX))
++		ab->soc_stats.reo_error[err_code]++;
  
-+	/* The MSDU length ended before the buffer that ends the MSDU, or
-+	 * the list before the MSDU length.
-+	 */
-+	if (unlikely(is_continuation)) {
-+		ath11k_dp_rx_free_msdu_bufs(msdu_list);
-+		return -EINVAL;
-+	}
-+
- 	return 0;
- }
- 
+ 	if (push_reason != HAL_REO_DEST_RING_PUSH_REASON_ERR_DETECTED &&
+ 	    push_reason != HAL_REO_DEST_RING_PUSH_REASON_ROUTING_INSTRUCTION) {
 -- 
 2.53.0
 
