@@ -2,137 +2,110 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FF49606A32A
-	for <ath12k@archiver.kernel.org>; Fri, 25 Dec 2026 04:37:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B8CF606A329
+	for <ath12k@archiver.kernel.org>; Sat, 26 Dec 2026 18:42:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=H0CvwhiF;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Yr25iEN6;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VuDt3rM/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VOGWJFQy;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DE7rjU8h
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=f+Op3MIQ2U/se9WEx4d0ZSKQ0MbHx3G1gOyHT05A2t8=; b=H0CvwhiFsIU2Kx
-	zbzl9JbWqRh0OXANgeTDWJ+JGpHBhEKypX9qS9uztPYJC+6fk16hGzWHWml5stQ/1kgr3g65RjwOi
-	Yy/uIi2A8yOuZR5REHgNAwDrwVvWOEnwC/Tz+lCST5nCCYub11KX7JRuP2hkw9GmboctYhsnJCNgi
-	2ZoPMvJQFha0ta3aElcbyOq7BR6RdtC6EkkpXfAC+bXKp9GjeWKXGuuTLUM/FM25+hgBGaimh6Z7L
-	fkrVCcfVP92Qe4eOwR1Qbgst8CxddqCX5chDbywQCY6q+f7SrrXTqjztgMlQ1SnYUnBomvUsps+Z6
-	vQmSwakFt9G7OdCQD8YA==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
+	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=tBSWU3OqTHnWxQiOQpZTtptPdLuylbDQMD3paX4g9ws=; b=VOGWJFQyO7+4CjK+sZzpM2EnG3
+	mNZ2cd1/qMpZzqpgo6/a3Je0E/t9oqsUfFrEpLkY1DcW1I2eMvzp44cSBquumsY8HRBDTVbTmFoqs
+	27FwCqoHbOSq4Y/YtjB4IWB8Bi0GdStbpi5o6ycB0j8kjdqNUK39Fy8D/7V4rHqhTxOHMUc1yPoXe
+	h+Fkf06P1dKWUH3gCsNJW6y6/6K+ZRJ5VGBviGxeTpiu1Qxywz71JVXiV5pstGFb5FmkWRWuIs6z6
+	/66Ei/4Bh10w8+XRIn0GKF1FcrpC8CipzB6gAzs52k7oHKtPuR7DCI0vmiGUs/WusczpxZtNnnf26
+	f7TfW6QQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgx3g-0000000Fz89-3B2Y;
-	Fri, 25 Dec 2026 04:37:36 +0000
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+	id 1xhWiN-000000005o6-1HRd;
+	Sat, 26 Dec 2026 18:41:59 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgx3Z-0000000Fz1d-0tfL
+	id 1xhWiL-000000005nv-01cf
 	for ath12k@lists.infradead.org;
-	Fri, 25 Dec 2026 04:37:35 +0000
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BP419fe3654525
-	for <ath12k@lists.infradead.org>; Fri, 25 Dec 2026 04:37:28 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=f+Op3MIQ2U/
-	se9WEx4d0ZSKQ0MbHx3G1gOyHT05A2t8=; b=Yr25iEN6Cjm4/Qeer2AWiixQ5S6
-	/qUeFEttteA/oJXRflZNcb4NE2sxRTMO1P84kUI98Rn/i3xyY75KR7twOAzACJHH
-	OT9/H/ZAXAgESz1EUVCTrEVaHnqxrJ/iuj/rZuZ9dRM/AMd5UZDg98E3ltf4cVRi
-	f01BukyFOuQuIF2Gsfj23rDFtcGfrTcUqaXeYHD8mVA55CAhw9/oCcN9bxge8UjD
-	A7PX1mCHMldonmBjknYQ7fqUPsoscQCJlvDvsjmEqWAwBIhdhHnG9PLOP3V/Ugz2
-	aNS7qO1KDAdggiyOjz/lw3junxpZ79+BV6lz67/6FQkUCvic8m2Nhpcz3kg==
-Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4js86b96gv-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <ath12k@lists.infradead.org>; Fri, 25 Dec 2026 04:37:28 +0000 (GMT)
-Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-ce3e6d577ffso2377731a12.1
-        for <ath12k@lists.infradead.org>; Thu, 24 Dec 2026 20:37:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798173448; x=1798778248; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=f+Op3MIQ2U/se9WEx4d0ZSKQ0MbHx3G1gOyHT05A2t8=;
-        b=VuDt3rM/HCgbBLHtnVXA/TPJh8VAFYXxy2AcuAT12Ti2dgyBKH5Y2WhASU9seY4dg/
-         12HbjOnXjAHxwWSQ/N9+ItVeHsVuhUi3KMpFgZnDNxbowaDMEDx0heg4T2VhuKXmf3my
-         11JbMkNqUgcEzsHp3np/F6B4EFPJ1ixFnK5l4B6hjApb2p+QJwd0cmfdIeFfDfyNaZlT
-         AV2WfbzOHxOkM0/zEnFt079jWnHNd1CDWSQSb9u+IJFsz3et5gBgFpDozmsWiV77dPXK
-         Mhyirm281d6GJuB6sSaQdLq1G/jMLew+z3DS7iQ2CFWfTev2Z5q8ZW5bnGDCcGtv2HCL
-         B1/w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798173448; x=1798778248;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=f+Op3MIQ2U/se9WEx4d0ZSKQ0MbHx3G1gOyHT05A2t8=;
-        b=UUCWEAeFr0aCjFeLM75QSFCgzW6KxBTQmrTjPFBUDcaHXcuq7Ur4bH+bdvEGBhEU5A
-         3yA3v3dLkv10JGwu8WeOJZJJ9GTkoupm6ZsQshZz3P5JNh9QI9MbY9Z3VZkzdODBirSV
-         UywyW3GjrcPbrVd8T2jIJFIR96ZTZfdeBHJTjOX9BHWMQVhKsQ7cZGRUiHOU/+BDCx3m
-         0ROm/QvGDefXLjrax6tJJ1/V/skEuZ16XgOexDdo2+rg81SgeVvx1rBMJiUEKhhNcXLF
-         yxSqnOSNkRpYsnnf2cFzUCVeAbjac0rTTcC5Ioym2OioM+3aag4/2Zm89NyVG10TYiBF
-         W4yQ==
-X-Gm-Message-State: AB4q+uGz766lXdwrsGC3FMA3CHNErLzL88jj/lQFVr6YEYXvlHePd0ZF
-	Y3KlSuQP4ufZHe0o1TtfKGKRPD6UQDrv3nNGiFEz8JupxNum5gNeBUk1u8fSJmU1iDOZgVrXr0Y
-	ELKJcOtPJLqZeysEXIrUi7HhH4x0IYWKdT9ZeU4JbZJPKGVzqfsy4kOoj69DDus0WiBvYLdCZ
-X-Gm-Gg: AZFdTZe8k9CUU4thQzvCvJdf4yavDUtsSXsn6vYigZrQmYvhhY7ZXswwPcXwWFcoTAq
-	3nN+WuP3YvB9kjp2y63fica6am9VDGOzud7Q5ht7t4vILpEYvj0PTkqGGqwHPjMX3nA5odDYPRs
-	wRjbkO0+nMXuK/f9Mlh3HSgwEpWtrAM0cI/3qJDibyZd0o2pU/1+S0DPppeBlHXaBiEmlYkadfO
-	sPtfTVom92lz1FhZHo18OHH3opUZNC9tiwms4cIo8OIf2Gzk7XEkLWU4xdj2DhLE7GHZL2TPfBX
-	FOyRQHHjh/4HNmk3XB2/2XqnayC6xg6HTkzAy/yMGg2YFKsF6N1vxRSpN97WXl6IAIB/XqusD00
-	uRNft5RZkQ+jO3EmouPRqZrmJRgjO2Be7YVFSoXJGeBiFyHtiRBGTwkrlboUsyTXFxkOAfWPlKO
-	OJ4EU79QM0UqFBRswOOJ6EgELoJFPKbMg7ryhysbYKSw==
-X-Received: by 2002:a05:6a21:7016:b0:42e:a076:7ae4 with SMTP id adf61e73a8af0-4306c87664emr8801048637.37.1798173447725;
-        Thu, 24 Dec 2026 20:37:27 -0800 (PST)
-X-Received: by 2002:a05:6a21:7016:b0:42e:a076:7ae4 with SMTP id adf61e73a8af0-4306c87664emr8801028637.37.1798173447100;
-        Thu, 24 Dec 2026 20:37:27 -0800 (PST)
-Received: from Z2-SFF-G9-MQ.ap.qualcomm.com (i-global052.qualcomm.com. [199.106.103.52])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce457d9a571sm4382275a12.24.2026.12.24.20.37.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 20:37:26 -0800 (PST)
-From: Miaoqing Pan <miaoqing.pan@oss.qualcomm.com>
-To: jjohnson@kernel.org
-Cc: ath12k@lists.infradead.org, linux-wireless@vger.kernel.org,
-        linux-kernel@vger.kernel.org,
-        Miaoqing Pan <miaoqing.pan@oss.qualcomm.com>
-Subject: [PATCH ath-next v4 7/7] wifi: ath12k: handle MLO active link updates
-Date: Fri, 25 Dec 2026 12:37:04 +0800
-Message-Id: <20261225043704.3915154-8-miaoqing.pan@oss.qualcomm.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261225043704.3915154-1-miaoqing.pan@oss.qualcomm.com>
-References: <20261225043704.3915154-1-miaoqing.pan@oss.qualcomm.com>
+	Sat, 26 Dec 2026 18:41:57 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id C96F460F78;
+	Sat, 26 Dec 2026 18:41:55 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798310515;
+	b=xM71AbmVmbg8d75eq0y5GW7aKSMmvugbuuYvTF1V5DzGxAeMOCxpbkplgvqJfS0JHCEo
+	 1oXuDqMlJ6T6Mm1Wn3G+5IdDGH9ECmNcU9g94RDKpy6hKI+yAiECSAqLEOHLElSkVMaaT
+	 Pf0uaVhe7tCNL83tNyFysEZCSFW26uESLCsN/Cjqyy+FtCgFtdupg/3PpDjqdquuUlxZ6
+	 7p1snxEtfnZvj6fnccocbWx95ah6ybUCb08F+s3qcyS7VL3im05d1YYZPfr9RZql1+f/+
+	 29c56vbUM4SSdPQjLWnHFWuxscVCFEZfSfQBgAIExkIzmlMaBjxG+I/fPDrlJ55P9Qw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798310515;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=tBSWU3OqTHnWxQiOQpZTtptPdLuylbDQMD3paX4g9ws=;
+	b=P5+1OF8XcV5Fnzg6AWKktekRGHTWG5WGJZVj5GWpfdb6A+2/Yv+aHzqM6mNfu4BTnC9h
+	 I0zzYDae82luUBR4oZazjOYIwusYH6rbZx7MVEwog2H2ERN5rOZJQhXVYqO1LYC1AwhsC
+	 C7e8dqGtiL45YO/v9KaL5hHOnBGIhasof9nRTKBlGM+6vO+eRo0t1RYQSN9J2wJMKrr+q
+	 18qfevvCfrfAizsSly+CHMalVzuriZw31CMkTrlI3SqTNqj8F8MUi1/5KgiFmPIGOlX9r
+	 G/NIg37jVRM7d/gEA/phi+A2VRJaNwFEG+izEWHZQqqUpbRpMYYO8G2knHXWZy+4Y6Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id E74401F000D9;
+	Sat, 26 Dec 2026 18:41:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798310515;
+	bh=tBSWU3OqTHnWxQiOQpZTtptPdLuylbDQMD3paX4g9ws=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=DE7rjU8hTy/DfwDSzjtHFjk3ma//9Sq7d5usfWvudG/eUejbNwzbTGgkemZKGCFps
+	 2Z/VFh/ApSph/seEnjc2FqJNZ2hmxopKiem/ExEy1i0rBuaHL+FWMwm2JXaoxio6km
+	 +j+X6CzTH2Ed7rqJQbdbbRYnwNM2+FLvbQBNRUAq4GnBZBXpVYusJGc4+ArvedWwpi
+	 3dpFRbHzpkDeR8vf7AvcvxYXLrNPmFB0sqruQ9Zf0nsP+WSSwlqIP7m6eKXHyjC7gR
+	 acxXQDuy9ZQQme3O8iSwC9fM+wki8ArfoOUveeCxOsdchpERahqWUbZ/eNXK+eDpHu
+	 DFr+B01L7a0kw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 5AD4B57DEA;
+	Sat, 26 Dec 2026 18:41:54 +0000 (UTC)
+From: Christopher Griffin via B4 Relay <devnull+christophergriffin05.gmail.com@kernel.org>
+Date: Sat, 26 Dec 2026 12:41:54 -0600
+Subject: [PATCH ath-next] wifi: ath12k: fix a NULL peer table lookup during
+ firmware recovery
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI1MDAxOCBTYWx0ZWRfX4BG6tSjtDVH6
- 5tSqW7JaOYsYcP4nF0aERFZFkhP1az8QJMZ/Sp7frcj57ndTx37R9CRRvTkmdkdowUhU9eEy2Jf
- ZF+NgPHtVEBTc+BfFp8Q9g8S/YD3wTo=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI1MDAxOCBTYWx0ZWRfX7rTuph9HY3vv
- jHa2Yl50vBa5Ih2JwxafYypH14Ur414LrnbX4PdOhCJu3+eNWHlaQMrMdrpTkJ3CN8TDgdGFGri
- ihsFWSbQV0vU/EOAm1OAH8Toa/QNCGeLGrFcvskpmu0qQiOUAJZ625DuIQ5MoUB48gW3fGkZnL0
- momQKtFXCoraAvJtncAQa2X1I6Co6dXJ99nieaZN7VQfKSDoj0BHjcaebA84Td2cUjkNXZB5Thc
- pvyLwV+e6FZThrD4uS2U4ztWgCGOsOWVCnduDEXJIf5JzTVmMcTu5RDj9tgngQNKRPyKG08bX09
- 51vTZFHckB+fqObJlpi5NP9gt9N+X+JkBxOPKPPGmR0hXA7I+C1iP6ul0QRcDfxtSDiKVR7Z45V
- vkZDrwrqXy9Q7hXlrHhNHOspBCKF1Uo+wuLMXNMkTgL/+DtJjWW8yYV4mZRmijQ1XxDvhHzSEFC
- ULlPGpoxI7FuyemE0sA==
-X-Proofpoint-ORIG-GUID: h9zTfCIV68k9ySosGfsT0OX9h7zDdJFB
-X-Authority-Analysis: v=2.4 cv=Cr8q4X4D c=1 sm=1 tr=0 ts=6b2df308 cx=c_pps
- a=rz3CxIlbcmazkYymdCej/Q==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22 a=EUspDBNiAAAA:8
- a=83QsU64vMEpatHGK-hsA:9 a=bFCP_H2QrGi7Okbo017w:22
-X-Proofpoint-GUID: h9zTfCIV68k9ySosGfsT0OX9h7zDdJFB
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-25_02,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 spamscore=0 malwarescore=0 suspectscore=0 priorityscore=1501
- lowpriorityscore=0 impostorscore=0 clxscore=1015 adultscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612250018
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261224_203729_301059_BB06E5F2 
-X-CRM114-Status: GOOD (  28.61  )
-X-Spam-Score: -2.8 (--)
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261226-b4-ath12k-peer-table-recovery-v1-1-a4594ae44415@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAHEKMGsC/yXMUQ6CMBCE4auQfXYTW0HUqxAf2jJI1RSyLQRCu
+ LtVH/9M5tsoQjwi3YqNBLOPfgg51KEg15vwAPs2N+mjPiutK7Ylm9Qr/eIREE7GvsECN8yQldt
+ Lfao61OZqS8rGKOj88vMbyj8OWBLd/0uc7BMufXna9w/M1RDniwAAAA==
+X-Change-ID: 20261225-b4-ath12k-peer-table-recovery-d8735fe7a9b4
+To: Jeff Johnson <jjohnson@kernel.org>
+Cc: Harsh Kumar Bijlani <harsh.bijlani@oss.qualcomm.com>, 
+ Baochen Qiang <baochen.qiang@oss.qualcomm.com>, 
+ Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>, 
+ Jose Ignacio Tornos Martinez <jtornosm@redhat.com>, 
+ Jeff Johnson <jeff.johnson@oss.qualcomm.com>, 
+ linux-wireless@vger.kernel.org, ath12k@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, 
+ Christopher Griffin <christophergriffin05@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798310514; l=6191;
+ i=christophergriffin05@gmail.com; s=20261024; h=from:subject:message-id;
+ bh=DE2aONu5piEdTsn/fSFbGqHz3DvxmH+lkLtleeSzwKI=;
+ b=Dzks8YJH83Fw+7DWmDEarjE1GCoKXe/9rW/vdZ2Qa77Lj1xkIzhyBM9FSGs1aRMtPbZAf4uWh
+ 9DiJhjBlYDbBMirdBpcKSHI4x6cdguETQHWtABkwTxKjj4i8Bik/9zZ
+X-Developer-Key: i=christophergriffin05@gmail.com; a=ed25519;
+ pk=oa9tkTNpiGoFWdGvpDHXLSobApmsh9BfrJRJrRJAvWA=
+X-Endpoint-Received: by B4 Relay for
+ christophergriffin05@gmail.com/20261024 with auth_id=1309
+X-Original-From: Christopher Griffin <christophergriffin05@gmail.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: ath12k@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -142,488 +115,184 @@ List-Post: <mailto:ath12k@lists.infradead.org>
 List-Help: <mailto:ath12k-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/ath12k>,
  <mailto:ath12k-request@lists.infradead.org?subject=subscribe>
+Reply-To: christophergriffin05@gmail.com
 Sender: "ath12k" <ath12k-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-ath12k_mac_op_change_sta_links() handles both valid-link and active-link
-changes from mac80211. For an active-link change, old_links and new_links
-are the active sets. The callback returned early whenever new_links was
-smaller than old_links, and outside connect nothing sends an active-link
-command to firmware. So when an associated MLO STA deactivates a link,
-e.g. active links 0x5 -> 0x1, firmware keeps link 2 active while
-mac80211 has already released its channel context.
+From: Christopher Griffin <christophergriffin05@gmail.com>
 
-Sync the active links to firmware from the callback once the STA is
-AUTHORIZED:
+When the firmware of a radio crashes, ath12k_core_reconfigure_on_crash()
+runs ath12k_dp_cmn_device_deinit(), which frees the address table of the
+link peers and sets dp->rhead_peer_addr to NULL. ath12k_dp_setup() makes
+a new table once the firmware is up again. In between, mac80211 still
+has its stations, so a request for station info looks a peer up in the
+NULL table:
 
-- Create link STAs for sta->valid_links instead of new_links. Firmware
-  cannot remove a single link sta, so removals are only logged and are
-  left to STA removal.
-- Take the active set from channel contexts: a link with a link STA and
-  a link vif is active if it holds a chanctx, inactive otherwise.
-  mac80211 releases the chanctx of a deactivated link and assigns one to
-  a newly activated link before it calls the callback.
-- Send WMI_MLO_LINK_SET_ACTIVE only when this set differs from the one
-  last programmed, cached per vif. Send it to each device that holds
-  vdevs of the STA, with that device's links, and wait up to 5 seconds
-  for each response. Two active links on the same MAC use
-  INACTIVE_LINK_NUM, as at connect, and that command is not waited for.
-  Update the cache only if all devices succeed, so a failed sync is
-  retried on the next callback.
-- Reset the cache on ASSOC -> AUTHORIZED, so the first sync after each
-  (re)connect is always sent. This also covers hw restart, where
-  mac80211 replays the station state transitions.
+  Unable to handle kernel read from unreadable memory at virtual
+  address 0000000000000000
+  Comm: hostapd
+  pc : ath12k_dp_link_peer_find_by_addr+0x28/0x374 [ath12k]
+  Call trace:
+   ath12k_dp_link_peer_find_by_addr
+   ath12k_dp_link_peer_get_sta_rate_info_stats
+   ath12k_mac_op_sta_statistics
+   sta_set_sinfo
 
-If the device crashes while a request is pending, the waiter still holds
-the wiphy lock. ath12k_core_pre_reconfigure_recovery() therefore releases
-the waiter before it takes the lock, otherwise recovery stalls until the
-timeout expires.
+An access point with a station on the crashed radio hits this with
+nothing but hostapd running.
 
-Tested-on: QCC2072 hw1.0 PCI WLAN.COL.1.0.c2-00277-QCACOLSWPL_V1_TO_SILICONZ-1
-Tested-on: WCN7850 hw2.0 PCI WLAN.HMT.1.1.c7-00108-QCAHMTSWPL_V1.0_V2.0_SILICONZ_UPSTREAM-3
+Return no peer when there is no table, as ath11k_peer_find_by_addr()
+does. That alone leaves a use after free, because the table is freed
+without dp_lock, which the lookups hold: take the pointer away under
+dp_lock before the table is freed, and set the new one under it. For
+the same reason initialize dp_lock only once, when the dp object is
+allocated, and not again in every recovery.
 
-Signed-off-by: Miaoqing Pan <miaoqing.pan@oss.qualcomm.com>
+Tested on an access point with an IPQ9574 and three QCN9274 (ath12k from
+backports 7.2), with forced firmware crashes and one associated station.
+Without this patch, 2 of 2 crashes ended in the oops above. With it, the
+radio recovered from 7 of 7, each with about 2000 to 3000 station dumps
+during the recovery. On ath-next this is compile-tested only.
+
+The change and this message were written with Claude, an AI coding
+assistant.
+
+Tested-on: QCN9274 hw2.0 PCI WLAN.WBE.1.6-01243-QCAHKSWPL_SILICONZ-1
+
+Fixes: a88cf5f71adf ("wifi: ath12k: Add hash table for ath12k_dp_link_peer")
+Signed-off-by: Christopher Griffin <christophergriffin05@gmail.com>
 ---
- drivers/net/wireless/ath/ath12k/core.c |  15 ++
- drivers/net/wireless/ath/ath12k/core.h |  20 ++
- drivers/net/wireless/ath/ath12k/mac.c  | 251 +++++++++++++++++++++++--
- drivers/net/wireless/ath/ath12k/wmi.c  |   9 +-
- drivers/net/wireless/ath/ath12k/wmi.h  |   1 +
- 5 files changed, 281 insertions(+), 15 deletions(-)
+This is separate from the "fixes to improve MLO station stability"
+series, which guards other mac80211 callbacks during a recovery, and
+from 70231dcd7822, which guards the destroy of the same table.
 
-diff --git a/drivers/net/wireless/ath/ath12k/core.c b/drivers/net/wireless/ath/ath12k/core.c
-index 65cc8ba2342c..364b37a0242e 100644
---- a/drivers/net/wireless/ath/ath12k/core.c
-+++ b/drivers/net/wireless/ath/ath12k/core.c
-@@ -1586,6 +1586,19 @@ void ath12k_core_halt(struct ath12k *ar)
- 	idr_init(&ar->txmgmt_idr);
- }
+A second firmware crash during the recovery of the first one can still
+oops in ath12k_mac_op_set_key(). That is another bug and not addressed
+here.
+---
+ drivers/net/wireless/ath/ath12k/dp.c       |  3 ---
+ drivers/net/wireless/ath/ath12k/dp_peer.c  | 27 +++++++++++++++++++++++----
+ drivers/net/wireless/ath/ath12k/wifi7/dp.c |  6 ++++++
+ 3 files changed, 29 insertions(+), 7 deletions(-)
+
+diff --git a/drivers/net/wireless/ath/ath12k/dp.c b/drivers/net/wireless/ath/ath12k/dp.c
+index d49576d29da9a..2a6f900cd8284 100644
+--- a/drivers/net/wireless/ath/ath12k/dp.c
++++ b/drivers/net/wireless/ath/ath12k/dp.c
+@@ -1537,11 +1537,8 @@ static int ath12k_dp_setup(struct ath12k_base *ab)
+ 	spin_lock_init(&dp->reo_cmd_lock);
+ 	spin_lock_init(&dp->reo_rxq_flush_lock);
  
-+static void ath12k_core_abort_mlo_link_set_active(struct ath12k_base *ab)
-+{
-+	struct ath12k_mlo_link_set_active_req *req;
-+
-+	rcu_read_lock();
-+	req = rcu_dereference(ab->mlo_link_set_active_req);
-+	if (req) {
-+		req->status = -ESHUTDOWN;
-+		complete(&req->done);
-+	}
-+	rcu_read_unlock();
-+}
-+
- static void ath12k_core_pre_reconfigure_recovery(struct ath12k_base *ab)
+-	spin_lock_init(&dp->dp_lock);
+ 	INIT_LIST_HEAD(&dp->peers);
+ 
+-	mutex_init(&dp->link_peer_rhash_tbl_lock);
+-
+ 	dp->reo_cmd_cache_flush_count = 0;
+ 	dp->idle_link_rbm =
+ 			ath12k_hal_get_idle_link_rbm(&ab->hal, ab->device_id);
+diff --git a/drivers/net/wireless/ath/ath12k/dp_peer.c b/drivers/net/wireless/ath/ath12k/dp_peer.c
+index e945e4fc7b596..0a0f25cfbc007 100644
+--- a/drivers/net/wireless/ath/ath12k/dp_peer.c
++++ b/drivers/net/wireless/ath/ath12k/dp_peer.c
+@@ -64,6 +64,10 @@ ath12k_dp_link_peer_find_by_addr(struct ath12k_dp *dp, const u8 *addr)
  {
- 	struct ath12k_hw_group *ag = ab->ag;
-@@ -1600,6 +1613,8 @@ static void ath12k_core_pre_reconfigure_recovery(struct ath12k_base *ab)
- 	if (ab->is_reset)
- 		set_bit(ATH12K_FLAG_CRASH_FLUSH, &ab->dev_flags);
+ 	lockdep_assert_held(&dp->dp_lock);
  
-+	ath12k_core_abort_mlo_link_set_active(ab);
-+
- 	for (i = 0; i < ag->num_hw; i++) {
- 		ah = ath12k_ag_to_ah(ag, i);
- 		if (!ah || ah->state == ATH12K_HW_STATE_OFF ||
-diff --git a/drivers/net/wireless/ath/ath12k/core.h b/drivers/net/wireless/ath/ath12k/core.h
-index af12a0ba36da..1897851567a3 100644
---- a/drivers/net/wireless/ath/ath12k/core.h
-+++ b/drivers/net/wireless/ath/ath12k/core.h
-@@ -402,6 +402,12 @@ struct ath12k_vif {
- 	struct ath12k_link_vif deflink;
- 	struct ath12k_link_vif __rcu *link[ATH12K_NUM_MAX_LINKS];
- 	struct ath12k_vif_cache *cache[IEEE80211_MLD_MAX_NUM_LINKS];
-+	/*
-+	 * Last active/inactive link state programmed to firmware via
-+	 * WMI_MLO_LINK_SET_ACTIVE. Zero means unknown: forces a resend.
-+	 */
-+	u16 fw_active_links;
-+	u16 fw_inactive_links;
- 	/* indicates bitmap of link vif created in FW */
- 	u32 links_map;
- 	/* Must be last - ends in a flexible-array member.
-@@ -811,6 +817,12 @@ struct ath12k {
- 	} incumbent_signal_interference;
- };
- 
-+struct ath12k_mlo_link_set_active_req {
-+	struct completion done;
-+	int status;
-+	struct rcu_head rcu_head;
-+};
-+
- struct ath12k_hw {
- 	struct ieee80211_hw *hw;
- 	struct device *dev;
-@@ -1172,6 +1184,14 @@ struct ath12k_base {
- #endif /* CONFIG_ACPI */
- 
- 	struct ath12k_hw_group *ag;
-+
-+	/*
-+	 * Set-active request in flight to this device, NULL when idle. Freed
-+	 * via kfree_rcu(). The links of an MLO STA can be on several devices,
-+	 * and each device is programmed separately, so at most one request is
-+	 * outstanding per device.
-+	 */
-+	struct ath12k_mlo_link_set_active_req __rcu *mlo_link_set_active_req;
- 	struct ath12k_wsi_info wsi_info;
- 	enum ath12k_qmi_firmware_mode fw_mode;
- 	struct ath12k_ftm_event_obj ftm_event_obj;
-diff --git a/drivers/net/wireless/ath/ath12k/mac.c b/drivers/net/wireless/ath/ath12k/mac.c
-index 9dc80e824f9f..f8d4f24da3c2 100644
---- a/drivers/net/wireless/ath/ath12k/mac.c
-+++ b/drivers/net/wireless/ath/ath12k/mac.c
-@@ -7813,6 +7813,8 @@ static int ath12k_mac_mlo_sta_update_link_active(struct ath12k_base *ab,
- 	u8 num_mlo_vdev = 0;
- 	u8 link_id;
- 
-+	lockdep_assert_wiphy(hw->wiphy);
-+
- 	for_each_set_bit(link_id, &links, IEEE80211_MLD_MAX_NUM_LINKS) {
- 		arvif = wiphy_dereference(hw->wiphy, ahvif->link[link_id]);
- 		/* make sure vdev is created on this device */
-@@ -8143,6 +8145,14 @@ int ath12k_mac_op_sta_state(struct ieee80211_hw *hw,
- 
- 	if (ieee80211_vif_is_mld(vif) && vif->type == NL80211_IFTYPE_STATION &&
- 	    old_state == IEEE80211_STA_ASSOC && new_state == IEEE80211_STA_AUTHORIZED) {
-+		/*
-+		 * The cached active link state is only updated while AUTHORIZED,
-+		 * so reset it on each ASSOC -> AUTHORIZED. The next active-link
-+		 * sync then sends the state to firmware.
-+		 */
-+		ahvif->fw_active_links = 0;
-+		ahvif->fw_inactive_links = 0;
-+
- 		for_each_ar(ah, ar, i) {
- 			ab = ar->ab;
- 			if (prev_ab == ab)
-@@ -8406,6 +8416,204 @@ static struct ath12k_link_sta *ath12k_mac_alloc_assign_link_sta(struct ath12k_hw
- 	return arsta;
- }
- 
-+static struct ieee80211_chanctx_conf *
-+ath12k_mac_link_chanctx(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
-+			u8 link_id)
-+{
-+	struct ieee80211_bss_conf *link_conf;
-+
-+	link_conf = wiphy_dereference(hw->wiphy, vif->link_conf[link_id]);
-+	if (!link_conf)
++	/* The table is gone while the device recovers from a firmware crash */
++	if (!dp->rhead_peer_addr)
 +		return NULL;
 +
-+	return wiphy_dereference(hw->wiphy, link_conf->chanctx_conf);
-+}
-+
-+struct ath12k_mlo_dev_links {
-+	u8 active_vdev[IEEE80211_MLD_MAX_NUM_LINKS];
-+	u8 inactive_vdev[IEEE80211_MLD_MAX_NUM_LINKS];
-+	u32 active_freq[IEEE80211_MLD_MAX_NUM_LINKS];
-+	unsigned int num_active;
-+	unsigned int num_inactive;
-+};
-+
-+static u16 ath12k_mac_mlo_vif_active_links(struct ieee80211_hw *hw,
-+					   struct ieee80211_vif *vif,
-+					   unsigned long links)
-+{
-+	u16 active = 0;
-+	u8 link_id;
-+
-+	for_each_set_bit(link_id, &links, IEEE80211_MLD_MAX_NUM_LINKS) {
-+		if (ath12k_mac_link_chanctx(hw, vif, link_id))
-+			active |= BIT(link_id);
-+	}
-+
-+	return active;
-+}
-+
-+static void ath12k_mac_mlo_sta_collect_dev_links(struct ieee80211_hw *hw,
-+						 struct ath12k_vif *ahvif,
-+						 struct ath12k_base *ab,
-+						 unsigned long links,
-+						 struct ath12k_mlo_dev_links *dl)
-+{
-+	struct ieee80211_chanctx_conf *conf;
-+	struct ath12k_link_vif *arvif;
-+	u8 link_id;
-+
-+	dl->num_active = 0;
-+	dl->num_inactive = 0;
-+
-+	for_each_set_bit(link_id, &links, IEEE80211_MLD_MAX_NUM_LINKS) {
-+		arvif = wiphy_dereference(hw->wiphy, ahvif->link[link_id]);
-+		if (!arvif || !arvif->is_created || arvif->ar->ab != ab)
-+			continue;
-+
-+		conf = ath12k_mac_link_chanctx(hw, ahvif->vif, link_id);
-+		if (!conf) {
-+			dl->inactive_vdev[dl->num_inactive++] = arvif->vdev_id;
-+			continue;
-+		}
-+
-+		dl->active_freq[dl->num_active] = conf->def.chan->center_freq;
-+		dl->active_vdev[dl->num_active++] = arvif->vdev_id;
-+	}
-+}
-+
-+static bool ath12k_mac_mlo_dev_same_mac(struct ath12k_base *ab,
-+					const struct ath12k_mlo_dev_links *dl)
-+{
-+	return dl->num_active == 2 &&
-+	       ath12k_mac_freqs_on_same_mac(ab, dl->active_freq[0],
-+					    dl->active_freq[1]);
-+}
-+
-+static int ath12k_mac_mlo_sta_send_inactive_link_num(struct ath12k_base *ab,
-+						     struct ath12k_mlo_dev_links *dl)
-+{
-+	return ath12k_mac_mlo_sta_set_link_active(ab,
-+						  WMI_MLO_LINK_FORCE_REASON_NEW_CONNECT,
-+						  WMI_MLO_LINK_FORCE_MODE_INACTIVE_LINK_NUM,
-+						  NULL, dl->active_vdev, dl->num_active,
-+						  NULL, 0);
-+}
-+
-+static int ath12k_mac_mlo_sta_send_set_active(struct ath12k_base *ab,
-+					      struct ieee80211_vif *vif,
-+					      struct ath12k_mlo_dev_links *dl)
-+{
-+	struct ath12k_mlo_link_set_active_req *req;
-+	enum wmi_mlo_link_force_mode mode;
-+	int ret;
-+
-+	req = kzalloc_obj(*req);
-+	if (!req)
-+		return -ENOMEM;
-+
-+	init_completion(&req->done);
-+	rcu_assign_pointer(ab->mlo_link_set_active_req, req);
-+
-+	mode = dl->num_inactive ? WMI_MLO_LINK_FORCE_MODE_ACTIVE_INACTIVE :
-+				  WMI_MLO_LINK_FORCE_MODE_ACTIVE;
-+
-+	ret = ath12k_mac_mlo_sta_set_link_active(ab,
-+						 WMI_MLO_LINK_FORCE_REASON_NEW_CONNECT,
-+						 mode, vif->cfg.ap_addr,
-+						 dl->active_vdev, dl->num_active,
-+						 dl->inactive_vdev, dl->num_inactive);
-+
-+	if (!ret && !wait_for_completion_timeout(&req->done,
-+						 ATH12K_MLO_LINK_SET_ACTIVE_TIMEOUT_HZ)) {
-+		ath12k_warn(ab, "timeout waiting for mlo set active links resp\n");
-+		ret = -ETIMEDOUT;
-+	}
-+
-+	if (!ret && req->status)
-+		ret = -EIO;
-+
-+	rcu_assign_pointer(ab->mlo_link_set_active_req, NULL);
-+	kfree_rcu(req, rcu_head);
-+
-+	return ret;
-+}
-+
-+static int ath12k_mac_mlo_sta_sync_active_links(struct ath12k_hw *ah,
-+						struct ath12k_vif *ahvif,
-+						struct ath12k_sta *ahsta,
-+						struct ieee80211_sta *sta)
-+{
-+	struct ath12k_base *ab, *prev_ab = NULL;
-+	struct ieee80211_hw *hw = ah->hw;
-+	struct ath12k_mlo_dev_links dl;
-+	unsigned long links;
-+	u16 active, inactive;
-+	struct ath12k *ar;
-+	int ret;
-+	int i;
-+
-+	lockdep_assert_wiphy(hw->wiphy);
-+
-+	links = ahsta->links_map & ahvif->links_map & ahvif->vif->valid_links;
-+
-+	/*
-+	 * A link holding a channel context is active. The links of an MLO STA
-+	 * can be on different devices, so the active set is derived over all
-+	 * links and each device is then programmed with the links it holds.
-+	 */
-+	active = ath12k_mac_mlo_vif_active_links(hw, ahvif->vif, links);
-+	inactive = links & ~active;
-+
-+	if (!active) {
-+		ath12k_hw_warn(ah, "no active link for sta %pM\n", sta->addr);
-+		return -EINVAL;
-+	}
-+
-+	if (active == ahvif->fw_active_links &&
-+	    inactive == ahvif->fw_inactive_links)
-+		return 0;
-+
-+	for_each_ar(ah, ar, i) {
-+		ab = ar->ab;
-+		if (ab == prev_ab)
-+			continue;
-+		prev_ab = ab;
-+
-+		ath12k_mac_mlo_sta_collect_dev_links(hw, ahvif, ab, links, &dl);
-+
-+		if (!dl.num_active && dl.num_inactive) {
-+			ath12k_info(ab,
-+				    "cannot deactivate all STA links on a device\n");
-+			return 0;
-+		}
-+	}
-+
-+	prev_ab = NULL;
-+	for_each_ar(ah, ar, i) {
-+		ab = ar->ab;
-+		if (ab == prev_ab)
-+			continue;
-+		prev_ab = ab;
-+
-+		ath12k_mac_mlo_sta_collect_dev_links(hw, ahvif, ab, links, &dl);
-+
-+		if (!dl.num_active && !dl.num_inactive)
-+			continue;
-+
-+		if (ath12k_mac_mlo_dev_same_mac(ab, &dl))
-+			ret = ath12k_mac_mlo_sta_send_inactive_link_num(ab, &dl);
-+		else
-+			ret = ath12k_mac_mlo_sta_send_set_active(ab, ahvif->vif, &dl);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	ahvif->fw_active_links = active;
-+	ahvif->fw_inactive_links = inactive;
-+
-+	return 0;
-+}
-+
- int ath12k_mac_op_change_sta_links(struct ieee80211_hw *hw,
- 				   struct ieee80211_vif *vif,
- 				   struct ieee80211_sta *sta,
-@@ -8413,26 +8621,22 @@ int ath12k_mac_op_change_sta_links(struct ieee80211_hw *hw,
- {
- 	struct ath12k_vif *ahvif = ath12k_vif_to_ahvif(vif);
- 	struct ath12k_sta *ahsta = ath12k_sta_to_ahsta(sta);
-+	unsigned long to_create, to_remove;
- 	struct ath12k_hw *ah = hw->priv;
- 	struct ath12k_link_vif *arvif;
- 	struct ath12k_link_sta *arsta;
--	unsigned long valid_links;
- 	struct ath12k *ar;
-+	int ret = 0;
- 	u8 link_id;
--	int ret;
- 
- 	lockdep_assert_wiphy(hw->wiphy);
- 
-+	to_create = sta->valid_links & ~ahsta->links_map;
-+	to_remove = ahsta->links_map & ~sta->valid_links;
-+
- 	if (!sta->valid_links)
- 		return -EINVAL;
- 
--	/* Firmware does not support removal of one of link stas. All sta
--	 * would be removed during ML STA delete in sta_state(), hence link
--	 * sta removal is not handled here.
--	 */
--	if (new_links < old_links)
--		return 0;
--
- 	if (!ahsta->ml_ready) {
- 		ath12k_hw_warn(ah, "unable to add link for ml sta %pM", sta->addr);
- 		return -EINVAL;
-@@ -8442,11 +8646,17 @@ int ath12k_mac_op_change_sta_links(struct ieee80211_hw *hw,
- 	if (WARN_ON(ahsta->links_map == 0))
- 		return -EINVAL;
- 
--	valid_links = new_links;
--	for_each_set_bit(link_id, &valid_links, IEEE80211_MLD_MAX_NUM_LINKS) {
--		if (ahsta->links_map & BIT(link_id))
--			continue;
-+	/*
-+	 * Firmware does not support removal of one of link stas. All sta
-+	 * would be removed during ML STA delete in sta_state(), hence link
-+	 * sta removal is not handled here.
-+	 */
-+	if (to_remove)
-+		ath12k_generic_dbg(ATH12K_DBG_MAC,
-+				   "ignoring link sta removal 0x%lx for %pM\n",
-+				   to_remove, sta->addr);
- 
-+	for_each_set_bit(link_id, &to_create, IEEE80211_MLD_MAX_NUM_LINKS) {
- 		arvif = wiphy_dereference(hw->wiphy, ahvif->link[link_id]);
- 		if (!arvif || !arvif->is_created)
- 			continue;
-@@ -8468,7 +8678,20 @@ int ath12k_mac_op_change_sta_links(struct ieee80211_hw *hw,
- 		}
+ 	return rhashtable_lookup_fast(dp->rhead_peer_addr, addr,
+ 				      dp->rhash_peer_addr_param);
+ }
+@@ -278,7 +282,9 @@ static int ath12k_dp_link_peer_rhash_addr_tbl_init(struct ath12k_dp *dp)
+ 		goto err_free;
  	}
  
--	return 0;
-+	/*
-+	 * Active-links are only meaningful once the sta is authorized. Before
-+	 * that, the connect path in sta_state() programs firmware.
-+	 */
-+	if (sta->mlo && vif->type == NL80211_IFTYPE_STATION &&
-+	    ahsta->state == IEEE80211_STA_AUTHORIZED) {
-+		ret = ath12k_mac_mlo_sta_sync_active_links(ah, ahvif, ahsta, sta);
-+		if (ret)
-+			ath12k_hw_warn(ah,
-+				       "failed to sync mlo active links for sta %pM: %d\n",
-+				       sta->addr, ret);
-+	}
-+
-+	return ret;
- }
- EXPORT_SYMBOL(ath12k_mac_op_change_sta_links);
++	spin_lock_bh(&dp->dp_lock);
+ 	dp->rhead_peer_addr = rhash_addr_tbl;
++	spin_unlock_bh(&dp->dp_lock);
  
-diff --git a/drivers/net/wireless/ath/ath12k/wmi.c b/drivers/net/wireless/ath/ath12k/wmi.c
-index 79b58a4fa0b9..9c57af221b2a 100644
---- a/drivers/net/wireless/ath/ath12k/wmi.c
-+++ b/drivers/net/wireless/ath/ath12k/wmi.c
-@@ -10059,6 +10059,7 @@ static void ath12k_wmi_event_mlo_link_set_active(struct ath12k_base *ab,
- 						 struct sk_buff *skb)
+ 	return 0;
+ 
+@@ -301,14 +307,21 @@ int ath12k_dp_link_peer_rhash_tbl_init(struct ath12k_dp *dp)
+ 
+ void ath12k_dp_link_peer_rhash_tbl_destroy(struct ath12k_dp *dp)
  {
- 	const struct wmi_mlo_link_set_active_resp_event *ev;
-+	struct ath12k_mlo_link_set_active_req *req;
- 	u32 status, use_ieee;
- 	const void **tb;
- 	int ret;
-@@ -10083,7 +10084,13 @@ static void ath12k_wmi_event_mlo_link_set_active(struct ath12k_base *ab,
- 		   "mlo link set active resp status %u use_ieee 0x%x\n",
- 		   status, use_ieee);
++	struct rhashtable *rhash_addr_tbl;
++
+ 	guard(mutex)(&dp->link_peer_rhash_tbl_lock);
  
--	/* Response delivery to waiters will be wired up in a subsequent patch */
-+	rcu_read_lock();
-+	req = rcu_dereference(ab->mlo_link_set_active_req);
-+	if (req) {
-+		req->status = status;
-+		complete(&req->done);
-+	}
-+	rcu_read_unlock();
+-	if (!dp->rhead_peer_addr)
++	/* Lookups run under dp_lock: unpublish the table before freeing it */
++	spin_lock_bh(&dp->dp_lock);
++	rhash_addr_tbl = dp->rhead_peer_addr;
++	dp->rhead_peer_addr = NULL;
++	spin_unlock_bh(&dp->dp_lock);
++
++	if (!rhash_addr_tbl)
+ 		return;
+ 
+-	rhashtable_destroy(dp->rhead_peer_addr);
+-	kfree(dp->rhead_peer_addr);
+-	dp->rhead_peer_addr = NULL;
++	rhashtable_destroy(rhash_addr_tbl);
++	kfree(rhash_addr_tbl);
  }
  
- static void ath12k_wmi_event_mlo_setup_complete(struct ath12k_base *ab,
-diff --git a/drivers/net/wireless/ath/ath12k/wmi.h b/drivers/net/wireless/ath/ath12k/wmi.h
-index d431d595da8b..81d1b5fb05a5 100644
---- a/drivers/net/wireless/ath/ath12k/wmi.h
-+++ b/drivers/net/wireless/ath/ath12k/wmi.h
-@@ -3104,6 +3104,7 @@ struct ath12k_wmi_ssid_params {
- } __packed;
+ static int ath12k_dp_link_peer_rhash_insert(struct ath12k_dp *dp,
+@@ -318,6 +331,9 @@ static int ath12k_dp_link_peer_rhash_insert(struct ath12k_dp *dp,
  
- #define ATH12K_VDEV_SETUP_TIMEOUT_HZ (5 * HZ)
-+#define ATH12K_MLO_LINK_SET_ACTIVE_TIMEOUT_HZ (5 * HZ)
+ 	lockdep_assert_held(&dp->dp_lock);
  
- enum wmi_vdev_mbssid_flags {
- 	WMI_VDEV_MBSSID_FLAGS_NON_MBSSID_AP	= BIT(0),
--- 
-2.34.1
++	if (!dp->rhead_peer_addr)
++		return -ENODEV;
++
+ 	tmp = rhashtable_lookup_get_insert_fast(dp->rhead_peer_addr, &peer->rhash_addr,
+ 						dp->rhash_peer_addr_param);
+ 	if (!tmp)
+@@ -335,6 +351,9 @@ static int ath12k_dp_link_peer_rhash_remove(struct ath12k_dp *dp,
+ 
+ 	lockdep_assert_held(&dp->dp_lock);
+ 
++	if (!dp->rhead_peer_addr)
++		return 0;
++
+ 	ret = rhashtable_remove_fast(dp->rhead_peer_addr, &peer->rhash_addr,
+ 				     dp->rhash_peer_addr_param);
+ 	if (ret && ret != -ENOENT)
+diff --git a/drivers/net/wireless/ath/ath12k/wifi7/dp.c b/drivers/net/wireless/ath/ath12k/wifi7/dp.c
+index fbdcb5bf05ab5..f8a6659921547 100644
+--- a/drivers/net/wireless/ath/ath12k/wifi7/dp.c
++++ b/drivers/net/wireless/ath/ath12k/wifi7/dp.c
+@@ -176,6 +176,12 @@ struct ath12k_dp *ath12k_wifi7_dp_device_alloc(struct ath12k_base *ab)
+ 	dp->ops = &ath12k_wifi7_dp_arch_ops;
+ 	dp->global_peer_id_supported = false;
+ 
++	/* Not in ath12k_dp_setup(): that runs again in a firmware recovery,
++	 * when the locks can be in use.
++	 */
++	spin_lock_init(&dp->dp_lock);
++	mutex_init(&dp->link_peer_rhash_tbl_lock);
++
+ 	return dp;
+ }
+ 
+
+---
+base-commit: 6c17058df51333bde765894cdb421862187d8c9d
+change-id: 20261225-b4-ath12k-peer-table-recovery-d8735fe7a9b4
+
+Best regards,
+--  
+Christopher Griffin <christophergriffin05@gmail.com>
+
 
 
