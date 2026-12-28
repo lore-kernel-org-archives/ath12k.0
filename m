@@ -2,80 +2,80 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F465606A68C
-	for <ath12k@archiver.kernel.org>; Mon, 28 Dec 2026 13:15:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 439B660A2620
+	for <ath12k@archiver.kernel.org>; Mon, 28 Dec 2026 13:15:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wI15Nv7b;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=KcD3y/Tc
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=y44Z1Zuf;
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=c/M1T7zQ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=y5Mz4YdxZYQWYxWb9PnshIUdL9GuwyIvbzsaXdrfQKQ=; b=wI15Nv7b/Jk4LW
-	EZofqGl+Xw4ZVNhktPA0IIYqdfaqtlDcEn8uSa9rPPyiS9b1O09Z0ewitADBCGnri/USAV3+Y57Qw
-	0Dj1BszqP1kx08YBhnYzrAHk8rr1yID05PmEN5+p27m9M2oeYMDSuByQB1lYpC+CxFE/HBqVDZADc
-	DkHwGb7qCoZxOLy4T0Mi88Va6y3gyN8V5AfXkFNBRzxyPbuPUX1uvsW89TIxXECkW5//kyhvITiP4
-	k37NDf6CrTLnbY3PZo5kHzrvxL0WcyLq9+zIxCSGyyAxbCXutBZIMwaZ8n1yaYgywbFZBV40OKaAe
-	FeSLzhXvqrxnggI0G9+A==;
+	List-Owner; bh=XL6q1+Of+hXTwvaWXgvA8H1vkE23ZSZpwA+mLnZxwbU=; b=y44Z1ZufHPxFrN
+	HHnzcr/SLqLiyDSggPT1i6dwFB0RuJnmqnpVFgEwL03uc94IcDyr3htdIos5JQ+lJXKqdfxbfOLNc
+	Xcshbhk9RH98seHnIP28QTn2H4+RoxAusZ6Qg2/4yU4yYQ6Y76YUoVOdef7Lt+R4NHXNY/LChdrdW
+	/RWzbsPknb7gTme0c8mCMNnS3CT0DX//l4gw+rOAphdQV1pxpZ5lEFmNaRWcrcmOz8R/W4Jx4bYJz
+	x4kjeRPgWKq6rUGGMuNLAXuwJQcuXMq5aLGU9f/embgL9wxfJZfb/dxw0z6V6dkygmazbPjnrj9lR
+	7KUm7VJsfwUTjIIz5AHg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiAZt-00000002JoT-0F1r;
-	Mon, 28 Dec 2026 13:15:53 +0000
-Received: from mail-ej1-x634.google.com ([2a00:1450:4864:20::634])
+	id 1xiAZu-00000002Jse-2MWt;
+	Mon, 28 Dec 2026 13:15:54 +0000
+Received: from mail-ed1-x52e.google.com ([2a00:1450:4864:20::52e])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiAZl-00000002JS0-23Nm
+	id 1xiAZm-00000002JUf-1hbG
 	for ath12k@lists.infradead.org;
-	Mon, 28 Dec 2026 13:15:47 +0000
-Received: by mail-ej1-x634.google.com with SMTP id a640c23a62f3a-c59b602888cso864149566b.2
-        for <ath12k@lists.infradead.org>; Mon, 28 Dec 2026 05:15:44 -0800 (PST)
+	Mon, 28 Dec 2026 13:15:48 +0000
+Received: by mail-ed1-x52e.google.com with SMTP id 4fb4d7f45d1cf-6d353b3a710so5905742a12.1
+        for <ath12k@lists.infradead.org>; Mon, 28 Dec 2026 05:15:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1798463743; x=1799068543; darn=lists.infradead.org;
+        d=bairaktaris.de; s=google; t=1798463744; x=1799068544; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=y5Mz4YdxZYQWYxWb9PnshIUdL9GuwyIvbzsaXdrfQKQ=;
-        b=KcD3y/TcwacvtjI3UlXSsqAYovDsHtvb4KEy7dvKXR0pb/Mz1M2zvCjKFNJS5cjOqN
-         jyfmhYF/THfCpwS4FE5VTpEC+gNjkHfzI3HisEV3cHtrbShb19qITJYQClkDttcdB2U1
-         QqkKkxji2DWotaYFUWPUU4huLuvN6zXw2faLZLx/18uZo6Ff8gbpbxngATR6c4+hwDaR
-         v2y4GhMawyalOUn/PD6GT/HFht+qtAt6SWLLSlUP4MMSRhu2uiCLQwmv5v/BSqLyLW2g
-         GDrlXElOrhoVumdsjFTvuDHYcqrfrJ/IaqkKuNt7OYIMh/8qKBwb9x+NtjoQCdDyIrF0
-         EqlQ==
+        bh=XL6q1+Of+hXTwvaWXgvA8H1vkE23ZSZpwA+mLnZxwbU=;
+        b=c/M1T7zQ4RfO4BsHxP6oW2FIqxZauU2r6RFn+PDlK8WEPBt822WrvIWTEdbXmP/77d
+         x5a20mR5n+Ysl9/KlVghPbvWrOxL0pTZ+vlM9jujcn2OTdkVmzkZvkcz5ahJAXHsBbwn
+         ZkDK3WLGnIM4ULdB8E9h7U2V6pZKRk7TCeByL+fhem+facHjWBHTbHtUun5H7mhMM/a4
+         4cgw260aoHZNxCDeRjX/NIhxgrrvzlEH73GviyTd2dwekGsHgxYST3TXhDLnUskn1tNL
+         6ntkBBZKe1wE9/om66FbSBPWpRCaieXba/bS3bKpZ3E/V4xj/mHdnULkLJepGUfyrVav
+         5iJw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798463743; x=1799068543;
+        d=1e100.net; s=20260707; t=1798463744; x=1799068544;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=y5Mz4YdxZYQWYxWb9PnshIUdL9GuwyIvbzsaXdrfQKQ=;
-        b=n7bTfFLADY+b7sFahV4q7pQqM3k2kCt+GlQiS06IXy3qCoBouOHe02kNv1jqL8Ce6q
-         tt6QevzJCKiKm4LT3AqiaL0XJVQ/vsoOtojNUJm2ci9pp2TPGCR9A6EOSnkS8dWbem5n
-         8b5g2ZH3fPpiDpwKEKRH35agiSd4gcu4aNjprt+ZKBUDWA68RCbcxMUcCcBZAj+Dfpyw
-         2NXVGqkwrMgFtaVz12A26AgnieG0WNcGVzaAsalpdAiCIaI0ZEKCyE9tYyIkul88mvtf
-         96z7Ugv+ir9asaiTmGGLVSKHqgYWBBrO8hS2aYioBsDjVDqjvA6fsp0eZ+F3hP8AlV6F
-         4zVw==
-X-Forwarded-Encrypted: i=1; AL+hErEYkmXzdsub+QnFFygHbw2NeyRbCuTUUYDRLPb/1TTTrHyCiSmjK91PtldSe2NHCOZHAA+SVCU=@lists.infradead.org
-X-Gm-Message-State: AB4q+uELrN/NdTSJuz8rJIojeF6b3QE97hsVRzOC7MnrmmeGgrVezR+R
-	4MlSo8K0OXOE7z8QA2FKiJCo2c6gRDIQBR8yvOERf6JiaMtyVsWrU8+gWYICP420vA==
-X-Gm-Gg: AZFdTZe91stbQkETE4ulj5UnV/h9Gc0I71l8la6+utyB0TT/PqlevkbOtYwwRz77KMC
-	5Nf2iVq9UTqBTzQwiarMi5zPwVyBUTVgQ+535FPzA/fs5wiyblzK4y1Grdg4oRFfezoD5J2JYFR
-	fCn0VOLAoVtu7/XNR2Dt0gKyl4R6NeHXbndsXNzSI3LCSMb9OOMGt5hM/4a/ONeDsfsELaoBiKL
-	xgs9QO2Ls7hKsi0FmITqk073ruZ2QOKaiBBIElbHWgMiafhaUeGvA0gmj3C0y9oT0RjWiiHqmC/
-	Q6sr2NVSBP2GLVjFdvFYc4OSqIJvXc97Xq7zetlDh1MCs1J0ca1h713+AJWyh9KcSwogLMt+Q3c
-	73UvzYUwrNt/8PwNfplJnZE1QUKomc/ITKV9bUoIgdpD5NZKHlecKfh+pTfUZIVCCVJeaojg6w6
-	Cm3SsXbbp9UJarhli9KJti2HLRat46ruv8Bm17C6CWHeg8Qmb9nPaeZZlVZIlumQsrRSJ5NeI8V
-	EK/cW2Lsn2I2RCZUGkIE60IeamhbyrJUa8V5FLlI70voHzvXm7YbyhU+PEBGqTWkjwmZCmt5j/D
-	FPbSU5dTKJL6Of81sg7Fu76loFszewZbXmyV4747v6mCsz75Lq4WO94qB8nZcrBDuisILQJv1ee
-	EoQMFhd81MxL8wcT3ZSFV/WVMbtVJBmVvxiwAngUw71zAE1t/lqROtrfzSs8zaczvVEwzKqDTYM
-	Wtfud7A6kV8Q/ZKjIVqA0/62Zi3/mD+tfVfDlq/+ILHmkjhMyUlCy3tt3RAZYOIW2gvnzwve+0Z
-	IIsgQiF8DQZc03XsgMahe+I0wHEWDP4M/MbC7bT/5DnNMf3hWKipGBbOizHUMQI9CZZ4xoffA1H
-	DcnzTOAaaprdu0Qlzc0A+qbtvTPTrHcXygnwIii1wlZkvrXqWc1ua5lUyu5vRGY=
-X-Received: by 2002:a17:907:96a7:b0:c56:b7ff:10a8 with SMTP id a640c23a62f3a-c59ea931b01mr1262797866b.41.1798463743262;
-        Mon, 28 Dec 2026 05:15:43 -0800 (PST)
+        bh=XL6q1+Of+hXTwvaWXgvA8H1vkE23ZSZpwA+mLnZxwbU=;
+        b=wacPOSZU/JVHOZSCtPtgKBjPSA5izetIKcRB8s891IcePJQly4/L3UxvaUiH0dyKJY
+         m6sxDGrP7btpWjbgXD34SiJ7wOnFVaHVYRYSEUjs+lt2T+SNsmuPH2oBZKBrqB7PfK/y
+         xD/RNTXPeeJ02tTbkFo0EPsA5r3snymbjyEJrQo1SzgwutGB1DSGzwUvuMgGbgxG5huX
+         GvYARVYq5K8bS01CNz05LZu6LUorUe9PQ4VNELDCezDltBo/yE33Gn9De1Gg3dFluF5G
+         xFu0aQ6i7JwlFJf6jCmWwvWInivUXRVgJ7zzY/UwuofI7MZjG5MZgim9odh8fq/HAhNS
+         y4hQ==
+X-Forwarded-Encrypted: i=1; AL+hErHoW8D1SsFRdgbzQn/2YvCk1VB7HqZObWHubOWp0gq0SATl4YQ5aBYUSpE35DmvwOPWCmmyFoQ=@lists.infradead.org
+X-Gm-Message-State: AB4q+uFZlL0GnTbJOoQJN3zo1d47WutSayRsbsv1rfXKwFyMD19xkY7j
+	HPg2/pTcL6tT18BS90BlD2GW1Go0tuq7D35BpcEyz2vF6yR2NePpsNMFczrsJVyOOA==
+X-Gm-Gg: AZFdTZewM54VGZgvrl8TvMi+qTpwBYzKSBqMut38A6jHTVMD96l5bPZJCr9QhZ3IPlu
+	vX0sqoySC8X/GzL1XCpBv8H29ED9bth1Mg8cLmVPHbPiuyYFbmtO42IoWV+EwX1t2W4OUzfv8Wl
+	d3u7wAMgiPMV9XGXvq+j0JPoBzj11h06ZqLqh0VUU0vAuy0jNjBsLJUCITj7gfou6QI9xfBQJ1R
+	uHZKKZVbNuyU6uFaX52V3E1GKDs7k/aCKfFS2l+5FXh83zU8PqqmwEAObaExnuh4wxksuIe8Khc
+	4b+mi4WrK2WEwE86kCDrIFFkZgVfdmxN4vypEATIf3onVsKFBpJVObL38iVQYPXxl3kFm/HL08v
+	OHoYHqjBgVs57coIFFx712vZtUYvL07KrkSteiqmWXLz8btPhHYej2zbAOXYIsWRz5Ki+QLjBib
+	0fxuV6m+5v15wqQpEECmyy8yfL+k/VCw6nEAxc5oWEUdAqjiXTQk5CYFF4xN4hJUzxUOttbYcNU
+	+RkkNR/8BsGoQ9zpL+/5WhJche5IUu3MMZnhxBTrWTp95hH+sKiT32mg9YiDMlWlQjhkhClLCOl
+	itURkmJ2T1Wu8mC6Jx9vYFglPDm/MzMB2HvPESmuZEcdnscLQW1FckCr1TmOPe/XOdZ+DEKD8Xo
+	8zAHm1J50CGjnXJSNYjgUFswRIGdiVurliZcpjHVUH9u2FkTZZXS+mo4xfmmqqcHsZNbZmTGd/s
+	2SPyvw0BNvWHHXwK5XuOX/6CIo+s4pKBatgkfNsH4eqW2xKXcMLyUgg8BH1sgDqnC9hO7yd+iMQ
+	Ylysv+1HJJhePjzR8uuOJJfmzRXtci8shRlkdYjaYIjugJHSd0N0LyUYHkaIdIVEg7psJjek6SS
+	PpfuwNmGe8/zs3zn9+dtF98SSriVp36jBBSXqpwd6i618h17bMEiv+j4C+uSlK4=
+X-Received: by 2002:a17:906:7953:b0:c59:90be:1896 with SMTP id a640c23a62f3a-c59ea82f14dmr1169077766b.40.1798463744232;
+        Mon, 28 Dec 2026 05:15:44 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net (pd9513ab7.dip0.t-ipconnect.de. [217.81.58.183])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a440027sm784844066b.1.2026.12.28.05.15.42
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a440027sm784844066b.1.2026.12.28.05.15.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 05:15:42 -0800 (PST)
+        Mon, 28 Dec 2026 05:15:43 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Jeff Johnson <jjohnson@kernel.org>
 Cc: linux-wireless@vger.kernel.org,
@@ -100,9 +100,9 @@ Cc: linux-wireless@vger.kernel.org,
 	Balamurugan Selvarajan <quic_bselvara@quicinc.com>,
 	P Praneesh <praneesh.p@oss.qualcomm.com>,
 	Wei Zhang <wei.zhang@oss.qualcomm.com>
-Subject: [PATCH ath-next 10/12] wifi: ath11k: keep the SAR table over a restart
-Date: Mon, 28 Dec 2026 14:15:30 +0100
-Message-ID: <5f71ce4e3542ac3a860c5de1f22798ce379abeba.1798033252.git.julius@bairaktaris.de>
+Subject: [PATCH ath-next 11/12] wifi: ath11k: keep TWT on while an interface of the radio uses it
+Date: Mon, 28 Dec 2026 14:15:31 +0100
+Message-ID: <ae619c66881417a88943297809be9af78b8534fe.1798033252.git.julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1798033252.git.julius@bairaktaris.de>
 References: <cover.1798033252.git.julius@bairaktaris.de>
@@ -110,8 +110,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261228_051545_600619_AF000E0F 
-X-CRM114-Status: GOOD (  16.63  )
+X-CRM114-CacheID: sfid-20261228_051546_492823_BF1B09AD 
+X-CRM114-Status: GOOD (  11.66  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: ath12k@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -126,130 +126,79 @@ Sender: "ath12k" <ath12k-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-User space sets the SAR limits of the device once. The driver passes
-them to the firmware and does not keep them, and mac80211 does not
-repeat them. After a firmware restart the device transmits without the
-limits, until user space happens to set them again.
+The firmware switches TWT per radio, but the driver sets it from the
+interface that changed last. mac80211 raises BSS_CHANGED_TWT for every
+AP that starts. An AP without 11ax that starts beside an 11ax AP, or a
+station interface that joins an AP without TWT, therefore turns TWT off
+for the whole radio. The 11ax AP still announces that it is a TWT
+responder, but its stations can no longer use TWT.
 
-Keep the table and send it whenever the radio starts, as ath10k does
-with its SAR limits. The start fails if the firmware does not take the
-table.
+Leave TWT on as long as one interface of the radio uses it.
 
-Fixes: 652f69ed9c1b ("ath11k: Add support for SAR")
+Fixes: 6d293d447670 ("ath11k: add TWT support")
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
- drivers/net/wireless/ath/ath11k/core.h |  3 ++
- drivers/net/wireless/ath/ath11k/mac.c  | 47 +++++++++++++++++---------
- 2 files changed, 34 insertions(+), 16 deletions(-)
+ drivers/net/wireless/ath/ath11k/mac.c | 35 ++++++++++++++++++---------
+ 1 file changed, 24 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/net/wireless/ath/ath11k/core.h b/drivers/net/wireless/ath/ath11k/core.h
-index e6490635cad53..ea673d0c81582 100644
---- a/drivers/net/wireless/ath/ath11k/core.h
-+++ b/drivers/net/wireless/ath/ath11k/core.h
-@@ -729,6 +729,9 @@ struct ath11k {
- 	/* pdev_idx starts from 0 whereas pdev->pdev_id starts with 1 */
- 	u8 pdev_idx;
- 	u8 lmac_id;
-+	/* the table user space has set, protected by conf_mutex */
-+	u8 bios_sar_tbl[BIOS_SAR_TABLE_LEN];
-+	bool has_bios_sar;
- 
- 	struct completion peer_assoc_done;
- 	struct completion peer_delete_done;
 diff --git a/drivers/net/wireless/ath/ath11k/mac.c b/drivers/net/wireless/ath/ath11k/mac.c
-index 9d1e15aa6c876..be9a59071c6bc 100644
+index be9a59071c6bc..e9a738d568ad5 100644
 --- a/drivers/net/wireless/ath/ath11k/mac.c
 +++ b/drivers/net/wireless/ath/ath11k/mac.c
-@@ -6665,6 +6665,25 @@ static void ath11k_mac_wait_reconfigure(struct ath11k_base *ab)
- 				    ATH11K_RECONFIGURE_TIMEOUT_HZ);
+@@ -3580,6 +3580,28 @@ static u64 ath11k_mac_bss_lost_on_restart(struct ieee80211_vif *vif,
+ 	return changed;
  }
  
-+static int ath11k_mac_send_bios_sar(struct ath11k *ar, const u8 *sar_tbl)
++static void ath11k_mac_update_twt(struct ath11k *ar)
 +{
-+	int ret;
++	struct wmi_twt_enable_params twt_params = {};
++	struct ieee80211_bss_conf *info;
++	struct ath11k_vif *arvif;
 +
 +	lockdep_assert_held(&ar->conf_mutex);
 +
-+	ret = ath11k_wmi_pdev_set_bios_geo_table_param(ar);
-+	if (ret) {
-+		ath11k_warn(ar->ab, "failed to set geo table: %d\n", ret);
-+		return ret;
++	list_for_each_entry(arvif, &ar->arvifs, list) {
++		info = &arvif->vif->bss_conf;
++
++		if (info->twt_requester || info->twt_responder) {
++			ath11k_wmi_fill_default_twt_params(&twt_params);
++			ath11k_wmi_send_twt_enable_cmd(ar, ar->pdev->pdev_id,
++						       &twt_params);
++			return;
++		}
 +	}
 +
-+	ret = ath11k_wmi_pdev_set_bios_sar_table_param(ar, sar_tbl);
-+	if (ret)
-+		ath11k_warn(ar->ab, "failed to set sar power: %d\n", ret);
-+
-+	return ret;
++	ath11k_wmi_send_twt_disable_cmd(ar, ar->pdev->pdev_id);
 +}
 +
- static int ath11k_mac_op_start(struct ieee80211_hw *hw)
- {
- 	struct ath11k *ar = hw->priv;
-@@ -6750,6 +6769,13 @@ static int ath11k_mac_op_start(struct ieee80211_hw *hw)
- 		goto err;
- 	}
+ static void ath11k_mac_op_bss_info_changed(struct ieee80211_hw *hw,
+ 					   struct ieee80211_vif *vif,
+ 					   struct ieee80211_bss_conf *info,
+@@ -3844,17 +3866,8 @@ static void ath11k_mac_op_bss_info_changed(struct ieee80211_hw *hw,
+ 	    !ath11k_mac_vif_chan(arvif->vif, &def))
+ 		ath11k_recalculate_mgmt_rate(ar, vif, &def);
  
-+	/* the firmware may have been restarted and must not exceed the limits */
-+	if (ar->has_bios_sar) {
-+		ret = ath11k_mac_send_bios_sar(ar, ar->bios_sar_tbl);
-+		if (ret)
-+			goto err;
-+	}
-+
- 	__ath11k_set_antenna(ar, ar->cfg_tx_chainmask, ar->cfg_rx_chainmask);
- 
- 	/* TODO: Do we need to enable ANI? */
-@@ -9690,8 +9716,8 @@ static int ath11k_mac_op_set_bios_sar_specs(struct ieee80211_hw *hw,
- {
- 	struct ath11k *ar = hw->priv;
- 	const struct cfg80211_sar_sub_specs *sspec;
-+	u8 sar_tbl[BIOS_SAR_TABLE_LEN] = {};
- 	int ret, index;
--	u8 *sar_tbl;
- 	u32 i;
- 
- 	if (!sar || sar->type != NL80211_SAR_TYPE_POWER ||
-@@ -9706,18 +9732,6 @@ static int ath11k_mac_op_set_bios_sar_specs(struct ieee80211_hw *hw,
- 		goto exit;
- 	}
- 
--	ret = ath11k_wmi_pdev_set_bios_geo_table_param(ar);
--	if (ret) {
--		ath11k_warn(ar->ab, "failed to set geo table: %d\n", ret);
--		goto exit;
--	}
+-	if (changed & BSS_CHANGED_TWT) {
+-		struct wmi_twt_enable_params twt_params = {};
 -
--	sar_tbl = kzalloc(BIOS_SAR_TABLE_LEN, GFP_KERNEL);
--	if (!sar_tbl) {
--		ret = -ENOMEM;
--		goto exit;
+-		if (info->twt_requester || info->twt_responder) {
+-			ath11k_wmi_fill_default_twt_params(&twt_params);
+-			ath11k_wmi_send_twt_enable_cmd(ar, ar->pdev->pdev_id,
+-						       &twt_params);
+-		} else {
+-			ath11k_wmi_send_twt_disable_cmd(ar, ar->pdev->pdev_id);
+-		}
 -	}
--
- 	sspec = sar->sub_specs;
- 	for (i = 0; i < sar->num_sub_specs; i++) {
- 		if (sspec->freq_range_index >= (BIOS_SAR_TABLE_LEN >> 1)) {
-@@ -9735,11 +9749,12 @@ static int ath11k_mac_op_set_bios_sar_specs(struct ieee80211_hw *hw,
- 		sspec++;
- 	}
++	if (changed & BSS_CHANGED_TWT)
++		ath11k_mac_update_twt(ar);
  
--	ret = ath11k_wmi_pdev_set_bios_sar_table_param(ar, sar_tbl);
-+	ret = ath11k_mac_send_bios_sar(ar, sar_tbl);
- 	if (ret)
--		ath11k_warn(ar->ab, "failed to set sar power: %d", ret);
-+		goto exit;
- 
--	kfree(sar_tbl);
-+	memcpy(ar->bios_sar_tbl, sar_tbl, sizeof(sar_tbl));
-+	ar->has_bios_sar = true;
- exit:
- 	mutex_unlock(&ar->conf_mutex);
- 
+ 	if (changed & BSS_CHANGED_HE_OBSS_PD)
+ 		ath11k_mac_config_obss_pd(ar, &info->he_obss_pd);
 -- 
 2.53.0
 
