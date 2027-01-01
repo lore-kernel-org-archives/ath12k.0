@@ -2,87 +2,100 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78EC3606A69C
-	for <ath12k@archiver.kernel.org>; Fri,  1 Jan 2027 15:48:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70EEF606A683
+	for <ath12k@archiver.kernel.org>; Fri,  1 Jan 2027 20:40:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LIfgj0YW;
-	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=WvVUZtnP
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=L7sW/KxI;
+	dkim=pass (2048-bit key) header.d=zomp.com header.i=@zomp.com header.a=rsa-sha256 header.s=google header.b=XFmiqwxE
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=3M931TLJeelkAFSjp8jsHGub6da24LmE+goKH8CUMB4=; b=LIfgj0YWei31u9
-	udTZPd6W4ZKrydNh9fCbRCLAwpbNYdYWgncN67/t6bxP+WE7GoqRSw3AvAy6xNFQvkKZZZfDP2b3T
-	7Da+TqRwOtJU2FfHnZ3MdZN75YJYjrkTous6P6UfRpEiY4drDO7V03WjMZMIuRkS4NWo6kb6zl2m8
-	rOqzr99JPVKYCiJxtovFkIDV4yrp6u45ZeZIXTiEmY2w1qca3qIVjzhRvt5tPmBzL9qyrRIsAPymL
-	Uu6TDhaPXJe9mrLa3140Z1I1HtqWkSYrAkAgqrrSw9gsNSkGpxBEp1Aw1419FaLMfcZyuTiSO0IiD
-	CsLAndR01ixjhPpY6R5Q==;
+	List-Owner; bh=mYmTWsuY2d7ZZFBtGnL3hTrQUe2Yh8usbjV+u0mog44=; b=L7sW/KxI0yK7sE
+	Y5FqdhPqnkvG2KtbAD5W+ujodwZZen2mlKB2QTTn5ncklSdm82hLI8xMQkgXPqep+Lwo31bf/rEkv
+	NTiEhQVA5EET6PE/i/MIhzbrNDjpr0LgAQGHpPYbRxpKp0WrOkCflReCDDQZR7kSMLao19UpAoyzy
+	0gydnBpDX6CnG+l46Dw6MdQFEXGBPwHhRLHf9MY6TgbCHmxiikKVI0hFu8eZREgYcvkf/j/5cuJ1f
+	vF9+InhEMrwMIkyyTXe87rhQU8X+/QF+krSiZL8DTLxxk4LUhZliPcBtYTywUlc86jTevY+wOBj3I
+	44Wjm/CF58eKVGeU+MCQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjerw-00000001dCS-0dJE;
-	Fri, 01 Jan 2027 15:48:40 +0000
-Received: from azure-sdnproxy.icoremail.net ([52.187.6.220])
-	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjerr-00000001dBW-2OQG
+	id 1xjjPr-00000001s95-0SOX;
+	Fri, 01 Jan 2027 20:39:59 +0000
+Received: from mail-qk1-x732.google.com ([2607:f8b0:4864:20::732])
+	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
+	id 1xjjPn-00000001s8k-4AyW
 	for ath12k@lists.infradead.org;
-	Fri, 01 Jan 2027 15:48:38 +0000
+	Fri, 01 Jan 2027 20:39:57 +0000
+Received: by mail-qk1-x732.google.com with SMTP id af79cd13be357-95302c86c24so1136645285a.0
+        for <ath12k@lists.infradead.org>; Fri, 01 Jan 2027 12:39:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
-	Date:Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	Content-Transfer-Encoding; bh=3M931TLJeelkAFSjp8jsHGub6da24LmE+g
-	oKH8CUMB4=; b=WvVUZtnPeR90QBZL7KEcH97geHhmR8J7BEt9DA5zMUeNR6vroM
-	JYQCvmKSCb2cSnSG/ylTtO+4+jbJT0TThhuq34WjsvFznzhLBlJbYQlIzfys6IPS
-	iH+WgnJHmMPK5c0TcUqRIS6QdjmJhCEH22U83+QOCvphzScjM8lLkkZeY=
-Received: from localhost.localdomain (unknown [59.66.217.214])
-	by web4 (Coremail) with UTF8SMTPA id ywQGZQAH1jnHyjdrEKFTAA--.55678S2;
-	Fri, 01 Jan 2027 23:48:24 +0800 (CST)
-From: Pei Wang <wang-p23@mails.tsinghua.edu.cn>
-To: Keqin Zhang <2024302183046@whu.edu.cn>,
-	Jeff Johnson <jjohnson@kernel.org>
-Cc: ath12k@lists.infradead.org,
+        d=zomp.com; s=google; t=1798835994; x=1799440794; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mYmTWsuY2d7ZZFBtGnL3hTrQUe2Yh8usbjV+u0mog44=;
+        b=XFmiqwxE9k16yqQTWWllH0mPjtSBCDgDZo0D+YP0EKpnFqwVqvUHDzIb+eU9Cu79VD
+         6bhup6kNOe2SmuZQm/GJ4IPUKQ1CYi/MWyHRbcq6ZOUGCZtFA5Fb6USOftANhtn10WUX
+         CYkgrsJEbYf6dy6mRb8w1aaLSFGNd4Ffk5/8JptgQdMTswu48ympbgvp6MA7FWK6Vr96
+         72Gni3pXBrMqpLtLYO52yVW55rGIzkhfbrFwQrN4mfQ1MbB0c4irTjxesNNwOA23JBml
+         fUhs+g5WOeBVmbJS0mR6xR7f+pozIMMvLYp2T5mAI8iqzC4e4Z9R9o3AX6oI2+5chz/l
+         a/oQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798835994; x=1799440794;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mYmTWsuY2d7ZZFBtGnL3hTrQUe2Yh8usbjV+u0mog44=;
+        b=fYNNW24kx7tl7aevZlEqRQF4nR8gGNu2nqEcA/0BhjhpTdvF6Y5LKTTDF458lUdi01
+         qnOdAvzZLHV5Mt7e+oLO4TPtQO87vCC+4xv1hB+8zp3lfVJ7Z+MpdM/Tpg+yBvfRn/wZ
+         8T0yptzGWDiMsAIaRmuVKoXnU8agq+jwHipwknNDrzkve0USpRZnNxUYjZYWpUJBvC2i
+         Sgj3ekBYb4EeDy7Jyy+fiA8kMTkWhW1L2kq8wZuOEN9VNdQW9dkU4mea3qYyBwLV7A6q
+         BEkUvqhH4HtksHtbjqpnY882tCH+/x4bqWCZNSwCICCWp1yd2yY8ecgCigB12UsgHrXw
+         1/7w==
+X-Forwarded-Encrypted: i=1; AL+hErF0lBB/RuqPWCg74z9eCyM1RYEGCrrrkTQ962TL6/tcDlVWU37BticRmgUKe2HXx9mphjZFP68=@lists.infradead.org
+X-Gm-Message-State: AB4q+uEUSKCBQgCUSoImYnTYPyRhEfpIuzcU+PMb6AFfk3QCHEWkHG8o
+	c0jyya1t5bT2nb/l+khe2vtx0DDUcaJVttNavWzHx3//uZ1EO9wqHk6eXB/vlBg9lOI=
+X-Gm-Gg: AZFdTZdxTeMszygXSYU9q6ZRoLvUK/8TLR+EpR56vskfg0A7cYqS7XlZIA/V4LSKNOc
+	NfS3YYTOWD40c9pVJyJpmJ62EDN/MiielIMO2DpaiU5l6MjV56GL215XeEMLr6q4tRvEEzvzYpj
+	xPYkhec2S+aZ+fkyXrT5teq5Z6w4wbOfK7x4lNXAWP6+YAgAKzeP64vk6uIDuVAeKzw3VABBvph
+	SmsqI+5jBiKIn43WTFKAtVBqcWO7Gm03VxL6jbMHFjZiYu1MDkKSsk/1MgjpRmq3QuSUv+z850D
+	nJ1PkaffyKhm+aVgKk4jhbayR+QJ0IOe0eats3pyGb2lZTqj5URlgCiWEgbWTZ6kVbWJOvaHJ3P
+	gAnNOlQRjHenx0NBVYWo9mhfY1xPlUAXot9Qdzw6CaYnjEV2QgLisSOsRmJOTRMyhK50xirgKpQ
+	EdUvWEkevCIl1sPs+LKcaWkREGJSFSfzZpCr5TuxguwNohWkGo4JvDgGONOHOhC5qrFrTiJrDjI
+	MOx8XhHTdt0MrkpBNeRWdpj7HNZA1Yf/7PqK2adDH+pdqjBaHuldpdrc/fAXyq5i9pg/jnkres2
+	nyoriw1G/UVV/D5Ss66fDUENDOqfd4/c/qFcFFBirMNhrHqQr5UxFpkaiEo2CSOV0CBjSSD75ly
+	Tk+9ONm1cOc+3aLSveVKwMKDz205mo9Dp/UixrOYtxZToS8bcSrEhQK55LzQ6H4O7GtPK9tx8BK
+	gsWc0czqapCRAO
+X-Received: by 2002:a05:620a:4456:b0:96a:37fa:75e1 with SMTP id af79cd13be357-96a37fa7998mr1922447185a.27.1798835994219;
+        Fri, 01 Jan 2027 12:39:54 -0800 (PST)
+Received: from zompbox.tail109f3e.ts.net (bras-base-toroon0648w-grc-95-70-49-188-60.dsl.bell.ca. [70.49.188.60])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df42a410sm3094622485a.16.2027.01.01.12.39.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 12:39:53 -0800 (PST)
+From: Victor Irzak <victor.irzak@zomp.com>
+To: Sebastian Salmhofer <sebastian.salmhofer@salmtek.com>,
 	Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
-	Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>,
-	Karthikeyan Periyasamy <karthikeyan.periyasamy@oss.qualcomm.com>,
-	Harshitha Prem <harshitha.prem@oss.qualcomm.com>,
-	Kalle Valo <kvalo@kernel.org>,
-	Sasha Levin <sashal@kernel.org>,
+	jjohnson@kernel.org
+Cc: Christopher Griffin <christophergriffin05@gmail.com>,
+	ath12k@lists.infradead.org,
 	linux-wireless@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [BUG] wifi: ath12k: ag->mutex/core_lock deadlock in ath12k_core_hw_group_create()
-Date: Fri,  1 Jan 2027 23:48:23 +0800
-Message-ID: <20270101154823.6081-1-wang-p23@mails.tsinghua.edu.cn>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <179788209634.243262.4974251892845813877@whu.edu.cn>
-References: <179788209634.243262.4974251892845813877@whu.edu.cn>
+Subject: Re: [PATCH] wifi: ath12k: flush REO queue extension descriptors before freeing the qdesc
+Date: Fri,  1 Jan 2027 15:39:31 -0500
+Message-ID: <20270101203931.191360-1-victor.irzak@zomp.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <376dbf6f-ecda-49ca-a7c0-af2a4077e945@salmtek.com>
+References: <376dbf6f-ecda-49ca-a7c0-af2a4077e945@salmtek.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: ywQGZQAH1jnHyjdrEKFTAA--.55678S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxWFy7ZrykXr1DKw13Cr1rZwb_yoW5ZrWrpF
-	W8Xrn8tFW8uFs7Wr1jqw1xZa48X3WkGrZ0gr13J3WrCFn8CrnayF1rtF4YvFZ5tF43A3Wj
-	kws0vry8AFyjyaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBlb7Iv0xC_tr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I
-	8E87Iv6xkF7I0E14v26rxl6s0DM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
-	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r126r1DMc
-	Ij6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l
-	FIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6ryrMx
-	AIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_
-	Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwI
-	xGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWx
-	JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcV
-	C2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU8Ma0PUUUUU==
-X-CM-SenderInfo: 5zdqwgrsstqzpdlo2hxwvl0wxkxdhvlgxou0/1tbiAgITCWs21LB0lwAFsF
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20270101_074835_779960_886CDDA3 
-X-CRM114-Status: UNSURE (   9.83  )
+X-CRM114-CacheID: sfid-20270101_123956_062016_92226699 
+X-CRM114-Status: UNSURE (   7.61  )
 X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.8 (--)
+X-Spam-Score: -2.1 (--)
 X-BeenThere: ath12k@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -93,78 +106,54 @@ List-Help: <mailto:ath12k-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/ath12k>,
  <mailto:ath12k-request@lists.infradead.org?subject=subscribe>
 Sender: "ath12k" <ath12k-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 21, 2026 at 07:41:36PM +0000, Keqin Zhang wrote:
-> While auditing probe and teardown synchronization in
-> drivers/net/wireless/ath/ath12k/core.c and
-> drivers/net/wireless/ath/ath12k/qmi.c, we found a deadlock between
-> ath12k_core_init() / ath12k_core_hw_group_create() and the asynchronous
-> QMI event worker ath12k_qmi_driver_event_work() (verified on v7.4-rc4,
-> commit 7cd8495c0f16).
+Independent reproduction on a host without an IOMMU, where the late
+writes land in freed memory, and a data point on the open question
+about FLUSH_QUEUE_1K_DESC.
 
-Hi Keqin and ath12k maintainers,
+QCN9274 hw2.0 PCI WLAN.WBE.1.4-01734-QCAHKSWPL_SILICONZ-1 on an
+IPQ9574 board (TP-Link Archer GE800), OpenWrt, backports 7.2. After a
+few days of normal use we got a kmalloc-2k oops. With
+slub_debug=FZPU,kmalloc-2k it was caught as "Poison overwritten" at
+0x100-0x1ff of a freed object: "94 ef be bd 00 ..." at 0x100 and
+"94 ef be cd 00 ..." at 0x180, the headers qdesc_setup writes for
+ext_desc[1] and ext_desc[2].
 
-I independently ran into this same teardown deadlock while auditing
-ath12k on mainline commit ec4bfec84a86, and wanted to add two pieces of
-evidence and a note on an overlapping patch rather than opening a
-duplicate report.
+To measure it, I kept each retired qdesc DMA-mapped for 30 s, filled
+with a poison pattern, and logged any 128-byte line that changed.
+Load: one station deauthenticated every 20 s, with large ICMP echo
+replies in between to generate uplink aggregates.
 
-1. Earlier QMI events also hit ag->mutex before FW_READY
+- stock (single flush with FLUSH_QUEUE_1K_DESC): 2 of ~1500 retired
+  qdescs written to, 2.5 s to 12.6 s after the FLUSH_CACHE status.
+  One got 0x100 and 0x180, then 0x200 in a later burst; the other got
+  0x200-0x300 and 0x400-0x580. Never 0x000 or 0x080.
+- this patch as posted (per-line flushes, flag kept on the base
+  flush): 0 of ~2000, 135 deauth cycles, no FLUSH_CACHE send failures.
+- per-line flushes with the flag dropped from the base flush (the
+  pre-b706fb4e580b sequence): 0 of ~2300.
 
-In addition to ATH12K_QMI_EVENT_FW_READY ->
-ath12k_core_qmi_firmware_ready(), two earlier events handled on
-ab->qmi.event_work also acquire ag->mutex:
-- ATH12K_QMI_EVENT_HOST_CAP -> ath12k_qmi_host_cap_send()
-- ATH12K_QMI_EVENT_REQUEST_MEM -> ath12k_qmi_alloc_target_mem_chunk()
+So on WBE.1.4 no late writes were seen with either variant; the flag
+made no visible difference.
 
-Because ath12k_core_soc_create() starts QMI via
-ath12k_qmi_init_service() before ath12k_hif_power_up(), a single-device
-power-up failure can deadlock in err_qmi_deinit ->
-ath12k_qmi_deinit_service() -> cancel_work_sync(&ab->qmi.event_work) as
-soon as HOST_CAP or REQUEST_MEM is queued, without needing FW_READY to
-have arrived yet.
+Christopher's patch [1] looks like the same problem and holds the
+buffer for 5 s instead. The latest write here came 12.6 s after the
+flush status, so that hold would not have covered it. The per-line
+flush may also answer the question there about a sequence that covers
+the extension descriptors.
 
-2. Controlled QEMU reproduction
+The test code and this report were prepared with Claude, an AI
+assistant.
 
-Since I do not have physical ath12k MLO hardware, I tested this path in
-a 5-vCPU x86_64 SMP QEMU VM (CONFIG_PROVE_LOCKING=y) on ec4bfec84a86
-using an out-of-tree module that simulates an ath12k_hif_power_up()
-failure while queuing ATH12K_QMI_EVENT_HOST_CAP on ab->qmi.event_wq
-(with an 80 ms synchronization window). This triggered a lockdep
-circular locking warning between ag->mutex and
-(work_completion)(&ab->qmi.event_work) and blocked both
-ath12k_core_init() (in cancel_work_sync()) and
-ath12k_qmi_driver_event_work() (on mutex_lock(&ag->mutex)).
+[1] https://lore.kernel.org/r/20261207-b235-reoq-v1-1-464bd0e2ff6a@gmail.com
 
-3. Overlap with the in-flight recursive core_lock patch
-
-There is also an in-flight patch on linux-wireless targeting the
-destroy: rollback loop in ath12k_core_hw_group_create():
-  https://lore.kernel.org/r/20261218164746.3544038-1-sashal@kernel.org
-
-That patch removes the outer ab->core_lock around
-ath12k_core_soc_destroy() to avoid recursive locking in
-ath12k_reg_free(), but ag->mutex remains held across both
-err_qmi_deinit (ath12k_core_soc_create()) and the multi-device destroy:
-loop, so the ag->mutex <-> ab->qmi.event_work deadlock on HOST_CAP,
-REQUEST_MEM, and FW_READY still occurs with that change alone.
-
-When dropping ag->mutex around ath12k_qmi_deinit_service() / rollback,
-keeping ath12k_hw_group_mutex held across group creation and rollback,
-marking members as tearing down so late QMI events do not start a core
-or allocate target memory, and still protecting shared ag->mlo_mem
-cleanup in ath12k_qmi_free_target_mem_chunk() under ag->mutex appear to
-be needed to avoid races in multi-device MLO groups.
-
-Not tested on real ath12k hardware.
-
-Best regards,
-Pei Wang
-
+Tested-on: QCN9274 hw2.0 PCI WLAN.WBE.1.4-01734-QCAHKSWPL_SILICONZ-1
+Tested-by: Victor Irzak <victor.irzak@zomp.com>
 
