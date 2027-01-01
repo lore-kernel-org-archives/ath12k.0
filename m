@@ -2,105 +2,103 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93619606A684
-	for <ath12k@archiver.kernel.org>; Fri,  1 Jan 2027 00:20:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B289606A31F
+	for <ath12k@archiver.kernel.org>; Fri,  1 Jan 2027 00:39:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KVnWBpDS;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UrUqun+M
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SUJ0LYFJ;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LBR3Tk6+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=WmpD0j5Ycu+nDt6prIn5L0azy2edGcoZyziY9WsemeU=; b=KVnWBpDSwMlM/Q
-	fms970nh5JpNp2t1NlDbMyOO6+oOJZDVI/U0BjDvXVyDHj1U503UNgBFMeRB82kb+ubaz1oE40UN1
-	cTc5/qlxvFSvuWscLIH2z+8pYc4crDq4FJmEV9L9TsRdnaQjCf1GOmxdt0Ejkto8tVcio0Mu/s44H
-	v2TLvLltEW5Ngpz9vlLkRSkMufIR6jqAbNjjbBtLnVIDSSX6UCpaOesPjo+jfu1uuSuQeFv84qvC7
-	aXyLInc4DPCWvUC0cWkGCHpMnocswm9t1dlp1UV3fEostCLp1h/KmwMuq+9rmegJyN3AnkkkbVRSM
-	TFjKQ8yN465qT/otgiwA==;
+	List-Owner; bh=C+pHBk8XSuXgbR9qEvF+4HxyMxamOM0aVmeXMT9K6wU=; b=SUJ0LYFJEv4P/5
+	Hok7dnCkEQrgSZlzIqk/VatnZouEUuJ7NVdBkGXLGDyonDsL4roUcxhM8jyff17FJRMx1Hn+7qYAx
+	VtblgzLmd6fvhTzWzp6/UJnmK/XDjzwX2EpbRUMlNEdIY/X7lsIZEgyp9UbUHdDEc0EL/GXQJREvY
+	RpNzVM5pMjUeLmgpKiSqhOpVXnQYkyR4mzwfsYdKD2XoL5i9aZUeBkK7Zv+paXiID4DIjYjYy454m
+	/J0nAmmYLZ/mxpU8t4CxYvK0nlfa50y+Wvn/TVi7CEJ44UxP4rHKSDgeS/P2pTALzsxjpc+Tn1aP6
+	vcoIl4KGO2vDMKZREJAA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjQNk-00000000joa-1RjN;
-	Fri, 01 Jan 2027 00:20:32 +0000
-Received: from mail-wm1-x32c.google.com ([2a00:1450:4864:20::32c])
+	id 1xjQfn-00000000kpQ-1Oxp;
+	Fri, 01 Jan 2027 00:39:11 +0000
+Received: from mail-wm1-x333.google.com ([2a00:1450:4864:20::333])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjQNg-00000000jkl-2QS9
+	id 1xjQfk-00000000knZ-3d9O
 	for ath12k@lists.infradead.org;
-	Fri, 01 Jan 2027 00:20:30 +0000
-Received: by mail-wm1-x32c.google.com with SMTP id 5b1f17b1804b1-4bdd1aca78bso55276345e9.3
-        for <ath12k@lists.infradead.org>; Thu, 31 Dec 2026 16:20:27 -0800 (PST)
+	Fri, 01 Jan 2027 00:39:09 +0000
+Received: by mail-wm1-x333.google.com with SMTP id 5b1f17b1804b1-4bf34cbec06so31048995e9.1
+        for <ath12k@lists.infradead.org>; Thu, 31 Dec 2026 16:39:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798762827; x=1799367627; darn=lists.infradead.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=WmpD0j5Ycu+nDt6prIn5L0azy2edGcoZyziY9WsemeU=;
-        b=UrUqun+M0CmehiYVYDdin4KrniaOetvR4VaXsK3n3XRJI4UL/3EvwAxt16QH1jUy2b
-         kJs+ka3O17219LmXfwD4vFoAbysiiFE8vcfa42ukseXXW8rwlzdRNLo/1j5i2JpxtZ5C
-         OembIFPEd9Cgp+S06YuQ2usxLrpqdswx3NpnT+gnafHHv/0MSrejxUAJGpnJ6+gRYP+z
-         rguxrkVWxrnfqvbYxeV+o0nppL/TmEF25sT3qhJaidg7+/viAYyUVUe52cZVl1vt2Gh/
-         B6bX4vMQSXI1nkAMl4ijdk9kIwbts1Q+wX2VqSdoepbvTvGe5/fAsXQyhS8j8sDW+j/1
-         DQcg==
+        d=gmail.com; s=20260707; t=1798763947; x=1799368747; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=C+pHBk8XSuXgbR9qEvF+4HxyMxamOM0aVmeXMT9K6wU=;
+        b=LBR3Tk6+mwoYSevNysHG6NGaKyV8j5OfnZR1kX+bQMAAQkwJpV1Viz/jT5OA/jYqLW
+         deqTlHr+xiDRON+I4nzUXIJ80O2LWgqdQouLiaV+dm4mZVlX/59007jmaH3MidlDE5p9
+         Lx2rhKE9tYqzdV3NeWTW+ro9hLfmGdAejxCcgkyfZeLy3kefytFM8HpZRVnYlKHkn39b
+         6uAXcP03Y3pF7G/5AqTni6/5w8/f/dLK9gIqsUIao6qglckQsxbhiUqeRUdYIqBnv4TF
+         3t6qmXN7cWrzzfEedtSkHcmrwxUWdcpkV3CtwJKDJcGof/V6ysPun1nD5y0XCLD4Swhr
+         vJ8Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798762827; x=1799367627;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1798763947; x=1799368747;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=WmpD0j5Ycu+nDt6prIn5L0azy2edGcoZyziY9WsemeU=;
-        b=JBVuxnN4S0ogDyILQoIAtp8/AQaJ/vtLNDuSsnL4JC93Fym/c/bMEQyxQ+gC3fJ9sl
-         7JBpuUY0o0GBjBNzpxmULfPwNiQ2OAHIEwBhbikXALjB6BoueIjGSxp5Th6xPUL4+X+z
-         AYPVMR/GKyTguUH0LGhg7Lq15MrXZIGl2nJwsDI99ubucK98cd9d9lecncuZQYHO9z1K
-         b+yqkVWdAutKzxu7kQMQirXj2Gv5k5zs+epDCSn6L6WfUBA8CTXt/oXEQwKlst75l+6o
-         Rp5OOrL6xi3DtZQMh9u0ub8kWLE0vMPdMj+ZAnn/QYr6h6GSRdE3+Hm9eraPKsSTwPxE
-         M35Q==
-X-Forwarded-Encrypted: i=1; AL+hErHLdtQdFqgDAoObVKQala4x2l7WDOHV8e2xv+j7ZkD1NiZG+kVyHsm1Xa9Sysrr1kmIUHqeqpM=@lists.infradead.org
-X-Gm-Message-State: AB4q+uEgNVXlbKaZ9Ij9wmnFM/iQ6D3UqokSnb5XMNVxOtL75Dcgzk2P
-	MjbVqiWpfsR6Cv+SnIFTpchpREFgzyaFA9uCULezUGJ/u+pth04OPpSa
-X-Gm-Gg: AZFdTZfS7PspmSv+xWx7JOTjgFoS59piHeFDvO6QTz2wie/Y71zBKROBs0MKg3JsovJ
-	PMjlgM+Th+TbEVpt1Yq8mG+SeFonXg62K6AQEgfHSpJGM10b8De6LJiq53/Wu48/QjOF1F6vvwO
-	4dNccXuP/EpdYk2Nit59RxjBv+T7IFQP9HJ0m6F8GKAMtuWsrcUf7QoINpP0Mxe1OYxb44XSyCT
-	WvR7vrB2Oi8UuNny+TcHs0//dfimKv8NMxN51VG4401lW7VRtLbpE/7lQ78k5C3yRCDDvEEQIsg
-	U/YKF1N41at3a9fZSxFeG75dE2uXFJFJ1V3uKvmDcrEOrJyv9f/An8k1u4rKK6xLEp5iCcdW03r
-	eFgX8+KZBuLJx5TA3y8f0z/7po4sWefqJF0e6KJstAP4CkmPfTh0dEz+aRsk4T3No7bZRU1lM6R
-	f9hRB+bAMzapvwvoR79dJ4cIvM4UT1/P74Fy+mV68nUyY00zkLLzKPBTQ1ZqNRwckipz8NQq8Jw
-	VL2YXhEetaQ9D7XguobRfmu+WkMNMMlRu7NXQ/0sh0o06Y+Dan86Yn1GCQCLCCmAA8JItLu+TI7
-	UfjyKqkl/ycHlFrBI7oNRMesJhg7STqWVattAzsd/DesRvfS1NGC+PQ6tw==
-X-Received: by 2002:a05:600c:c096:b0:4bd:c6db:18ab with SMTP id 5b1f17b1804b1-4bdcf8c0893mr401176065e9.14.1798762826556;
-        Thu, 31 Dec 2026 16:20:26 -0800 (PST)
-Received: from [192.168.0.13] ([24.133.120.15])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf47c57cbdsm93255835e9.4.2026.12.31.16.20.25
+        bh=C+pHBk8XSuXgbR9qEvF+4HxyMxamOM0aVmeXMT9K6wU=;
+        b=123bDfea5q3dTgVfaPIIrPgS2gTTrcxQQiqgyA/+QAfQNv/aRLBAR39lrOJ6tP4CmD
+         Es7NGMfU03HSzkRHmbgApx85YNSOgnXkeE/VvzP764VBVdSRMxTv/ve1QRXSfAMtox/Y
+         rLUzQn+h5rsrJVsomiOSL5QdaPIhzcIPZsW96uYPmEuI/vneFSmUGnE1LFTX78R58lLD
+         kkKcfhcJvXL/Yx6YdD+OtDs0eUPixniYwPpREgd1BoNno4bTBwju4bi0dfMzhUCxy6ut
+         MECNJskOKYRd4Xf6vNmj05ze2Tq1my/DJ6Gm58u+tATl1jOuVo7aarIoBNOYLxGAzEoY
+         SRsg==
+X-Forwarded-Encrypted: i=1; AL+hErEmn4A8Irj6fuCxQ5yi2Miype/rMVeMKnSKOMeNh5bJ6dX+2QjEF29y7Z2nOPXMHWpEeeezOIs=@lists.infradead.org
+X-Gm-Message-State: AB4q+uE/xswqGyxlrKg9BZam/nrXxZ+BwHrhUzty57d1NOZlUDZxe/Rn
+	HrjvYbA4DllRc9gR0Yqan0cZhX42L1l4Ba6S273fDnTN+1PN6f9VvzaA
+X-Gm-Gg: AZFdTZchU9gUmaK231QClLunrAbGUPrX+C2zoQfAqUXry9wts2VvleE4AibB5bXwZ6u
+	pBD7O0BySWDGez/PtKGg+7abJX+INe/6P6ue79LemDJzWJd9ExxW+7xIx1055pbQ71ruDMz1qux
+	VHMiDV6oupr0Rl5a/1WhIxtH5LutFGzmNUr9OvMODNU+bATel1LNARpR55PQi3iC9GkaXBO0zsA
+	eRY5bAlg1kalBclugZeMWsKonJVXEA+idFOwIINSKXxB/1jZTMdCMez/8ca+q2szButXNzviUz+
+	gbdfV4Pw6IDOxYPkM0JiTT35coQqHvU+bXwy098BeNP0n99FeglclUTzqHXiOj+j8BQp+hxlc9h
+	nXWJfGbC/D36GCS6kt6+gWVML+Shl4fOyb2PE0nW6sR7oe2cvky3HcNDub5N1O2C+n8fAzXrs5j
+	QaG5PCRU9tIyAuAFMggR4F2yNolHkp9//R7CJGXfHtzobc3pVlhvIsKcGTFXr6csGWfU9WuH7xx
+	pEpJNcnhcaP+0sPVShXJkM/YDpLNxAe49H3ldZ3ZSrbnHLRbSuyu64jSvC6P6/1uXOHFM7Dz2Fn
+	bIsmwODXXMwsWcSgdQF60UYNda6H2aOk9CW6H6aWCJ9ZA2yL1IZnzr09FVn0R2EvFW+MGL+Zhzs
+	=
+X-Received: by 2002:a05:600c:37c3:b0:4bd:cc46:8669 with SMTP id 5b1f17b1804b1-4bdcf8d62f3mr533475945e9.22.1798763947236;
+        Thu, 31 Dec 2026 16:39:07 -0800 (PST)
+Received: from archlinux.tail29d403.ts.net ([24.133.120.15])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb734a072sm907823515e9.8.2026.12.31.16.39.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 16:20:26 -0800 (PST)
-From: =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
-Date: Fri, 01 Jan 2027 03:20:19 +0300
-Subject: [PATCH 2/2] wifi: ath12k: Fix the tailroom check when reassembling
- RX fragments
+        Thu, 31 Dec 2026 16:39:06 -0800 (PST)
+From: =?UTF-8?q?Orkun=20Emin=20Sar=C4=B1?= <sariorkunemin@gmail.com>
+To: Jeff Johnson <jjohnson@kernel.org>
+Cc: =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>,
+	Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
+	linux-wireless@vger.kernel.org,
+	ath11k@lists.infradead.org,
+	ath12k@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH RESEND 1/2] wifi: ath11k: Fix the tailroom check when reassembling RX fragments
+Date: Fri,  1 Jan 2027 03:39:03 +0300
+Message-ID: <20270101-ath-defrag-tailroom-v1-1-b3a4af0e74bb@gmail.com>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20270101-ath-defrag-tailroom-v1-0-1a5d81b509ec@gmail.com>
+References: <20270101-ath-defrag-tailroom-v1-0-1a5d81b509ec@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20270101-ath-defrag-tailroom-v1-2-1a5d81b509ec@gmail.com>
-References: <20270101-ath-defrag-tailroom-v1-0-1a5d81b509ec@gmail.com>
-In-Reply-To: <20270101-ath-defrag-tailroom-v1-0-1a5d81b509ec@gmail.com>
-To: Jeff Johnson <jjohnson@kernel.org>
-Cc: Baochen Qiang <baochen.qiang@oss.qualcomm.com>, 
- linux-wireless@vger.kernel.org, ath11k@lists.infradead.org, 
- ath12k@lists.infradead.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, 
- =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798762822; l=2179;
- i=sariorkunemin@gmail.com; s=20261103; h=from:subject:message-id;
- bh=mBqfbfJ6i82m/LloOlPPcqIWYjDFfUWwVR7WyeYBQYU=;
- b=HUr/bNC1fxU22nOGBG0LzF2Nr17ak9G3PgV3OVeYM2jx0GTeH3MBuH8Ttwz1pOi9nYW5KHV/5
- of4EP2HTtIjBB/oVlk2JI5sTfmz6I+LB5/3dzOWKRxv+1h6783xHPbJ
-X-Developer-Key: i=sariorkunemin@gmail.com; a=ed25519;
- pk=MJ3Y3somkGDQVAXOSR189QAqWOcfzYCRkL1cSQgJXnE=
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798763848; l=2102; i=sariorkunemin@gmail.com; s=20261103; h=from:subject:message-id; bh=OtcVBshk7NnGPBy60JrjLIMoX01u54w0OazPiTapzK8=; b=5beAIv/98DgXVb1bSxIK9iIoL8K0XGBxYdG0aSXiXWqQw6Z047qrAxbzvVxRx6Gf6MFFTKfWH DcFogeUTfcaAGxwRNZ++YutKgFaEYDNVMp39fviP+c79f/SY+IE/Lna
+X-Developer-Key: i=sariorkunemin@gmail.com; a=ed25519; pk=MJ3Y3somkGDQVAXOSR189QAqWOcfzYCRkL1cSQgJXnE=
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261231_162028_629899_EAF588DF 
-X-CRM114-Status: GOOD (  13.09  )
+X-CRM114-CacheID: sfid-20261231_163908_920559_D79123C6 
+X-CRM114-Status: GOOD (  13.88  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: ath12k@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -120,7 +118,7 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-ath12k_wifi7_dp_rx_h_defrag() expands the first fragment when
+ath11k_dp_rx_h_defrag() expands the first fragment when
 
 	msdu_len > DP_RX_BUFFER_SIZE + skb_tailroom(first_frag)
 
@@ -142,19 +140,19 @@ station in AP mode or the AP in station mode.
 
 Compute the missing room from what is actually appended.
 
-Fixes: d889913205cf ("wifi: ath12k: driver for Qualcomm Wi-Fi 7 devices")
+Fixes: 243874c64c81 ("ath11k: handle RX fragments")
 Cc: stable@vger.kernel.org
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Orkun Emin Sarı <sariorkunemin@gmail.com>
 ---
- drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c | 3 ++-
+ drivers/net/wireless/ath/ath11k/dp_rx.c | 3 ++-
  1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c b/drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c
-index 473887ed4b..cdc4bf3a88 100644
---- a/drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c
-+++ b/drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c
-@@ -1137,7 +1137,8 @@ static int ath12k_wifi7_dp_rx_h_defrag(struct ath12k_pdev_dp *dp_pdev,
+diff --git a/drivers/net/wireless/ath/ath11k/dp_rx.c b/drivers/net/wireless/ath/ath11k/dp_rx.c
+index 6d95f7b343..73e6c4e204 100644
+--- a/drivers/net/wireless/ath/ath11k/dp_rx.c
++++ b/drivers/net/wireless/ath/ath11k/dp_rx.c
+@@ -3387,7 +3387,8 @@ static int ath11k_dp_rx_h_defrag(struct ath11k *ar,
  		msdu_len += skb->len;
  	}
  
